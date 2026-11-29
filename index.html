@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/img/dtam-logo.png">
+<title>DTAM Data Hub Dashboard — แดชบอร์ดยาสมุนไพร</title>
+<script src="assets/js/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Prompt',system-ui,sans-serif;color:#2B2118;background:#FBF8F1}
+a{color:#2E6B3A}a:hover{color:#1F4D2B}
+.card{background:#fff;border:1px solid #EFE6D6;border-radius:12px;padding:14px 16px;box-sizing:border-box;min-width:0}
+.ctitle{margin:0;font-size:14px;font-weight:600;color:#2B2118}
+.lbl{font-size:11.5px;color:#5C4E42;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.sel{width:100%;height:34px;border:1px solid #DCCFB9;border-radius:18px;background:#fff;font:inherit;font-size:12px;color:#2B2118;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px;cursor:pointer;box-sizing:border-box;text-align:left}
+.sel:disabled{background:#F4F0EA;color:#8A7D70;cursor:not-allowed}
+.sel.on{border-color:#2E6B3A;box-shadow:0 0 0 3px #DDEBD8}
+.sel.set{border-color:#2E6B3A;background:#F5FAF3}
+.new{font-size:11px;font-weight:600;color:#9A3412;background:#FFEDD5;border-radius:8px;padding:1px 6px}
+.menu{position:absolute;top:58px;left:0;z-index:30;background:#fff;border:1px solid #DCCFB9;border-radius:12px;box-shadow:0 12px 28px rgba(43,33,24,.16);padding:6px;box-sizing:border-box;max-height:330px;overflow-y:auto}
+.opt{width:100%;border:0;background:transparent;font:inherit;font-size:12.5px;color:#2B2118;text-align:left;padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:36px}
+.opt:hover{background:#F4EFE5}
+.opt.picked{background:#7A5A4A;color:#fff}
+.chip{font-size:11.5px;background:#E3EFE0;color:#1F4D2B;border-radius:12px;padding:2px 4px 2px 10px;display:inline-flex;align-items:center;gap:2px;min-height:24px}
+.chip button{border:0;background:transparent;font:inherit;font-size:13px;color:#1F4D2B;cursor:pointer;width:22px;height:22px;border-radius:50%;padding:0}
+.chip button:hover{background:#CFE3C9}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-weight:500;color:#5C4E42;text-align:right;padding:5px 8px;border-bottom:1px solid #E6DCCB;background:#FBF6EC}
+.tbl td{padding:6px 8px;text-align:right;border-bottom:1px solid #F2ECE1}
+.tbl .l{text-align:left}
+.tbl tfoot td{background:#F3E9D6;font-weight:600;border:0}
+tr.hl td{background:#EAF3E6}
+.thb{border:0;background:transparent;font:inherit;font-weight:500;color:inherit;cursor:pointer;padding:4px 2px;white-space:nowrap}
+.thb:hover{color:#2E6B3A;text-decoration:underline}
+.lnk{border:0;background:transparent;font:inherit;color:#2B2118;cursor:pointer;padding:2px 0;text-align:left;text-decoration:underline dotted #B9AB95;text-underline-offset:3px}
+.lnk:hover{color:#2E6B3A}
+.toggle{display:flex;border:1px solid #DCCFB9;border-radius:8px;overflow:hidden}
+.toggle button{border:0;background:#fff;font:inherit;font-size:11px;padding:4px 10px;color:#5C4E42;cursor:pointer;min-height:26px}
+.toggle button.on{background:#7A5A4A;color:#fff}
+.barb{border:0;background:transparent;padding:0;font:inherit;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer;border-radius:6px 6px 0 0}
+.barb:hover{background:#F1F6EE}
+.barb:focus-visible,.rowb:focus-visible,.leg:focus-visible{outline:2px solid #2E6B3A;outline-offset:2px}
+.rowb{width:100%;border:0;background:transparent;font:inherit;color:inherit;text-align:left;padding:8px;border-radius:10px;cursor:pointer;display:block}
+.rowb:hover{background:#F6F9F4}
+.leg{border:0;background:transparent;font:inherit;color:inherit;text-align:left;padding:6px;border-radius:8px;cursor:pointer;width:100%;display:block}
+.leg:hover{background:#F6F9F4}
+.ib{width:22px;height:22px;border-radius:50%;border:1px solid #CDBFAA;background:#fff;font:inherit;font-size:12px;font-style:italic;font-weight:600;color:#5C4E42;cursor:pointer;flex:none}
+.pop{position:absolute;right:12px;top:44px;z-index:10;width:240px;background:#2B2118;color:#fff;font-size:12px;line-height:1.5;border-radius:10px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.mini{font:inherit;font-size:11px;border:1px solid #DCCFB9;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;min-height:28px;color:#2B2118}
+.mini:hover{background:#F1F6EE}
+.hint{font-size:11px;color:#6B5D50}
+@media (max-width: 720px){aside{max-width:none!important;min-width:0!important;flex:1 1 100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;padding:10px 16px!important;gap:10px!important}aside>div:first-child{text-align:left!important}aside>div:first-child>div:first-child{padding:6px 8px!important}aside>div:first-child img{width:92px!important}aside>div:first-child>div:last-child{display:none}aside nav{flex-direction:row!important;flex-wrap:wrap;gap:4px!important;width:100%}aside nav a{padding:6px 10px!important;min-height:40px!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #FBF8F1">
+
+<aside style="flex: 1 1 200px; max-width: 220px; min-width: 180px; background: linear-gradient(180deg, #2E7A3E 0%, #1E5229 55%, #163A20 100%); color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="text-align: center">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: inline-block; box-shadow: 0 2px 8px rgba(0,0,0,.15)"><img src="assets/img/dtam-logo.png" alt="DTAM next" style="display: block; width: 150px; height: auto"></div>
+<div style="font-size: 11px; margin-top: 10px; opacity: .9; line-height: 1.5">DTAM Data Hub Dashboard<br>ระบบแสดงผลข้อมูลการให้บริการ<br>และการจ่ายยาสมุนไพร</div>
+</div>
+<nav style="display: flex; flex-direction: column; gap: 6px">
+<a href="#" aria-current="page" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 13h16l-2 7H6z"/><path d="M12 13c0-4 2-7 6-8-1 4-3 7-6 8z"/></svg>
+<span style="font-size: 12px; line-height: 1.3"><b>ยาสมุนไพร</b><br>Herbal medicine</span></a>
+<a href="service.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+<span style="font-size: 12px; line-height: 1.3"><b>บริการแพทย์แผนไทย</b><br>Thai Traditional Medicine</span></a>
+<a href="provider.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M15 10h4M15 13h3"/></svg>
+<span style="font-size: 12px; line-height: 1.3"><b>Provider ID</b><br>บุคลากรแพทย์แผนไทย</span></a>
+<a href="kpi.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/></svg>
+<span style="font-size: 12px; line-height: 1.3"><b>KPI</b><br>ดัชนีชี้วัด</span></a>
+</nav>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 16px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; width: 100%">
+
+<header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 8">
+<div>
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; color: #1F4D2B">DTAM Data Hub Dashboard</h1>
+<div style="font-size: 14px; color: #5C4E42">ยาสมุนไพร Herbal medicine</div>
+</div>
+<div style="position: relative">
+<button type="button" onClick="{{toggleUser}}" aria-expanded="{{userOpen}}" style="display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #EFE6D6; border-radius: 28px; padding: 6px 16px 6px 6px; font: inherit; cursor: pointer; min-height: 44px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #E3EFE0; border: 2px solid #2E6B3A; display: block"></span>
+<span style="text-align: left; font-size: 12px; line-height: 1.3"><b>กระทรวงสาธารณสุข</b><br>ผู้ใช้งาน</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{userOpen}}" hint-placeholder-val="{{ false }}">
+<div class="menu" style="width: 220px; left: auto; right: 0; top: 54px">
+<div style="padding: 8px 10px; font-size: 11.5px; color: #5C4E42">สิทธิ์: ผู้บริหารส่วนกลาง (ดูได้ทุกเขต)</div>
+<button type="button" class="opt" onClick="{{userAct}}">ข้อมูลผู้ใช้งาน</button>
+<button type="button" class="opt" onClick="{{userAct}}">คู่มือการใช้งาน</button>
+<button type="button" class="opt" onClick="{{userAct}}">ออกจากระบบ</button>
+</div>
+</sc-if>
+</div>
+</header>
+
+<section class="card" style="background: #FFFCF6; position: relative; z-index: 5">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+<button type="button" class="mini" onClick="{{toggleHide}}" aria-expanded="{{showFilter}}" style="display: flex; align-items: center; gap: 6px; border: 0; background: transparent; font-size: 13px; padding-left: 0">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="#5C4E42" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg>{{hideLabel}}</button>
+<span class="hint">คลิกกราฟ ตาราง หรือคำอธิบายสี เพื่อกรองข้อมูลต่อได้</span>
+</div>
+<sc-if value="{{showFilter}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px 10px; align-items: end; margin-top: 10px">
+<div><label class="lbl" for="h-start">วันรับบริการ (เริ่ม)</label><input id="h-start" type="date" class="sel" value="{{start}}" onChange="{{setStart}}"></div>
+<div><label class="lbl" for="h-end">วันรับบริการ (สิ้นสุด)</label><input id="h-end" type="date" class="sel" value="{{end}}" onChange="{{setEnd}}"></div>
+<sc-for list="{{filtersA}}" as="f" hint-placeholder-count="8">
+<div style="position: relative">
+<div class="lbl">{{f.label}} </div>
+<button type="button" class="{{f.cls}}" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" aria-label="{{f.aria}}" disabled="{{f.disabled}}"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.value}}</span><span aria-hidden="true">▾</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<div class="menu" style="{{f.menuStyle}}">
+<sc-if value="{{f.hasSearch}}" hint-placeholder-val="{{ false }}"><input type="search" aria-label="{{f.qLabel}}" placeholder="{{f.qLabel}}" value="{{f.q}}" onChange="{{f.setQ}}" style="width: 100%; box-sizing: border-box; height: 34px; border: 1px solid #DCCFB9; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 12.5px; margin-bottom: 4px"></sc-if>
+<sc-for list="{{f.opts}}" as="o" hint-placeholder-count="6">
+<button type="button" class="{{o.cls}}" style="{{o.st}}" onClick="{{o.pick}}"><span style="flex: 1">{{o.label}}</span><sc-if value="{{o.hub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; background: #E3EFE0; color: #1F4D2B; border-radius: 6px; padding: 2px 6px">อิงเขตสุขภาพ</span></sc-if><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true">✓</span></sc-if></button>
+</sc-for>
+<sc-if value="{{f.note}}" hint-placeholder-val="{{ false }}"><div style="border-top: 1px solid #EFE6D6; margin-top: 4px; padding: 8px 10px 4px; font-size: 11px; color: #5C4E42">{{f.note}}</div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div style="position: relative">
+<div class="lbl">ยาสมุนไพร</div>
+<button type="button" class="{{herbClass}}" onClick="{{toggleHerb}}" aria-expanded="{{herbOpen}}"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{herbLabel}}</span><span aria-hidden="true">▾</span></button>
+<sc-if value="{{herbOpen}}" hint-placeholder-val="{{ false }}">
+<div class="menu" style="width: 380px">
+<sc-for list="{{herbOpts}}" as="o" hint-placeholder-count="5">
+<button type="button" class="opt" style="{{o.indent}}" onClick="{{o.pick}}"><span style="{{o.box}}" aria-hidden="true">{{o.mark}}</span><span style="flex: 1">{{o.label}}</span><span style="font-size: 11px; opacity: .85">{{o.code}}</span></button>
+</sc-for>
+<div style="border-top: 1px solid #EFE6D6; margin-top: 4px; padding: 8px 10px 4px; font-size: 11px; color: #5C4E42">เลือกกลุ่ม ED = รวม 32 รายการ และ Non-32 อัตโนมัติ</div>
+</div>
+</sc-if>
+</div>
+<sc-for list="{{filtersB}}" as="f" hint-placeholder-count="1">
+<div style="position: relative">
+<div class="lbl">{{f.label}}</div>
+<button type="button" class="{{f.cls}}" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" aria-label="{{f.aria}}" disabled="{{f.disabled}}"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.value}}</span><span aria-hidden="true">▾</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<div class="menu" style="{{f.menuStyle}}">
+<sc-if value="{{f.hasSearch}}" hint-placeholder-val="{{ false }}"><input type="search" aria-label="{{f.qLabel}}" placeholder="{{f.qLabel}}" value="{{f.q}}" onChange="{{f.setQ}}" style="width: 100%; box-sizing: border-box; height: 34px; border: 1px solid #DCCFB9; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 12.5px; margin-bottom: 4px"></sc-if>
+<sc-for list="{{f.opts}}" as="o" hint-placeholder-count="6">
+<button type="button" class="{{o.cls}}" style="{{o.st}}" onClick="{{o.pick}}"><span style="flex: 1">{{o.label}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true">✓</span></sc-if></button>
+</sc-for>
+<sc-if value="{{f.note}}" hint-placeholder-val="{{ false }}"><div style="border-top: 1px solid #EFE6D6; margin-top: 4px; padding: 8px 10px 4px; font-size: 11px; color: #5C4E42">{{f.note}}</div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div><button type="button" onClick="{{clear}}" style="width: 100%; height: 34px; border: 0; border-radius: 18px; background: #E6D3B3; font: inherit; font-size: 12px; color: #2B2118; cursor: pointer">ล้างตัวกรอง</button></div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #E6DCCB">
+<span style="font-size: 12px; color: #5C4E42">ขอบเขตข้อมูล:</span>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="2"><span class="chip">{{c.l}}<sc-if value="{{c.has}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{c.rm}}" aria-label="{{c.aria}}">×</button></sc-if></span></sc-for>
+<sc-if value="{{dateWarn}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: #FDE2E2; color: #8E1F1F; padding-right: 10px">วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มต้น</span></sc-if>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{kpis}}" as="c" hint-placeholder-count="4">
+<div class="card" style="{{c.style}}">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><div style="font-size: 13px; font-weight: 500">{{c.t}}<div style="font-size: 11px; color: #5C4E42">{{c.sub}}</div></div><button type="button" class="ib" onClick="{{c.info}}" aria-label="{{c.aria}}" aria-expanded="{{c.open}}">i</button></div>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}"><div class="pop">{{c.def}}</div></sc-if>
+<div style="text-align: right; margin-top: 4px"><b style="{{c.vstyle}}">{{c.v}}</b> <span style="font-size: 13px">{{c.u}}</span></div>
+</div>
+</sc-for>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 class="ctitle">Point การจ่ายยาสมุนไพร</h2><span class="hint">คลิกกลุ่มยาเพื่อกรอง</span></div>
+<div style="display: flex; justify-content: flex-end; align-items: baseline; gap: 10px; margin-top: 4px">
+<span style="font-size: 13px; color: #5C4E42">Total</span><b style="font-size: 30px; line-height: 1.1; color: #4A3428">{{pt.total}}</b><span style="font-size: 13px; color: #5C4E42">Point</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px">
+<button type="button" class="rowb" onClick="{{pt.pickPd}}" aria-pressed="{{pt.pdOn}}" style="{{pt.pdSt}}"><span style="display: block; font-size: 11.5px; color: #3D5A30">ในบัญชียาหลักแห่งชาติ (ED)</span><b style="font-size: 18px">{{pt.pd}}</b> <span style="font-size: 11px">Point · {{pt.pdP}}</span></button>
+<button type="button" class="rowb" onClick="{{pt.pickNpd}}" aria-pressed="{{pt.nedOn}}" style="{{pt.nedSt}}"><span style="display: block; font-size: 11.5px; color: #6B4E1C">นอกบัญชียาหลักแห่งชาติ (Non-ED)</span><b style="font-size: 18px">{{pt.ned}}</b> <span style="font-size: 11px">Point · {{pt.nedP}}</span></button>
+</div>
+</div>
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 class="ctitle">จำนวนผู้รับยาสมุนไพร แบ่งตามเพศ</h2><span class="hint">คลิกเพื่อกรอง</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px">
+<sc-for list="{{gender}}" as="x" hint-placeholder-count="3">
+<button type="button" class="rowb" onClick="{{x.pick}}" style="{{x.st}}" aria-pressed="{{x.on}}"><span style="display: block; text-align: center; font-size: 12px">{{x.l}}</span><span style="display: block; text-align: center"><b style="{{x.vs}}">{{x.v}}</b> <span style="font-size: 11px">คน</span></span><span style="display: block; text-align: center; font-size: 11px; color: {{x.c}}">{{x.p}}</span></button>
+</sc-for>
+</div>
+</div>
+
+</div>
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 class="ctitle">สรุปข้อมูลผู้รับบริการ</h2><button type="button" class="mini" onClick="{{dl.op}}">ดาวน์โหลด</button></div>
+<div style="overflow-x: auto; margin-top: 10px">
+<table class="tbl">
+<thead><tr><th class="l"> </th><th>จำนวนการจ่ายยา (ครั้ง)</th><th>รวมมูลค่า (บาท)</th></tr></thead>
+<tbody><sc-for list="{{op.rows}}" as="r" hint-placeholder-count="2"><tr class="{{r.cls}}"><td class="l"><button type="button" class="lnk" onClick="{{r.pick}}" aria-pressed="{{r.on}}">{{r.k}}</button></td><td>{{r.c}}</td><td>{{r.v}}</td></tr></sc-for></tbody>
+<tfoot><tr><td class="l">รวมทั้งหมด</td><td>{{op.c}}</td><td>{{op.v}}</td></tr></tfoot>
+</table>
+</div>
+<div style="margin-top: 12px">
+<div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #5C4E42; margin-bottom: 4px"><span>สัดส่วน OPD {{op.opdP}}</span><span>IPD {{op.ipdP}}</span></div>
+<div role="img" aria-label="สัดส่วน OPD {{op.opdP}} IPD {{op.ipdP}}" style="display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #F2ECE1"><span style="display: block; width: {{op.opdP}}; background: {{op.cO}}"></span><span style="display: block; flex: 1; background: {{op.cI}}"></span></div>
+</div>
+<p class="hint" style="margin: 10px 0 0">คลิก OPD / IPD เพื่อกรองทั้งแดชบอร์ด</p>
+</div>
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+<h2 class="ctitle">Age Group (5 กลุ่ม)</h2>
+<div style="display: flex; gap: 8px; align-items: center">
+<div style="position: relative">
+<button type="button" class="sel" onClick="{{age.toggleView}}" aria-expanded="{{age.viewOpen}}" style="height: 28px; width: 130px; font-size: 11.5px">{{age.viewLabel}}<span aria-hidden="true">▾</span></button>
+<sc-if value="{{age.viewOpen}}" hint-placeholder-val="{{ false }}">
+<div class="menu" style="top: 32px; width: 160px">
+<sc-for list="{{age.views}}" as="o" hint-placeholder-count="6"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+</div>
+</sc-if>
+</div>
+<div class="toggle" role="group" aria-label="หน่วยของกราฟอายุ"><button type="button" class="{{tg.age.a}}" onClick="{{tg.age.setA}}">บริการ</button><button type="button" class="{{tg.age.b}}" onClick="{{tg.age.setB}}">มูลค่า</button></div>
+</div>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 8px; height: 170px; margin-top: 10px; border-bottom: 1px solid #E6DCCB; padding: 0 4px">
+<sc-for list="{{age.bars}}" as="a" hint-placeholder-count="5">
+<button type="button" class="barb" onClick="{{a.pick}}" title="{{a.tip}}" style="{{a.st}}"><span style="font-size: 11px; color: #5C4E42">{{a.v}}</span><span style="display: block; width: 70%; background: #7FA65C; border-radius: 4px 4px 0 0; height: {{a.h}}"></span></button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px; padding: 6px 4px 0"><sc-for list="{{age.bars}}" as="a" hint-placeholder-count="5"><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px">{{a.k}}</div></sc-for></div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 12px">
+<div class="card" style="flex: 2 1 560px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{geo.up}}" hint-placeholder-val="{{ false }}"><button type="button" class="mini" onClick="{{geo.goUp}}">← {{geo.upLabel}}</button></sc-if>
+<h2 class="ctitle">จำนวนการจ่ายยา {{geo.level}}</h2></div>
+<div class="toggle" role="group" aria-label="หน่วยของกราฟพื้นที่"><button type="button" class="{{tg.geo.a}}" onClick="{{tg.geo.setA}}">บริการ</button><button type="button" class="{{tg.geo.b}}" onClick="{{tg.geo.setB}}">มูลค่า</button></div>
+</div>
+<div class="hint" style="margin-top: 4px">{{geo.hint}}</div>
+<div style="position: relative; height: 230px; margin-top: 8px; border-bottom: 1px solid #E6DCCB">
+<sc-if value="{{geo.hasAvg}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; right: 0; bottom: {{geo.avgPos}}; border-top: 2px dashed #1F4D2B; z-index: 2; pointer-events: none"><span style="position: absolute; right: 0; top: -22px; font-size: 11px; background: #fff; color: #1F4D2B; padding: 0 4px">ค่าเฉลี่ย {{geo.avg}}</span></div>
+</sc-if>
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 100%">
+<sc-for list="{{geo.bars}}" as="r" hint-placeholder-count="13">
+<button type="button" class="barb" onClick="{{r.pick}}" title="{{r.tip}}" disabled="{{geo.leaf}}"><span style="font-size: 11px; color: #5C4E42">{{r.v}}</span><span style="display: block; width: 80%; background: #3D6B2C; border-radius: 3px 3px 0 0; height: {{r.h}}"></span></button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 6px; padding-top: 6px">
+<sc-for list="{{geo.bars}}" as="r" hint-placeholder-count="13"><div style="flex: 1; min-width: 0; text-align: center; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere">{{r.k}}</div></sc-for>
+</div>
+</div>
+<div class="card" style="flex: 1 1 420px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 class="ctitle">สิทธิการรักษา</h2><div class="toggle" role="group" aria-label="หน่วยของกราฟสิทธิ"><button type="button" class="{{tg.rt.a}}" onClick="{{tg.rt.setA}}">จำนวน</button><button type="button" class="{{tg.rt.b}}" onClick="{{tg.rt.setB}}">มูลค่า</button></div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 10px">
+<div style="width: 200px; height: 200px; border-radius: 50%; background: {{rt.bg}}; display: flex; align-items: center; justify-content: center; flex: none" role="img" aria-label="สัดส่วนสิทธิการรักษา">
+<div style="width: 110px; height: 110px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-size: 17px">{{rt.total}}</b><span style="font-size: 11px; color: #5C4E42">{{rt.unit}}</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 180px">
+<sc-for list="{{rt.items}}" as="r" hint-placeholder-count="5">
+<button type="button" class="leg" onClick="{{r.pick}}" style="{{r.st}}" aria-pressed="{{r.on}}"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{r.c}}"></span>{{r.k}}</span><span style="display: block; padding-left: 18px"><b style="font-size: 17px">{{r.v}}</b> <span style="font-size: 11px; color: #5C4E42">{{rt.unit}} ({{r.p}})</span></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 12px">
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 class="ctitle">{{dis.title}}</h2><button type="button" class="mini" onClick="{{dis.dl}}">ดาวน์โหลด</button></div>
+<div class="hint" style="margin-top: 2px; margin-bottom: 2px">{{dis.hint}}</div>
+<div style="overflow-x: auto; margin-top: 8px">
+<table class="tbl">
+<thead><tr><th class="l">ลำดับ</th><th class="l">รหัสโรค (U)</th><th class="l"><button type="button" class="thb" onClick="{{dis.so.sN}}">ชื่อโรค{{dis.so.aN}}</button></th><th><button type="button" class="thb" onClick="{{dis.so.sC}}">จำนวน (ครั้ง){{dis.so.aC}}</button></th><th><button type="button" class="thb" onClick="{{dis.so.sV}}">มูลค่า (บาท){{dis.so.aV}}</button></th></tr></thead>
+<tbody>
+<sc-for list="{{dis.rows}}" as="r" hint-placeholder-count="10"><tr class="{{r.cls}}"><td class="l">{{r.i}}</td><td class="l" style="font-weight: 500; color: #6B4E1C; white-space: nowrap">{{r.code}}</td><td class="l"><button type="button" class="lnk" onClick="{{r.pick}}" aria-pressed="{{r.on}}">{{r.n}}</button></td><td>{{r.c}}</td><td>{{r.v}}</td></tr></sc-for>
+</tbody>
+<tfoot><tr><td class="l"> </td><td class="l" colspan="2">รวม</td><td>{{dis.c}}</td><td>{{dis.v}}</td></tr></tfoot>
+</table>
+</div>
+</div>
+<sc-for list="{{tops}}" as="t" hint-placeholder-count="2">
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 class="ctitle">{{t.title}}</h2><button type="button" class="mini" onClick="{{t.dl}}">ดาวน์โหลด</button></div>
+<div class="hint" style="margin-top: 2px; margin-bottom: 2px">{{t.hint}}</div>
+<div style="overflow-x: auto; margin-top: 8px">
+<table class="tbl">
+<thead><tr><th class="l">ลำดับ</th><th class="l"><button type="button" class="thb" onClick="{{t.so.sN}}">{{t.col}}{{t.so.aN}}</button></th><th><button type="button" class="thb" onClick="{{t.so.sC}}">จ่าย (ครั้ง){{t.so.aC}}</button></th><th>ปริมาณ (หน่วยยา)</th><th><button type="button" class="thb" onClick="{{t.so.sV}}">มูลค่า (บาท){{t.so.aV}}</button></th></tr></thead>
+<tbody>
+<sc-for list="{{t.rows}}" as="r" hint-placeholder-count="10"><tr class="{{r.cls}}"><td class="l">{{r.i}}</td><td class="l"><button type="button" class="lnk" onClick="{{r.pick}}" aria-pressed="{{r.on}}">{{r.n}}</button></td><td>{{r.c}}</td><td style="white-space: nowrap">{{r.q}}</td><td>{{r.v}}</td></tr></sc-for>
+</tbody>
+<tfoot><tr><td class="l"> </td><td class="l">รวม</td><td>{{t.c}}</td><td>–</td><td>{{t.v}}</td></tr></tfoot>
+</table>
+</div>
+</div>
+</sc-for>
+</section>
+
+<p style="margin: 0; font-size: 11px; color: #6B5D50">* ข้อมูลจำลอง (Mock) — ทุกกล่องคำนวณใหม่ตามตัวกรองและการคลิก</p>
+</main>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2B2118; color: #fff; font-size: 13px; padding: 10px 18px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.25); z-index: 50">{{toast}}</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1620}}'>
+const H = (s) => { s = String(s); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return ((h >>> 0) % 10007) / 10007; };
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const pct = (a, b) => (b > 0 ? (a / b * 100).toFixed(1) : '0.0') + '%';
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+const ZONES = [
+  ['เชียงใหม่', 'เชียงราย', 'ลำปาง', 'ลำพูน', 'แม่ฮ่องสอน', 'พะเยา', 'แพร่', 'น่าน'],
+  ['ตาก', 'พิษณุโลก', 'เพชรบูรณ์', 'สุโขทัย', 'อุตรดิตถ์'],
+  ['นครสวรรค์', 'กำแพงเพชร', 'พิจิตร', 'อุทัยธานี', 'ชัยนาท'],
+  ['สระบุรี', 'นนทบุรี', 'ปทุมธานี', 'พระนครศรีอยุธยา', 'อ่างทอง', 'ลพบุรี', 'สิงห์บุรี', 'นครนายก'],
+  ['ราชบุรี', 'กาญจนบุรี', 'สุพรรณบุรี', 'นครปฐม', 'สมุทรสาคร', 'สมุทรสงคราม', 'เพชรบุรี', 'ประจวบคีรีขันธ์'],
+  ['ชลบุรี', 'ระยอง', 'จันทบุรี', 'ตราด', 'ฉะเชิงเทรา', 'ปราจีนบุรี', 'สระแก้ว', 'สมุทรปราการ'],
+  ['ขอนแก่น', 'มหาสารคาม', 'ร้อยเอ็ด', 'กาฬสินธุ์'],
+  ['อุดรธานี', 'สกลนคร', 'นครพนม', 'เลย', 'หนองคาย', 'หนองบัวลำภู', 'บึงกาฬ'],
+  ['นครราชสีมา', 'ชัยภูมิ', 'บุรีรัมย์', 'สุรินทร์'],
+  ['อุบลราชธานี', 'ศรีสะเกษ', 'ยโสธร', 'อำนาจเจริญ', 'มุกดาหาร'],
+  ['สุราษฎร์ธานี', 'นครศรีธรรมราช', 'ชุมพร', 'ระนอง', 'พังงา', 'ภูเก็ต', 'กระบี่'],
+  ['สงขลา', 'สตูล', 'ตรัง', 'พัทลุง', 'ปัตตานี', 'ยะลา', 'นราธิวาส'],
+  ['กรุงเทพมหานคร']
+];
+const ZW = [5200, 4800, 4100, 3900, 3600, 3400, 3200, 3000, 2800, 2600, 2400, 2200, 4600];
+const UNITS_URL = 'assets/data/units.json';
+const AYU_SVC = 'คลินิกอายุวัฒนะ';
+const AYU = ['ชะลอวัย', 'สมดุลน้ำหนัก', 'วัยทอง-สมดุลฮอร์โมน', 'วัยแกร่งสุข (ผู้สูงอายุ)', 'ลดเสี่ยงโรคเรื้อรัง'];
+const T_RPS = 'โรงพยาบาลศูนย์ (รพศ.)', T_RPT = 'โรงพยาบาลทั่วไป (รพท.)', T_RPC = 'โรงพยาบาลชุมชน (รพช.)', T_RPST = 'โรงพยาบาลส่งเสริมสุขภาพตำบล (รพ.สต.)';
+const T_BR = 'โรงพยาบาล/ศูนย์บริการสาธารณสุข สาขา', T_SC = 'ศูนย์บริการสาธารณสุข', T_AC = 'ศูนย์วิชาการ', T_CMC = 'ศูนย์สุขภาพชุมชน ของ รพ. / เมือง (ศสม.)';
+const T_OUTP = 'โรงพยาบาล นอก สป.สธ.', T_OUTM = 'โรงพยาบาล นอก สธ.';
+const TYPES_BY_AFF = {
+  'สำนักงานปลัดกระทรวงสาธารณสุข': [T_RPS, T_RPT, T_RPC, T_RPST, T_BR, T_SC, T_AC, T_CMC, 'สถานบริการสาธารณสุขชุมชน', 'สำนักงานสาธารณสุขจังหวัด', 'สำนักงานสาธารณสุขอำเภอ', 'หน่วยบริการปฐมภูมิ (PCU)'],
+  'กรมการแพทย์แผนไทยและการแพทย์ทางเลือก': [T_OUTP, T_BR, T_SC, T_AC],
+  'กรมการแพทย์': [T_OUTP, T_BR, T_SC, T_AC, T_CMC],
+  'กรมควบคุมโรค': [T_OUTP, T_BR, T_SC, T_AC],
+  'กรมวิทยาศาสตร์การแพทย์': [T_SC, T_AC],
+  'กรมสนับสนุนบริการสุขภาพ': [T_AC],
+  'กรมสุขภาพจิต': [T_OUTP, T_SC, T_AC],
+  'กรมอนามัย': [T_OUTP, T_SC, T_AC],
+  'สำนักงานคณะกรรมการอาหารและยา': [T_AC],
+  'กรุงเทพมหานคร (สังกัด กทม.)': [T_OUTM, T_BR, T_SC, T_AC, T_CMC],
+  'องค์การปกครองส่วนท้องถิ่น (อปท.)': [T_OUTM, T_SC],
+  'เอกชน': ['โรงพยาบาลเอกชน', 'คลินิกเอกชน', T_SC]
+};
+const EXCL_T = [T_AC, 'สำนักงานสาธารณสุขจังหวัด', 'สำนักงานสาธารณสุขอำเภอ'];
+Object.keys(TYPES_BY_AFF).forEach((k) => { TYPES_BY_AFF[k] = TYPES_BY_AFF[k].filter((t) => EXCL_T.indexOf(t) < 0); });
+const ALL_TYPES = Object.keys(TYPES_BY_AFF).reduce((a, k) => a.concat(TYPES_BY_AFF[k].filter((t) => a.indexOf(t) < 0)), []);
+const TSH = { [T_RPS]: 0.1, [T_RPT]: 0.12, [T_RPC]: 0.2, [T_RPST]: 0.2, [T_BR]: 0.02, [T_SC]: 0.08, [T_AC]: 0.01, [T_CMC]: 0.04, 'สถานบริการสาธารณสุขชุมชน': 0.01, 'สำนักงานสาธารณสุขจังหวัด': 0.005, 'สำนักงานสาธารณสุขอำเภอ': 0.01, 'หน่วยบริการปฐมภูมิ (PCU)': 0.01, [T_OUTP]: 0.04, [T_OUTM]: 0.03, 'โรงพยาบาลเอกชน': 0.05, 'คลินิกเอกชน': 0.06 };
+const TW = { [T_RPS]: 60, [T_RPT]: 40, [T_RPC]: 25, [T_RPST]: 4, [T_BR]: 5, [T_SC]: 3, [T_AC]: 1, [T_CMC]: 4, 'สถานบริการสาธารณสุขชุมชน': 1, 'สำนักงานสาธารณสุขจังหวัด': 0.5, 'สำนักงานสาธารณสุขอำเภอ': 0.5, 'หน่วยบริการปฐมภูมิ (PCU)': 3, [T_OUTP]: 15, [T_OUTM]: 15, 'โรงพยาบาลเอกชน': 12, 'คลินิกเอกชน': 0.6 };
+const MONTHS = ['ต.ค.', 'พ.ย.', 'ธ.ค.', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.'];
+const YEARF = { '2569': 1.12, '2568': 1.06, '2567': 1, '2566': 0.91 };
+const AFF = { 'สำนักงานปลัดกระทรวงสาธารณสุข': 0.55, 'กรมการแพทย์แผนไทยและการแพทย์ทางเลือก': 0.08, 'กรมการแพทย์': 0.05, 'กรมควบคุมโรค': 0.02, 'กรมวิทยาศาสตร์การแพทย์': 0.01, 'กรมสนับสนุนบริการสุขภาพ': 0.01, 'กรมสุขภาพจิต': 0.02, 'กรมอนามัย': 0.02, 'สำนักงานคณะกรรมการอาหารและยา': 0.01, 'กรุงเทพมหานคร (สังกัด กทม.)': 0.04, 'องค์การปกครองส่วนท้องถิ่น (อปท.)': 0.1, 'เอกชน': 0.09 };
+const FUND = { 'สิทธิข้าราชการ/รัฐวิสาหกิจ (ทุกสังกัด)': 0.22, 'สิทธิ UC': 0.5, 'สิทธิประกันสังคม': 0.18, 'สิทธิประกันสุขภาพเอกชน': 0.04, 'ชำระเงินเอง': 0.06 };
+const FCOL = ['#F2D774', '#8FB4F2', '#A9D98C', '#C9A7E8', '#EFB65E'];
+const STK = ['ผู้ป่วยนอก (OPD)', 'ผู้ป่วยใน (IPD)'];
+const AGES = ['20–29 ปี', '30–39 ปี', '40–49 ปี', '50–59 ปี', '60 ปีขึ้นไป'];
+const AGE0 = [20, 30, 40, 50, 60];
+const GL = { m: 'เพศชาย', f: 'เพศหญิง', u: 'ไม่ระบุเพศ' };
+const GC = { m: '#1D5FB8', f: '#B83A6E', u: '#555555' };
+const NOTKEY = ['gender', 'age', 'dx', 'fund', 'stype'];
+const DRUGS = [
+  ['ยาฟ้าทะลายโจร', 'ed32', 90, 40, 'แคปซูล', 20], ['ยาขมิ้นชัน', 'ed32', 60, 45, 'แคปซูล', 30], ['ยาครีมไพล', 'ed32', 80, 118, 'หลอด', 1], ['ยาประสะมะแว้ง', 'ed32', 301, 218, 'เม็ด', 30], ['ยาเถาวัลย์เปรียง', 'ed32', 25, 60, 'แคปซูล', 30], ['ยาหอมนวโกฐ', 'ed32', 125, 29, 'ซอง', 10],
+  ['ยาแก้ลมแก้เส้น', 'edn', 295, 367, 'แคปซูล', 60], ['ยาทำลายพระสุเมรุ', 'edn', 113, 121, 'แคปซูล', 30], ['ยาจันทน์ลีลา', 'edn', 61, 21, 'เม็ด', 20], ['ยาเหลืองปิดสมุทร', 'edn', 30, 55, 'แคปซูล', 20],
+  ['ยาหม่องไพล (ตำรับ รพ.)', 'ned', 210, 35, 'กระปุก', 1], ['ชาชงหญ้าหนวดแมว (ตำรับ รพ.)', 'ned', 120, 25, 'ซอง', 10], ['ยาน้ำมันเหลือง (ตำรับ รพ.)', 'ned', 165, 30, 'ขวด', 1], ['ยาสมุนไพรตำรับเฉพาะ รพ.', 'ned', 105, 80, 'ขวด', 1]
+];
+const DW = sum(DRUGS.map((d) => d[2]));
+const DIS = [['U57.31', 'กล้ามเนื้อเคล็ด บริเวณไหล่', 334], ['U57.32', 'กล้ามเนื้อเคล็ด ขาท่อนปลาย', 193], ['U51.11', 'คอหอยส่วนจมูกอักเสบเฉียบพลัน (ไข้หวัด)', 101], ['U51.21', 'ไอ', 58], ['U57.33', 'กล้ามเนื้อฉีกแยก บริเวณเชิงกรานและต้นขา', 47], ['U60.11', 'เนื้อสมองตายเพราะขาดเลือด ไม่ระบุรายละเอียด', 30], ['U57.34', 'กล้ามเนื้อเคล็ด แขนท่อนปลาย', 27], ['U60.31', 'กลุ่มอาการเคลื่อนที่ไม่ได้', 25], ['U57.39', 'กล้ามเนื้อเคล็ด ไม่ระบุตำแหน่ง', 17], ['U60.21', 'โรคอัมพาตครึ่งซีก', 16]];
+const KDEF = {
+  persons: 'จำนวนผู้ได้รับยาสมุนไพรไม่นับซ้ำ (COUNT DISTINCT PID) ตามตัวกรองทั้งหมด',
+  value: 'ผลรวมมูลค่ายาสมุนไพรที่จ่าย (บาท) ÷ 1,000,000',
+  avg: 'จำนวนครั้งการจ่ายยา ÷ จำนวนผู้รับยา (ไม่นับซ้ำ)',
+  cpp: 'มูลค่ายารวม ÷ จำนวนผู้รับยา (ไม่นับซ้ำ)'
+};
+const zoneOf = (p) => ZONES.findIndex((z) => z.indexOf(p) > -1);
+const provW = (p) => { const zi = zoneOf(p); const z = ZONES[zi]; const ws = z.map((x) => 0.6 + H(x)); return ZW[zi] * ws[z.indexOf(p)] / sum(ws); };
+const PROVS = [].concat.apply([], ZONES);
+let UD = null; const UBY = {};
+const unitsOf = (p) => {
+  if (!UD || !p) return [];
+  if (UBY[p]) return UBY[p];
+  const pi = PROVS.indexOf(p);
+  const list = UD.u.filter((x) => x[2] === pi).map((x) => ({ n: x[0], code: x[1], a: UD.affs[x[3]], t: UD.types[x[4]] })).filter((u) => EXCL_T.indexOf(u.t) < 0);
+  const ws = list.map((u) => (TW[u.t] || 1) * (0.3 + H(u.n + u.code))); const s = sum(ws) || 1; const pv = provW(p);
+  list.forEach((u, i) => { u.w = pv * ws[i] / s; });
+  return (UBY[p] = list);
+};
+const unitLabel = (u) => u.n + (u.code ? ' [' + u.code + ']' : '');
+const isSet = (x) => x !== undefined && x !== null && x !== '' && x !== 'ทั้งหมด';
+const typesFor = (aff) => isSet(aff) ? TYPES_BY_AFF[aff] : ALL_TYPES;
+const unitOk = (u, v) => (!isSet(v.aff) || u.a === v.aff) && (!isSet(v.utype) || u.t === v.utype);
+function geoOf(v) {
+  const tl = typesFor(v.aff);
+  const utF = isSet(v.utype) ? (TSH[v.utype] || 0) / (sum(tl.map((t) => TSH[t] || 0)) || 1) : 1;
+  const gF = (isSet(v.aff) ? AFF[v.aff] : 1) * utF;
+  if (isSet(v.unit) && isSet(v.prov) && UD) {
+    const u = unitsOf(v.prov).find((x) => unitLabel(x) === v.unit) || { w: 0 };
+    const ws = MONTHS.map((m) => 0.8 + 0.4 * H(v.unit + m)); const s = sum(ws);
+    return { lv: 3, level: 'รายเดือน – ' + v.unit, ch: MONTHS.map((m, i) => ({ k: m, w: u.w * ws[i] / s })) };
+  }
+  if (isSet(v.prov)) {
+    if (!UD) return { lv: 2, level: 'รายหน่วยบริการ – จ.' + v.prov + ' (กำลังโหลดรายชื่อหน่วยบริการ…)', ch: [{ k: 'จ.' + v.prov, w: provW(v.prov) * gF, other: true }] };
+    const us = unitsOf(v.prov).filter((u) => unitOk(u, v)).sort((a, b) => b.w - a.w);
+    const top = us.slice(0, 15).map((u) => ({ k: unitLabel(u), short: u.n, w: u.w }));
+    const rest = us.slice(15);
+    if (rest.length) top.push({ k: 'อื่น ๆ (' + rest.length.toLocaleString('en-US') + ' แห่ง)', w: sum(rest.map((u) => u.w)), other: true });
+    return { lv: 2, level: 'รายหน่วยบริการ – จ.' + v.prov + ' (' + us.length.toLocaleString('en-US') + ' แห่ง · แสดง 15 อันดับแรก)', ch: top };
+  }
+  if (isSet(v.zone)) { const zi = parseInt(v.zone.replace(/\D/g, ''), 10) - 1; return { lv: 1, level: 'รายจังหวัด – ' + v.zone, ch: ZONES[zi].map((p) => ({ k: p, w: provW(p) * gF })) }; }
+  return { lv: 0, level: 'รายเขตสุขภาพ', ch: ZW.map((w, i) => ({ k: 'เขต ' + (i + 1), w: w * gF })) };
+}
+const sortRows = (rows, c) => rows.slice().sort((a, b) => c.k === 'n' ? a.n.localeCompare(b.n, 'th') * c.d : (a[c.k] - b[c.k]) * c.d);
+const arrow = (c, k) => c.k === k ? (c.d < 0 ? ' ▼' : ' ▲') : ' ↕';
+const dim = (on, any) => any && !on ? 'opacity: .35' : '';
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { open: null, v: {}, herb: [], start: '', end: '', hide: false, metric: { age: 'n', geo: 'n', rt: 'n' }, sort: { dis: { k: 'cn', d: -1 }, val: { k: 'vn', d: -1 }, cnt: { k: 'cn', d: -1 } }, ageView: -1, toast: '', info: null };
+  }
+  componentDidMount() {
+    if (UD) { this.setState({ ud: 1 }); return; }
+    fetch(UNITS_URL).then((r) => r.json()).then((d) => { UD = d; this.setState({ ud: 1 }); }).catch(() => this.setState({ udErr: 1 }));
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  setV(patch, del) {
+    const n = Object.assign({}, this.state.v, patch || {});
+    (del || []).forEach((k) => delete n[k]);
+    this.setState({ v: n, open: null });
+  }
+  flip(key, val, del) { this.state.v[key] === val ? this.setV(null, [key].concat(del || [])) : this.setV({ [key]: val }, del); }
+  say(m) { clearTimeout(this._t); this.setState({ toast: m }); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  toggleOf(id) {
+    const m = this.state.metric[id];
+    const set = (x) => () => this.setState({ metric: Object.assign({}, this.state.metric, { [id]: x }) });
+    return { a: m === 'n' ? 'on' : '', b: m === 'v' ? 'on' : '', setA: set('n'), setB: set('v') };
+  }
+  sorter(id) {
+    const c = this.state.sort[id];
+    const set = (k) => () => { const cur = this.state.sort[id]; const d = cur.k === k ? -cur.d : (k === 'n' ? 1 : -1); this.setState({ sort: Object.assign({}, this.state.sort, { [id]: { k, d } }) }); };
+    return { c, sN: set('n'), sC: set('cn'), sV: set('vn'), aN: arrow(c, 'n'), aC: arrow(c, 'cn'), aV: arrow(c, 'vn') };
+  }
+  makeFilters(defs) {
+    const s = this.state, v = s.v;
+    return defs.map((d) => {
+      const disabled = !d.opts;
+      const value = disabled ? d.off : (v[d.id] || d.def || 'ทั้งหมด');
+      const open = s.open === d.id && !disabled;
+      return {
+        id: d.id, label: d.label, badge: d.badge || '', value, open, disabled, aria: d.label + ': ' + value,
+        cls: 'sel' + (open ? ' on' : (isSet(v[d.id]) && d.id !== 'year' ? ' set' : '')),
+        menuStyle: 'width: ' + (d.w || 200) + 'px',
+        toggle: () => this.setState({ open: s.open === d.id ? null : d.id }),
+        hasSearch: !!d.search, qLabel: d.qLabel || 'ค้นหา…', q: (s.qs || {})[d.id] || '', note: d.note || '',
+        setQ: (e) => this.setState({ qs: Object.assign({}, s.qs, { [d.id]: e.target.value }) }),
+        opts: (d.opts || []).filter((o) => { const q = ((s.qs || {})[d.id] || '').trim(); return !d.search || !q || o === 'ทั้งหมด' || o.indexOf(q) > -1; }).slice(0, d.search ? 200 : 9999).map((o) => ({
+          label: o, st: '', on: o === value, hub: d.hub === o, cls: 'opt' + (o === value ? ' picked' : ''),
+          pick: () => {
+            const n = Object.assign({}, v); n[d.id] = o;
+            (d.reset || []).forEach((r) => delete n[r]);
+            if (!isSet(o)) delete n[d.id];
+            if (d.id === 'prov' && isSet(o)) n.zone = 'เขตสุขภาพที่ ' + (zoneOf(o) + 1);
+            this.setState({ v: n, open: null });
+          }
+        }))
+      };
+    });
+  }
+  renderVals() {
+    const s = this.state, v = s.v, sel = s.herb;
+    const all = (xs) => ['ทั้งหมด'].concat(xs);
+    const zi = isSet(v.zone) ? parseInt(v.zone.replace(/\D/g, ''), 10) - 1 : -1;
+    const provs = zi >= 0 ? ZONES[zi] : PROVS.slice().sort((a, b) => a.localeCompare(b, 'th'));
+    const units = isSet(v.prov) && UD ? unitsOf(v.prov).filter((u) => unitOk(u, v)).map(unitLabel) : null;
+    const filtersA = this.makeFilters([
+      { id: 'year', label: 'ปีงบประมาณ', opts: ['2569', '2568', '2567', '2566'], def: '2567' },
+      { id: 'zone', label: 'เขตสุขภาพ', opts: all(ZW.map((_, i) => 'เขตสุขภาพที่ ' + (i + 1))), reset: ['prov', 'unit'] },
+      { id: 'prov', label: 'จังหวัด', opts: all(provs), w: 240, reset: ['unit'] },
+      { id: 'aff', label: 'สังกัด', badge: 'ปรับใหม่', opts: all(Object.keys(AFF)), hub: 'กรมการแพทย์แผนไทยและการแพทย์ทางเลือก', w: 330, reset: ['utype', 'unit'] },
+      { id: 'utype', label: 'ประเภทหน่วยบริการ', badge: 'ตามสังกัด', opts: all(typesFor(v.aff)), w: 340, reset: ['unit'] },
+      { id: 'unit', label: 'ชื่อหน่วยบริการ', badge: 'รายชื่อจริง', opts: all(units || []), reset: ['sub'], off: isSet(v.prov) ? (s.udErr ? 'โหลดรายชื่อไม่สำเร็จ' : 'กำลังโหลดรายชื่อ…') : 'เลือกจังหวัดก่อน', w: 420, search: true, qLabel: 'ค้นหาชื่อหรือรหัสหน่วยบริการ…', note: (units ? 'รายชื่อจากทะเบียนสถานพยาบาล (กำลังใช้งาน) · ' + units.length.toLocaleString('en-US') + ' แห่งตามตัวกรอง' : (isSet(v.prov) ? 'กำลังโหลดรายชื่อหน่วยบริการ…' : 'เลือกจังหวัดเพื่อแสดงรายชื่อหน่วยบริการ · เลือกบริการย่อยได้ทันที')) + ' · ไม่รวมศูนย์วิชาการ / สสจ. / สสอ.' },
+      { id: 'stype', label: 'ประเภทบริการ', opts: all(STK), w: 220 },
+      { id: 'fund', label: 'กองทุน (สิทธิการรักษา)', badge: 'ปรับใหม่', opts: all(Object.keys(FUND)), w: 300 }
+    ]);
+    // ชื่อหน่วยบริการ: บริการย่อย (คลินิกอายุวัฒนะ) เป็นตัวเลือกย่อยใต้หน่วยบริการ
+    const fu = filtersA.find((x) => x.id === 'unit');
+    if (fu) {
+      const uv = isSet(v.unit) ? v.unit : 'ทั้งหมด';
+      const subRows = (u) => [{ label: '— ' + AYU_SVC + ' (บริการย่อย)', on: false, cls: 'opt', st: 'padding-left: 28px; font-size: 11.5px; color: #6B5D50; cursor: default; min-height: 28px', pick: () => {} }].concat(AYU.map((a) => ({
+        label: a, on: uv === u && v.sub === a, cls: 'opt' + (uv === u && v.sub === a ? ' picked' : ''), st: 'padding-left: 44px; font-size: 12px',
+        pick: () => { const n = Object.assign({}, v); if (u === 'ทั้งหมด') delete n.unit; else n.unit = u; if (v.sub === a) delete n.sub; else n.sub = a; this.setState({ v: n, open: null }); }
+      })));
+      const out = [];
+      fu.opts.forEach((o) => { if (o.label === uv) { o.on = !isSet(v.sub); o.cls = 'opt' + (o.on ? ' picked' : ''); } out.push(o); if (o.label === uv) subRows(uv).forEach((r) => out.push(r)); });
+      fu.opts = out;
+      if (isSet(v.sub)) { fu.value = (isSet(v.unit) ? v.unit : 'ทุกหน่วยบริการ') + ' › ' + v.sub; fu.aria = fu.label + ': ' + fu.value; fu.cls = 'sel' + (fu.open ? ' on' : ' set'); }
+    }
+
+    // herb tree
+    const isOn = (id) => id === 'ed' ? (sel.indexOf('ed32') > -1 && sel.indexOf('edn') > -1) : id === 'all' ? sel.length === 0 : sel.indexOf(id) > -1;
+    const setHerb = (n) => { if (n.length === 3) n = []; const nv = Object.assign({}, v); delete nv.drug; this.setState({ herb: n, v: nv }); };
+    const pickHerb = (id) => () => {
+      let n = sel.slice();
+      if (id === 'all') n = [];
+      else if (id === 'ed') n = isOn('ed') ? n.filter((x) => x !== 'ed32' && x !== 'edn') : Array.from(new Set(n.concat(['ed32', 'edn'])));
+      else n = n.indexOf(id) > -1 ? n.filter((x) => x !== id) : n.concat([id]);
+      setHerb(n);
+    };
+    const herbDefs = [
+      { id: 'all', label: 'ทั้งหมด', code: '', lvl: 0 }, { id: 'ed', label: 'ยาสมุนไพรในบัญชียาหลักแห่งชาติ', code: '(ED)', lvl: 0 },
+      { id: 'ed32', label: 'ยาสมุนไพร 32 รายการ', code: '(32 รายการ)', lvl: 1 }, { id: 'edn', label: 'ยาสมุนไพรไม่อยู่ใน 32 รายการ', code: '(Non-32)', lvl: 1 },
+      { id: 'ned', label: 'ยาสมุนไพรนอกบัญชียาหลักแห่งชาติ', code: '(Non-ED)', lvl: 0 }
+    ];
+    const herbOpts = herbDefs.map((d) => {
+      const on = isOn(d.id);
+      return {
+        label: d.label, code: d.code, indent: d.lvl ? 'padding-left: 34px' : (d.id === 'all' ? '' : 'font-weight: 500'), mark: on ? '✓' : '',
+        box: 'width: 16px; height: 16px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex: none; border: 1.5px solid ' + (on ? '#2E6B3A; background: #2E6B3A; color: #fff' : '#B9AB95; background: #fff; color: #fff'),
+        pick: pickHerb(d.id)
+      };
+    });
+    const names = { ed32: '32 รายการ', edn: 'Non-32', ned: 'Non-ED' };
+    let herbLabel = 'ทั้งหมด';
+    if (sel.length) herbLabel = isOn('ed') ? ('ED' + (sel.indexOf('ned') > -1 ? ', Non-ED' : '')) : sel.map((x) => names[x]).join(', ');
+    const groupOk = (g) => sel.length === 0 || sel.indexOf(g) > -1;
+    const filtersB = this.makeFilters([{ id: 'drug', label: 'รายการยา', search: true, qLabel: 'ค้นหาชื่อยา…', note: 'Mockup แสดง 14 รายการตัวอย่าง · ระบบจริงดึงยาสมุนไพรทุกรายการจาก Drug Catalogue ตามกลุ่มที่เลือก', opts: all(DRUGS.filter((d) => groupOk(d[1])).map((d) => d[0])), w: 320 }]);
+
+    // mock engine
+    const base = {}; Object.keys(v).forEach((k) => { if (NOTKEY.indexOf(k) < 0) base[k] = v[k]; });
+    const key = JSON.stringify(base) + sel.join(',') + s.start + s.end;
+    const T = (t) => H(key + t);
+    let dF = 1, dateWarn = false;
+    if (s.start && s.end) { const d = (new Date(s.end) - new Date(s.start)) / 864e5 + 1; if (d <= 0) { dF = 0; dateWarn = true; } else dF = Math.min(1, d / 365); }
+    const F0 = (YEARF[v.year || '2567'] || 1) * (isSet(v.sub) ? 0.2 * (0.8 + 0.4 * H(v.sub)) : 1) * dF;
+    const g = geoOf(v);
+    const VB0 = sum(g.ch.map((c) => c.w)) * F0;
+    const drugs = DRUGS.filter((d) => groupOk(d[1]) && (!isSet(v.drug) || v.drug === d[0]))
+      .map((d) => { const c = VB0 * d[2] / DW * (0.85 + 0.3 * T(d[0])); return { n: d[0], g: d[1], c0: c, p: d[3], unit: d[4], qp: d[5] }; });
+    const D0 = sum(drugs.map((d) => d.c0));
+    const herbShare = VB0 > 0 ? D0 / VB0 : 0;
+    const pvAvg = D0 ? sum(drugs.map((d) => d.c0 * d.p)) / D0 : 0;
+
+    // shares for cross filters (stable)
+    const fk = Object.keys(FUND); const fw = fk.map((f, i) => FUND[f] * (0.9 + 0.2 * T('f' + i))); const FS = {}; fk.forEach((f, i) => { FS[f] = fw[i] / sum(fw); });
+    const os = 0.56 + (T('o') - 0.5) * 0.08; const SS = {}; SS[STK[0]] = os; SS[STK[1]] = 1 - os;
+    const mp = 0.488 + (T('g') - 0.5) * 0.06, up = 0.002 + 0.004 * T('u'); const GS = { m: mp, f: 1 - mp - up, u: up };
+    const aw = [0.08, 0.13, 0.21, 0.29, 0.29].map((w, i) => w * (0.85 + 0.3 * T('age' + i))); const AS = aw.map((w) => w / sum(aw));
+    const dw = sum(DIS.map((d) => d[2])); const XS = {}; DIS.forEach((d) => { XS[d[1]] = 0.6 * d[2] / dw * (0.8 + 0.4 * T(d[1])); });
+    const fF = isSet(v.fund) ? FS[v.fund] : 1, sF = isSet(v.stype) ? SS[v.stype] : 1, gF = v.gender ? GS[v.gender] : 1, aF = isSet(v.age) ? AS[v.age] : 1, xF = v.dx ? XS[v.dx] : 1;
+    const M = fF * sF * gF * aF * xF;
+    const V = D0 * M, value = V * pvAvg;
+    const avgB = 1.1 + 0.2 * T('a');
+    const persons = V > 0 ? V / avgB : 0;
+
+    const kd = [
+      ['persons', 'จำนวนผู้รับยาสมุนไพรทั้งหมด', '(' + herbLabel + ')', fmt(persons), 'คน', 'background: #EEF4FD; border-color: #A9C1EA', '#1F3B6E'],
+      ['value', 'มูลค่าการใช้ยาสมุนไพรทั้งหมด', '', (value / 1e6).toFixed(2), 'ล้านบาท', 'background: #F2F8EF; border-color: #B5D3A6', '#2E5A1F'],
+      ['avg', 'การจ่ายยาเฉลี่ย', '', V > 0 ? avgB.toFixed(2) : '0.00', 'ครั้ง/คน', 'background: #FFF8EA; border-color: #EAC97D', '#8A6414'],
+      ['cpp', 'ค่าใช้จ่ายเฉลี่ย', '', fmt(persons ? value / persons : 0), 'บาท/คน', 'background: #FDF0F0; border-color: #E3A5A5', '#8E1F1F']
+    ];
+    const kpis = kd.map((x) => ({ t: x[1], sub: x[2], v: x[3], u: x[4], style: x[5] + '; position: relative', vstyle: 'font-size: 24px; line-height: 1.1; color: ' + x[6], def: KDEF[x[0]], open: s.info === x[0], aria: 'นิยาม ' + x[1], info: () => this.setState({ info: s.info === x[0] ? null : x[0] }) }));
+
+    const pdPts = sum(drugs.filter((d) => d.g !== 'ned').map((d) => d.c0)) * M * 2, npPts = sum(drugs.filter((d) => d.g === 'ned').map((d) => d.c0)) * M * 1.8;
+    const pdOn = sel.length > 0 && sel.indexOf('ned') < 0, nedOn = sel.length === 1 && sel[0] === 'ned';
+    const pt = {
+      total: fmt(pdPts + npPts), pd: fmt(pdPts), ned: fmt(npPts), pdP: pct(pdPts, pdPts + npPts), nedP: pct(npPts, pdPts + npPts), pdOn, nedOn,
+      pdSt: 'background: #F2F8EF;' + (pdOn ? ' box-shadow: inset 0 0 0 1.5px #2E6B3A;' : '') + (nedOn ? ' opacity: .4' : ''),
+      nedSt: 'background: #FBF3E4;' + (nedOn ? ' box-shadow: inset 0 0 0 1.5px #8A6414;' : '') + (pdOn ? ' opacity: .4' : ''),
+      pickPd: () => setHerb(pdOn && isOn('ed') ? [] : ['ed32', 'edn']), pickNpd: () => setHerb(nedOn ? [] : ['ned'])
+    };
+
+    const Pg = D0 * fF * sF * aF * xF / avgB;
+    const gender = ['m', 'f', 'u'].map((id) => {
+      const n = Pg * GS[id], on = v.gender === id;
+      return { l: GL[id], v: fmt(n), p: pct(n, Pg), c: GC[id], on, vs: 'font-size: 20px; color: ' + GC[id], st: (on ? 'background: #F3F7F1; box-shadow: inset 0 0 0 1.5px ' + GC[id] + ';' : '') + dim(on, !!v.gender), pick: () => this.flip('gender', id) };
+    });
+
+    const Vo = D0 * fF * gF * aF * xF;
+    const orows = STK.map((k) => { const c = Vo * SS[k], on = v.stype === k; return { k: k.indexOf('OPD') > -1 ? 'OPD' : 'IPD', cn: c, c: fmt(c), v: fmt(c * pvAvg), vn: c * pvAvg, on, cls: on ? 'hl' : '', pick: () => this.flip('stype', k) }; });
+    const op = { rows: orows, c: fmt(sum(orows.map((r) => r.cn))), v: fmt(sum(orows.map((r) => r.vn))), opdP: pct(orows[0].cn, sum(orows.map((r) => r.cn))), ipdP: pct(orows[1].cn, sum(orows.map((r) => r.cn))), cO: '#3D6B2C', cI: '#A9C79A' };
+
+    const Va = D0 * fF * sF * gF * xF;
+    const am = s.metric.age === 'v';
+    const aval = (n, i) => am ? n * pvAvg * (0.85 + 0.3 * H('av' + i)) : n;
+    let abars;
+    if (s.ageView < 0) {
+      const av = AS.map((x, i) => aval(Va * x, i)); const mx = Math.max.apply(null, av.concat([1]));
+      abars = AGES.map((k, i) => ({ k, v: fmt(av[i]), h: (av[i] / mx * 88).toFixed(1) + '%', tip: k + ': ' + fmt(av[i]) + (am ? ' บาท' : ' ครั้ง') + ' — คลิกเพื่อกรอง', st: dim(v.age === i, isSet(v.age)), pick: () => this.flip('age', i) }));
+    } else {
+      const gi = s.ageView; const ws = Array.from({ length: 10 }, (_, j) => 0.7 + 0.6 * H('y' + gi + j)); const wsum = sum(ws);
+      const av = ws.map((w) => aval(Va * AS[gi] * w / wsum, gi)); const mx = Math.max.apply(null, av.concat([1]));
+      abars = ws.map((_, j) => ({ k: (AGE0[gi] + j) + ' ปี', v: fmt(av[j]), h: (av[j] / mx * 88).toFixed(1) + '%', tip: (AGE0[gi] + j) + ' ปี: ' + fmt(av[j]), st: '', pick: () => this.setV({ age: gi }) }));
+    }
+    const age = {
+      bars: abars, viewOpen: s.open === 'ageView', viewLabel: s.ageView < 0 ? 'ทุกกลุ่มอายุ' : AGES[s.ageView],
+      toggleView: () => this.setState({ open: s.open === 'ageView' ? null : 'ageView' }),
+      views: [-1, 0, 1, 2, 3, 4].map((i) => ({ label: i < 0 ? 'ทุกกลุ่มอายุ' : 'ดูรายอายุ ' + AGES[i], cls: 'opt' + (s.ageView === i ? ' picked' : ''), pick: () => this.setState({ ageView: i, open: null }) }))
+    };
+
+    const gm = s.metric.geo === 'v';
+    const bvn = g.ch.map((c) => c.w * F0 * herbShare * M);
+    const bv = bvn.map((x) => gm ? x * pvAvg : x);
+    const bmax = Math.max.apply(null, bv.concat([1]));
+    const bavg = bv.length ? sum(bv) / bv.length : 0;
+    const drill = (c, i) => {
+      if (g.lv === 0) return () => this.setV({ zone: 'เขตสุขภาพที่ ' + (i + 1) }, ['prov', 'unit']);
+      if (g.lv === 1) return () => this.setV({ prov: c.k }, ['unit']);
+      if (g.lv === 2) return c.other ? () => this.say('รวมหน่วยบริการที่เหลือ — เลือกจาก Filter หน่วยบริการเพื่อดูรายแห่ง') : () => this.setV({ unit: c.k });
+      return () => {};
+    };
+    const upTo = g.lv === 3 ? ['ระดับจังหวัด', ['unit']] : g.lv === 2 ? ['ระดับเขต', ['prov', 'unit']] : ['ทั้งประเทศ', ['zone', 'prov', 'unit']];
+    const geo = {
+      level: g.level, leaf: g.lv === 3, up: g.lv > 0, upLabel: upTo[0], goUp: () => this.setV(null, upTo[1]),
+      hint: g.lv < 3 ? 'คลิกแท่งเพื่อเจาะลึกระดับถัดไป' : 'ระดับล่างสุด: รายเดือนของหน่วยบริการ',
+      hasAvg: bavg > 0 && bv.length > 1, avg: fmt(bavg) + (gm ? ' บาท' : ' ครั้ง'), avgPos: (bavg / bmax * 90).toFixed(1) + '%',
+      bars: g.ch.map((c, i) => ({ k: c.short || c.k, v: gm ? (bv[i] >= 1e6 ? (bv[i] / 1e6).toFixed(2) + 'M' : fmt(bv[i] / 1e3) + 'K') : fmt(bv[i]), h: (bv[i] / bmax * 90).toFixed(1) + '%', tip: c.k + ': ' + fmt(bvn[i]) + ' ครั้ง / ' + fmt(bvn[i] * pvAvg) + ' บาท', pick: drill(c, i) }))
+    };
+
+    const rm = s.metric.rt === 'v';
+    const Vr = D0 * sF * gF * aF * xF;
+    let acc = 0; const stops = [];
+    const rItems = fk.map((f, i) => {
+      const n = Vr * FS[f] * (rm ? pvAvg * (0.9 + 0.2 * H('rv' + i)) : 1); return { k: f, c: FCOL[i], n, on: v.fund === f };
+    });
+    const rTot = sum(rItems.map((r) => r.n));
+    rItems.forEach((r) => { const p = rTot ? r.n / rTot * 100 : 0; stops.push(r.c + ' ' + acc.toFixed(2) + '% ' + (acc + p).toFixed(2) + '%'); acc += p; r.v = fmt(r.n); r.p = p.toFixed(1) + '%'; r.st = isSet(v.fund) && !r.on ? 'opacity: .35' : (r.on ? 'background: #F3F7F1' : ''); r.pick = () => this.flip('fund', r.k); });
+    const rt = { items: rItems, total: rm ? (rTot / 1e6).toFixed(2) : fmt(rTot), unit: rm ? (rm ? 'บาท' : 'ครั้ง') : 'ครั้ง', bg: rTot ? 'conic-gradient(' + stops.join(', ') + ')' : '#EFE6D6' };
+    if (rm) { rt.unit = 'บาท'; rt.total = (rTot / 1e6).toFixed(2) + 'M'; }
+
+    const Vx = D0 * fF * sF * gF * aF;
+    const disRaw = DIS.map((d) => { const c = Vx * XS[d[1]]; return { code: d[0], n: d[1], cn: c, vn: c * pvAvg * (0.8 + 0.4 * H(d[1])) }; });
+    const dM = fF * sF * gF * aF * xF;
+    const drugRows = drugs.map((d) => ({ n: d.n, cn: d.c0 * dM, vn: d.c0 * dM * d.p, unit: d.unit, qn: d.c0 * dM * d.qp }));
+    const byVal = drugRows.slice().sort((a, b) => b.vn - a.vn).slice(0, 10);
+    const byCnt = drugRows.slice().sort((a, b) => b.cn - a.cn).slice(0, 10);
+    const dlMsg = (n) => () => this.say('กำลังส่งออก "' + n + '" เป็นไฟล์ Excel (จำลอง) ตามตัวกรองปัจจุบัน');
+    const tbl = (id, title, col, rows, hint, pickKey) => {
+      const so = this.sorter(id);
+      const out = sortRows(rows, so.c).map((r, i) => {
+        const on = v[pickKey] === r.n;
+        return { i: i + 1, n: r.n, code: r.code || '', q: r.unit ? fmt(r.qn) + ' ' + r.unit : '', c: fmt(r.cn), v: fmt(r.vn), on, cls: on ? 'hl' : '', pick: () => this.flip(pickKey, r.n) };
+      });
+      return { title, col, hint, so, rows: out, dl: dlMsg(title), c: fmt(sum(rows.map((r) => r.cn))), v: fmt(sum(rows.map((r) => r.vn))) };
+    };
+    const dis = tbl('dis', 'โรคที่สั่งจ่ายยา (Top 10)', 'ชื่อโรค', disRaw, 'คลิกชื่อโรคเพื่อกรองทั้งแดชบอร์ด · จำนวนนับเป็นครั้งการจ่ายยา', 'dx');
+    const tops = [
+      tbl('val', 'มูลค่ายาที่มีการจ่าย (Top 10)', 'ชื่อยา', byVal, 'คลิกชื่อยาเพื่อกรอง · ปริมาณแสดงตามหน่วยยา', 'drug'),
+      tbl('cnt', 'ยาที่สั่งการจ่าย (Top 10)', 'ชื่อยา', byCnt, 'คลิกชื่อยาเพื่อกรอง · ปริมาณแสดงตามหน่วยยา', 'drug')
+    ];
+
+    const chips = [];
+    const add = (l, del, more) => chips.push({ l, has: !!(del || more), aria: 'ลบตัวกรอง ' + l, rm: () => { if (more) more(); if (del) this.setV(null, del); } });
+    add('ปีงบประมาณ ' + (v.year || '2567'), v.year ? ['year'] : null);
+    if (s.start || s.end) add('วันที่ ' + (s.start || '…') + ' ถึง ' + (s.end || '…'), null, () => this.setState({ start: '', end: '' }));
+    if (isSet(v.unit)) add(v.unit, ['unit']); else if (isSet(v.prov)) add('จ.' + v.prov, ['prov', 'unit']); else if (isSet(v.zone)) add(v.zone, ['zone', 'prov', 'unit']); else add('ทั้งประเทศ', null);
+    ['aff', 'utype', 'sub', 'stype', 'fund'].forEach((x) => { if (isSet(v[x])) add(x === 'sub' ? AYU_SVC + ' · ' + v[x] : v[x], [x]); });
+    if (sel.length) add('ยาสมุนไพร: ' + herbLabel, null, () => setHerb([]));
+    if (isSet(v.drug)) add(v.drug, ['drug']);
+    if (v.gender) add(GL[v.gender], ['gender']);
+    if (isSet(v.age)) add('อายุ ' + AGES[v.age], ['age']);
+    if (v.dx) add('โรค: ' + v.dx, ['dx']);
+
+    return {
+      filtersA, filtersB, herbOpts, herbLabel,
+      herbOpen: s.open === 'herb', herbClass: 'sel' + (s.open === 'herb' ? ' on' : (sel.length ? ' set' : '')),
+      toggleHerb: () => this.setState({ open: s.open === 'herb' ? null : 'herb' }),
+      start: s.start, end: s.end, dateWarn, chips,
+      showFilter: !s.hide, hideLabel: s.hide ? 'แสดงตัวกรอง' : 'ซ่อนตัวกรอง', toggleHide: () => this.setState({ hide: !s.hide, open: null }),
+      userOpen: s.open === 'user', toggleUser: () => this.setState({ open: s.open === 'user' ? null : 'user' }),
+      userAct: () => { this.setState({ open: null }); this.say('เมนูผู้ใช้งาน (จำลอง)'); },
+      setStart: (e) => this.setState({ start: e.target.value }), setEnd: (e) => this.setState({ end: e.target.value }),
+      clear: () => this.setState({ v: {}, herb: [], open: null, start: '', end: '', ageView: -1 }),
+      tg: { age: this.toggleOf('age'), geo: this.toggleOf('geo'), rt: this.toggleOf('rt') },
+      dl: { op: dlMsg('สรุปข้อมูลผู้รับบริการ') }, toast: s.toast,
+      kpis, pt, gender, op, age, geo, rt, tops, dis
+    };
+  }
+}
+</script>
+</body>
+</html>

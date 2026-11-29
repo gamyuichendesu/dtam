@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/img/dtam-logo.png">
+<title>DTAM Data Hub Dashboard — KPI ดัชนีชี้วัด</title>
+<script src="assets/js/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Prompt',system-ui,sans-serif;color:#2B2118;background:#FBF8F1}
+a{color:#6E4E3F}a:hover{color:#4E3D36}
+.card{background:#fff;border:1px solid #EFE6D6;border-radius:12px;padding:14px 16px;box-sizing:border-box;min-width:0}
+.ctitle{margin:0;font-size:14px;font-weight:600}
+.lbl{font-size:11.5px;color:#5C4E42;margin-bottom:3px;display:flex;gap:6px;align-items:center}
+.sel{width:100%;height:34px;border:1px solid #DCCFB9;border-radius:18px;background:#fff;font:inherit;font-size:12px;color:#2B2118;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px;box-sizing:border-box;cursor:pointer;text-align:left}
+.sel:disabled{background:#F4F0EA;color:#8A7D70;cursor:not-allowed}
+.sel.on{border-color:#8A5A14;box-shadow:0 0 0 3px #F3E6CC}
+.sel.set{border-color:#8A5A14;background:#FCF7EC}
+.menu{position:absolute;top:58px;left:0;z-index:30;background:#fff;border:1px solid #DCCFB9;border-radius:12px;box-shadow:0 12px 28px rgba(43,33,24,.16);padding:6px;box-sizing:border-box;max-height:320px;overflow-y:auto}
+.opt{width:100%;border:0;background:transparent;font:inherit;font-size:12.5px;color:#2B2118;text-align:left;padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:36px}
+.opt:hover{background:#F4EFE5}
+.opt.picked{background:#8A5A14;color:#fff}
+.new{font-size:11px;font-weight:600;color:#9A3412;background:#FFEDD5;border-radius:8px;padding:1px 6px}
+.chip{font-size:11.5px;background:#F1E9E3;color:#4E3D36;border-radius:12px;padding:2px 4px 2px 10px;display:inline-flex;align-items:center;gap:2px;min-height:24px}
+.chip button{border:0;background:transparent;font:inherit;font-size:13px;color:#6E564C;cursor:pointer;width:22px;height:22px;border-radius:50%;padding:0}
+.chip button:hover{background:#E3D6CC}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-weight:500;color:#4A3D33;text-align:right;padding:5px 8px;border-bottom:1px solid #E6DCCB;background:#FBF6EC;white-space:nowrap}
+.tbl td{padding:6px 8px;text-align:right;border-bottom:1px solid #F2ECE1}
+.tbl .l{text-align:left}
+.tbl tfoot td{background:#F3E9D6;font-weight:600;border:0}
+.thb{border:0;background:transparent;font:inherit;font-weight:500;color:inherit;cursor:pointer;padding:4px 2px;white-space:nowrap}
+.thb:hover{color:#6E564C;text-decoration:underline}
+.lnk{border:0;background:transparent;font:inherit;color:#2B2118;cursor:pointer;padding:2px 0;text-align:left;text-decoration:underline dotted #B9AB95;text-underline-offset:3px}
+.lnk:hover{color:#6E564C}
+tr.hl td{background:#F6ECE6}
+.toggle{display:flex;border:1px solid #DCCFB9;border-radius:8px;overflow:hidden}
+.toggle button{border:0;background:#fff;font:inherit;font-size:11px;padding:4px 10px;color:#5C4E42;cursor:pointer;min-height:26px}
+.toggle button.on{background:#8A5A14;color:#fff}
+.barb{border:0;background:transparent;padding:0;font:inherit;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer;border-radius:6px 6px 0 0}
+.barb:hover{background:#F7F1EC}
+.barb:focus-visible,.rowb:focus-visible,.leg:focus-visible{outline:2px solid #6E564C;outline-offset:2px}
+.rowb{width:100%;border:0;background:transparent;font:inherit;color:inherit;text-align:left;padding:7px 8px;border-radius:8px;cursor:pointer;display:block}
+.rowb:hover{background:#FAF5EF}
+.leg{border:0;background:transparent;font:inherit;color:inherit;display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 6px;border-radius:6px;cursor:pointer;text-align:left;width:100%}
+.leg:hover{background:#F7F1EC}
+.ib{width:22px;height:22px;border-radius:50%;border:1px solid #CDBFAA;background:#fff;font:inherit;font-size:12px;font-style:italic;font-weight:600;color:#5C4E42;cursor:pointer;flex:none}
+.pop{position:absolute;right:12px;top:44px;z-index:10;width:240px;background:#2B2118;color:#fff;font-size:12px;line-height:1.5;border-radius:10px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.stat{background:#FBF6EC;border-radius:8px;padding:6px 10px;min-width:0}
+.stat .k{font-size:11px;color:#5C4E42}
+.stat b{font-size:18px}
+.empty{font-size:12.5px;color:#6B5D50;background:#FBF6EC;border-radius:10px;padding:14px;text-align:center}
+.mini{font:inherit;font-size:11px;border:1px solid #DCCFB9;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;min-height:28px;color:#2B2118}
+.mini:hover{background:#F7F1EC}
+.hint{font-size:11px;color:#6B5D50}
+.kcard{background:#fff;border:1px solid #EFE6D6;border-radius:14px;padding:16px 18px;box-sizing:border-box;min-width:0;font:inherit;color:#2B2118;text-align:left;display:flex;flex-direction:column;width:100%;box-shadow:0 1px 0 rgba(43,33,24,.04)}
+.kcard:focus-visible{outline:2px solid #B8862B;outline-offset:2px}
+.rowb:disabled{cursor:default}
+@media (max-width: 720px){aside{max-width:none!important;min-width:0!important;flex:1 1 100%!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;padding:10px 16px!important;gap:10px!important}aside>div:first-child{text-align:left!important}aside>div:first-child>div:first-child{padding:6px 8px!important}aside>div:first-child img{width:92px!important}aside>div:first-child>div:last-child{display:none}aside nav{flex-direction:row!important;flex-wrap:wrap;gap:4px!important;width:100%}aside nav a{padding:6px 10px!important;min-height:40px!important}}
+.tab{border:1px solid #DCCFB9;background:#fff;border-radius:16px;padding:4px 14px;font:inherit;font-size:12px;color:#2B2118;cursor:pointer;min-height:32px}
+.tab:hover{background:#F7F1EC}
+.tab.on{background:#6E564C;color:#fff;border-color:#6E564C}
+.fld{width:100%;height:34px;border:1px solid #DCCFB9;border-radius:8px;background:#fff;font:inherit;font-size:12.5px;color:#2B2118;padding:0 10px;box-sizing:border-box}
+textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
+.fld:focus{outline:none;border-color:#8A5A14;box-shadow:0 0 0 3px #F3E6CC}
+.fld:disabled{background:#F4F0EA;color:#8A7D70}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}
+.fs{border:1px solid #EFE6D6;border-radius:10px;padding:10px 12px;margin:0;min-width:0}
+.fs legend{padding:0 4px;font-weight:500}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;min-height:32px;padding:2px 8px;border-radius:8px;background:#FBF6EC}
+.chk input{width:16px;height:16px;accent-color:#8A5A14;margin:0}
+.note{font-size:12px;color:#7A4E0C;background:#FBEFD6;border-radius:8px;padding:8px 12px}
+.stat2{border:1px solid #EFE6D6;background:#fff;border-radius:12px;padding:12px 14px;text-align:left;font:inherit;color:#2B2118;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat2:hover{background:#FFFCF6;border-color:#DCCFB9}
+.stat2:focus-visible,.subnav:focus-visible{outline:2px solid #B8862B;outline-offset:2px}
+.tagb{display:inline-block;font-size:11px;font-weight:500;border-radius:10px;padding:1px 8px;background:#E3F1E8;color:#1F6B4A;white-space:nowrap}
+.tbl tr.hl td{background:#FBF4E6}
+.stat3{border:1px solid #EFE6D6;border-left:4px solid #8A5A14;background:#fff;border-radius:12px;padding:14px 16px;text-align:left;font:inherit;color:#2B2118;cursor:pointer;display:flex;flex-direction:column;min-width:0;box-shadow:0 1px 2px rgba(43,33,24,.05)}
+.stat3:hover{background:#FFFCF6}
+.stat3:focus-visible,.vbar:focus-visible,.btno:focus-visible,.btnf:focus-visible{outline:2px solid #B8862B;outline-offset:2px}
+.vbar{flex:1 1 0;min-width:0;height:100%;border:0;background:transparent;padding:0 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;font:inherit}
+.vbar .vv{position:absolute;left:0;right:0;top:-16px;text-align:center;font-size:10.5px;color:#4A3D33}
+.vbar:hover span:last-child{filter:brightness(1.25)}
+.tb2 thead th{background:#EAF2FA;color:#24406E;font-weight:600}
+.tb3 thead th{background:#F3ECE0;font-weight:600;padding:10px 8px}
+.tb3 td{padding:12px 8px;vertical-align:middle;border-bottom:1px solid #F2ECE1}
+.tb3 tbody tr:hover td{background:#FFFCF6}
+.btnb{font:inherit;font-size:12px;border:1px solid #A9C3E0;background:#EEF4FB;color:#24406E;border-radius:8px;padding:6px 12px;cursor:pointer;min-height:32px}
+.btnb[aria-pressed="true"]{background:#24406E;color:#fff}
+.btno{font:inherit;font-size:11px;line-height:1.3;border:1px solid #A9C3E0;background:#EEF4FB;color:#24406E;border-radius:8px;padding:5px 8px;cursor:pointer;display:flex;align-items:center;gap:4px;max-width:92px;text-align:center;min-height:36px}
+.btnf{font:inherit;font-size:11.5px;border:0;background:#5B8FC4;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;display:flex;align-items:center;gap:4px;min-height:32px;white-space:nowrap}
+.btno:hover{background:#E1ECF8}.btnf:hover{background:#4A7DB2}
+.subnav{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:#fff;font:inherit;font-size:12px;text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer;min-height:40px;box-sizing:border-box;opacity:.85}
+.subnav:hover{background:rgba(255,255,255,.12);opacity:1}
+.subnav.on{background:#fff;color:#7A5112;font-weight:600;opacity:1}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #FBF8F1">
+
+<aside style="flex: 1 1 200px; max-width: 220px; min-width: 180px; background: linear-gradient(180deg, #C99A2E 0%, #A87420 55%, #7A5112 100%); color: #fff; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="text-align: center">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: inline-block; box-shadow: 0 2px 8px rgba(0,0,0,.15)"><img src="assets/img/dtam-logo.png" alt="DTAM next" style="display: block; width: 150px; height: auto"></div>
+<div style="font-size: 11px; margin-top: 10px; line-height: 1.5">DTAM Data Hub Dashboard<br>ระบบแสดงผลข้อมูลการให้บริการ<br>และการจ่ายยาสมุนไพร</div>
+</div>
+<nav style="display: flex; flex-direction: column; gap: 6px">
+<a href="index.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 13h16l-2 7H6z"/><path d="M12 13c0-4 2-7 6-8-1 4-3 7-6 8z"/></svg>
+<span style="font-size: 12px; line-height: 1.3"><b>ยาสมุนไพร</b><br>Herbal medicine</span></a>
+<a href="service.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+<span style="font-size: 12px; line-height: 1.3"><b>บริการแพทย์แผนไทย</b><br>Thai Traditional Medicine</span></a>
+<a href="provider.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M15 10h4M15 13h3"/></svg>
+<span style="font-size: 12px; line-height: 1.3"><b>Provider ID</b><br>บุคลากรแพทย์แผนไทย</span></a>
+<div style="border-radius: 12px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); padding: 4px 4px 6px">
+<a href="#" aria-current="page" style="display: flex; gap: 10px; align-items: center; padding: 8px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/></svg>
+<span style="font-size: 12px; line-height: 1.3"><b>KPI</b><br>ดัชนีชี้วัด 2570</span></a>
+<div class="sub" role="group" aria-label="เมนูย่อย KPI" style="display: flex; flex-direction: column; gap: 3px; padding-left: 6px">
+<button type="button" class="{{view.dashCls}}" onClick="{{view.goDash}}" aria-pressed="{{view.dash}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>แดชบอร์ดรายงานผล</span></button>
+<button type="button" class="{{view.setCls}}" onClick="{{view.goSet}}" aria-pressed="{{view.set}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>รายงานผล &amp; ตั้งค่าความเชื่อมโยง</span></button>
+</div>
+</div>
+</nav>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 16px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; width: 100%">
+
+<header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 8">
+<div>
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; color: #1F4D2B">DTAM Data Hub Dashboard</h1>
+<div style="font-size: 14px; color: #5C4E42">KPI ดัชนีชี้วัด 2570 · {{view.name}}</div>
+</div>
+<div style="position: relative">
+<button type="button" onClick="{{toggleUser}}" aria-expanded="{{userOpen}}" style="display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #EFE6D6; border-radius: 28px; padding: 6px 16px 6px 6px; font: inherit; min-height: 44px; cursor: pointer">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #E3EFE0; border: 2px solid #2E6B3A; display: block"></span>
+<span style="text-align: left; font-size: 12px; line-height: 1.3"><b>กระทรวงสาธารณสุข</b><br>ผู้ใช้งาน</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{userOpen}}" hint-placeholder-val="{{ false }}">
+<div class="menu" style="width: 220px; left: auto; right: 0; top: 54px">
+<div style="padding: 8px 10px; font-size: 11.5px; color: #5C4E42">สิทธิ์: ผู้บริหารส่วนกลาง (ดูได้ทุกเขต)</div>
+<button type="button" class="opt" onClick="{{userAct}}">ข้อมูลผู้ใช้งาน</button>
+<button type="button" class="opt" onClick="{{userAct}}">คู่มือการใช้งาน</button>
+<button type="button" class="opt" onClick="{{userAct}}">ออกจากระบบ</button>
+</div>
+</sc-if>
+</div>
+</header>
+
+<sc-if value="{{view.dash}}" hint-placeholder-val="{{ true }}">
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{reg.stats}}" as="t" hint-placeholder-count="4">
+<button type="button" class="stat3" onClick="{{t.pick}}" style="{{t.st}}" title="{{t.tip}}">
+<span style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+<span style="min-width: 0"><span style="display: block; font-size: 12.5px; color: #5C4E42">{{t.k}}</span><b style="display: block; font-size: 30px; line-height: 1.15; margin-top: 4px; color: #2B2118">{{t.v}}</b></span>
+<span style="{{t.iconSt}}" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"/></svg></span>
+</span>
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px"><span style="font-size: 11.5px; color: #6B5D50">{{t.sub}}</span><sc-if value="{{t.badge}}" hint-placeholder-val="{{ false }}"><span class="tagb" style="background: #E6EEF8; color: #24406E">{{t.badge}}</span></sc-if></span>
+</button>
+</sc-for>
+</section>
+
+<section class="card" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<div style="flex: 3 1 320px; position: relative; min-width: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A7D70" stroke-width="2" aria-hidden="true" style="position: absolute; left: 12px; top: 9px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" aria-label="ค้นหาตัวชี้วัด" class="fld" style="padding-left: 36px; background: #FBF8F1" placeholder="ค้นหาลำดับ (#), ชื่อตัวชี้วัด, ค่าเป้าหมาย, ผลการดำเนินงาน, โครงการกรม, หน่วยงาน…" value="{{f.q}}" onChange="{{f.setQ}}"></div>
+<select aria-label="ยุทธศาสตร์" class="fld" style="flex: 1 1 170px; width: auto" value="{{f.strat}}" onChange="{{f.setStrat}}"><sc-for list="{{opt.strat}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+<select aria-label="ฐานผลการปฏิบัติงาน / ความเชื่อมโยง" class="fld" style="flex: 1 1 220px; width: auto" value="{{f.link}}" onChange="{{f.setLink}}"><sc-for list="{{opt.link}}" as="o" hint-placeholder-count="7"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+<select aria-label="ประเภท KPI โครงการกรม" class="fld" style="flex: 1 1 180px; width: auto" value="{{f.proj}}" onChange="{{f.setProj}}"><sc-for list="{{opt.proj}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+<select aria-label="หน่วยงานรับผิดชอบ" class="fld" style="flex: 1 1 190px; width: auto" value="{{f.dept}}" onChange="{{f.setDept}}"><sc-for list="{{opt.dept}}" as="o" hint-placeholder-count="16"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+<button type="button" onClick="{{f.clear}}" style="flex: none; height: 34px; padding: 0 14px; border: 1px solid #DCCFB9; border-radius: 8px; background: #F4EFE5; font: inherit; font-size: 12.5px; color: #2B2118; cursor: pointer; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>ล้างกรอง</button>
+</section>
+
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><h2 class="ctitle" style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24406E" stroke-width="2" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>จำนวนตัวชี้วัด แยกตามหน่วยงานรับผิดชอบ</span></h2><span class="hint">แสดงตามตัวกรองปัจจุบัน · คลิกแท่งเพื่อกรอง</span></div>
+<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px; margin-top: 12px">
+<div style="position: relative; height: 200px; margin-top: 18px"><sc-for list="{{chart.ticks}}" as="y" hint-placeholder-count="8"><span style="position: absolute; right: 0; bottom: {{y.b}}; transform: translateY(50%); font-size: 10.5px; color: #6B5D50">{{y.v}}</span></sc-for></div>
+<div style="overflow-x: auto; min-width: 0">
+<div style="min-width: 900px; padding-top: 18px">
+<div style="position: relative; height: 200px; border-bottom: 1px solid #CFC3AE">
+<sc-for list="{{chart.ticks}}" as="y" hint-placeholder-count="8"><span style="position: absolute; left: 0; right: 0; bottom: {{y.b}}; border-top: 1px solid #F0EAE0"></span></sc-for>
+<div style="position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 6px; padding: 0 4px 0 48px">
+<sc-for list="{{chart.rows}}" as="r" hint-placeholder-count="16">
+<button type="button" class="vbar" onClick="{{r.pick}}" aria-pressed="{{r.on}}" title="{{r.tip}}" aria-label="{{r.tip}}" style="{{r.st}}"><span style="display: block; position: relative; width: 100%; height: {{r.h}}; background: {{r.c}}; border-radius: 3px 3px 0 0"><span class="vv">{{r.v}}</span></span></button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 6px; padding: 0 4px 0 48px">
+<sc-for list="{{chart.rows}}" as="r" hint-placeholder-count="16"><span style="flex: 1 1 0; min-width: 0; height: 84px; position: relative"><span style="position: absolute; right: 50%; top: 6px; transform-origin: right top; transform: rotate(-28deg); white-space: nowrap; font-size: 10.5px; color: #4A3D33">{{r.k}}</span></span></sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap">
+<div><h2 class="ctitle" style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24406E" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>ตารางสรุปตัวชี้วัดภายใต้โครงการกรม ({{proj.n}} โครงการ / {{proj.k}} KPI)</span></h2><div class="hint" style="margin-top: 2px">สรุปรายการ KPI ที่ถูกระบุเป็น KPI ภายใต้โครงการกรม หรือมีชื่อโครงการภายใต้กรม</div></div>
+<button type="button" class="btnb" onClick="{{proj.filter}}" aria-pressed="{{proj.on}}">{{proj.btn}}</button>
+</div>
+<div style="overflow-x: auto; margin-top: 10px"><table class="tbl tb2">
+<thead><tr><th class="l" style="width: 52px">ลำดับ</th><th class="l">ชื่อโครงการภายใต้กรม</th><th class="l" style="width: 220px">หน่วยงานที่เกี่ยวข้อง</th><th style="width: 90px">จำนวน KPI</th><th class="l" style="width: 380px">ลำดับ / รายการ KPI ที่เชื่อมโยง</th></tr></thead>
+<tbody>
+<sc-if value="{{proj.empty}}" hint-placeholder-val="{{ true }}"><tr><td colspan="5" style="text-align: center; color: #6B5D50; padding: 18px">ยังไม่มีข้อมูลตัวชี้วัดที่ระบุเป็น KPI ภายใต้โครงการกรม (สามารถติ๊กเลือกและกรอกชื่อโครงการได้ที่เมนู “รายงานผล &amp; ตั้งค่าความเชื่อมโยง”)</td></tr></sc-if>
+<sc-for list="{{proj.rows}}" as="r" hint-placeholder-count="0"><tr><td class="l">{{r.i}}</td><td class="l" style="font-weight: 500">{{r.name}}</td><td class="l">{{r.depts}}</td><td>{{r.n}}</td><td class="l">{{r.kpis}}</td></tr></sc-for>
+</tbody>
+</table></div>
+</section>
+
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap">
+<div><h2 class="ctitle" style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24406E" stroke-width="2" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span>ตารางทะเบียนตัวชี้วัดและการเชื่อมโยง ({{list.total}} รายการ)</span></h2><div class="hint" style="margin-top: 2px">แสดงชื่อตัวชี้วัดเต็มทุกบรรทัด สถานะ “KPI ภายใต้โครงการกรม” และป้ายกำกับความเชื่อมโยง กด “จัดการ” เพื่อเติมหรือแก้ไขข้อมูล · ซิงก์ล่าสุด {{reg.syncAt}}</div></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" class="mini" onClick="{{reg.sync}}">ซิงก์ Sheet</button><button type="button" class="mini" onClick="{{reg.csv}}">Export CSV</button><button type="button" class="mini" onClick="{{reg.reset}}">รีเซ็ต ({{reg.nEdited}})</button></div>
+</div>
+<div style="overflow-x: auto; margin-top: 10px; border-top: 1px solid #EFE6D6">
+<table class="tbl tb3" style="min-width: 1180px">
+<thead><tr><th style="width: 48px; text-align: center">ลำดับ</th><th class="l">ชื่อตัวชี้วัด</th><th class="l" style="width: 150px">ค่าเป้าหมาย</th><th class="l" style="width: 130px">ผลการดำเนินงาน</th><th class="l" style="width: 170px">หน่วยงานรับผิดชอบ</th><th style="width: 120px; text-align: center">KPI ภายใต้โครงการกรม</th><th class="l" style="width: 210px">การเชื่อมโยง KPI / โครงการกรม</th><th style="width: 170px; text-align: center">จัดการ</th></tr></thead>
+<tbody><sc-for list="{{list.rows}}" as="r" hint-placeholder-count="20"><tr>
+<td style="text-align: center; font-weight: 600">{{r.id}}</td>
+<td class="l" style="font-weight: 600; line-height: 1.5">{{r.title}}<sc-if value="{{r.auto}}" hint-placeholder-val="{{ false }}"> <span class="tagb" style="background: #E3F1E8; color: #1F6B4A">Data Hub</span></sc-if></td>
+<td class="l" style="font-weight: 600">{{r.target}}</td>
+<td class="l"><span style="{{r.resSt}}">{{r.result}}</span><sc-if value="{{r.hasP}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="flex: 1; height: 5px; border-radius: 3px; background: #F2ECE1; overflow: hidden"><span style="display: block; height: 5px; width: {{r.pw}}; background: {{r.pc}}"></span></span><span style="font-size: 10.5px; color: #5C4E42">{{r.p}}</span></span></sc-if></td>
+<td class="l">{{r.dept}}</td>
+<td style="text-align: center"><span class="tagb" style="{{r.projSt}}">{{r.proj}}</span></td>
+<td class="l"><span style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{r.tags}}" as="t" hint-placeholder-count="1"><span class="tagb" style="{{t.st}}">{{t.l}}</span></sc-for></span></td>
+<td><span style="display: flex; gap: 6px; justify-content: center; align-items: center"><button type="button" class="btno" onClick="{{r.open}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>ดูรายละเอียดเต็มจอ</button><button type="button" class="btnf" onClick="{{r.edit}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>จัดการ</button></span></td>
+</tr></sc-for></tbody>
+</table>
+</div>
+<sc-if value="{{list.empty}}" hint-placeholder-val="{{ false }}"><div class="empty" style="margin-top: 10px">ไม่พบตัวชี้วัดตามตัวกรองนี้</div></sc-if>
+</section>
+<p style="margin: 0; font-size: 11px; color: #6B5D50">* ทะเบียน 113 ตัวชี้วัด ยุทธศาสตร์ และความเชื่อมโยงตามระบบ DTAM KPI 2570 · ผลของ #36/#73/#78 ดึงจาก Data Hub (ข้อมูลจำลอง) · การซิงก์ Google Sheet เป็นการจำลอง</p>
+</sc-if>
+<sc-if value="{{view.set}}" hint-placeholder-val="{{ false }}">
+<section style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(min(320px, 100%), 1fr); gap: 12px; align-items: start">
+<div class="card" style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div><h2 class="ctitle" style="font-size: 16px">รายงานผลการดำเนินงาน & กำหนดความเชื่อมโยง KPI</h2><div class="hint" style="margin-top: 2px">เลือกหน่วยงานและตัวชี้วัด แล้วบันทึกผลการดำเนินงาน ยุทธศาสตร์ ฐานผลการปฏิบัติงาน และความเชื่อมโยง · ช่องที่มี * ต้องกรอก</div></div>
+<div class="g2">
+<div><label class="lbl" for="sf-dept">1. เลือกหน่วยงานรับผิดชอบ *</label><select id="sf-dept" class="fld" value="{{fm.dept}}" onChange="{{fm.setDept}}"><sc-for list="{{fm.deptOpts}}" as="o" hint-placeholder-count="17"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
+<div><label class="lbl" for="sf-kpi">2. เลือกตัวชี้วัดที่ต้องการรายงานผล *</label><select id="sf-kpi" class="fld" value="{{fm.id}}" onChange="{{fm.setId}}" disabled="{{fm.noDept}}"><sc-for list="{{fm.kpiOpts}}" as="o" hint-placeholder-count="10"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
+</div>
+<sc-if value="{{fm.none}}" hint-placeholder-val="{{ true }}"><div class="empty">เลือกหน่วยงานและตัวชี้วัดเพื่อเริ่มรายงานผล หรือกดปุ่ม “รายงานผล” จากตารางทะเบียนในหน้าแดชบอร์ด</div></sc-if>
+<sc-if value="{{fm.has}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{fm.auto}}" hint-placeholder-val="{{ false }}"><div class="note">ตัวชี้วัดนี้ดึงผลอัตโนมัติจาก Data Hub ({{fm.autoTxt}}) — ถ้าบันทึกผลเอง จะแสดงค่าที่บันทึกแทนค่าอัตโนมัติ</div></sc-if>
+<div><label class="lbl" for="sf-title">ชื่อตัวชี้วัด (KPI Title)</label><textarea id="sf-title" class="fld" rows="2" value="{{fm.title}}" onChange="{{fm.set.title}}"></textarea></div>
+<div class="g3">
+<div><label class="lbl" for="sf-target">ค่าเป้าหมาย (Target Goal)</label><input id="sf-target" class="fld" value="{{fm.target}}" onChange="{{fm.set.target}}"></div>
+<div><label class="lbl" for="sf-id">ลำดับตัวชี้วัด (ID)</label><input id="sf-id" class="fld" value="{{fm.idTxt}}" readonly="{{ true }}" style="background: #F4F0EA"></div>
+<div><label class="lbl" for="sf-prog">ความก้าวหน้า (%)</label><input id="sf-prog" class="fld" type="number" min="0" max="100" step="1" value="{{fm.progress}}" onChange="{{fm.set.progress}}"></div>
+</div>
+<div><label class="lbl" for="sf-result">ผลการดำเนินงานปัจจุบัน</label><input id="sf-result" class="fld" placeholder="เช่น 1,551.1 ล้านบาท / ระดับ 3 / ร้อยละ 42" value="{{fm.result}}" onChange="{{fm.set.result}}"></div>
+<div><label class="lbl" for="sf-strat">3. กำหนดความเชื่อมโยงตาม 4 ยุทธศาสตร์ กรมฯ</label><select id="sf-strat" class="fld" value="{{fm.strat}}" onChange="{{fm.set.strat}}"><sc-for list="{{fm.stratOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
+<fieldset class="fs"><legend class="lbl">4. กำหนดฐานผลการปฏิบัติงาน / พรบ. / PA / ตัวชี้วัดกรม / Function (เลือกได้มากกว่า 1)</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px">
+<sc-for list="{{fm.links}}" as="x" hint-placeholder-count="6"><label class="chk"><input type="checkbox" checked="{{x.on}}" onChange="{{x.toggle}}"><span>{{x.l}}</span></label></sc-for>
+</div></fieldset>
+<fieldset class="fs"><legend class="lbl">4.1 ประเภท KPI ภายใต้โครงการกรม & ชื่อโครงการภายใต้กรม</legend>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<label class="chk"><input type="checkbox" checked="{{fm.proj}}" onChange="{{fm.toggleProj}}"><span>เป็น KPI ภายใต้โครงการกรม</span></label>
+<input aria-label="ชื่อโครงการภายใต้กรม" class="fld" style="flex: 1; min-width: 220px" placeholder="ชื่อโครงการภายใต้กรม" value="{{fm.projName}}" onChange="{{fm.set.projName}}" disabled="{{fm.noProj}}">
+<button type="button" class="mini" onClick="{{fm.clearProj}}">ล้างค่าโครงการ</button>
+</div></fieldset>
+<fieldset class="fs"><legend class="lbl">5. เชื่อมโยงกับตัวชี้วัดอื่นที่เกี่ยวข้อง (Related KPIs)</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px"><sc-for list="{{fm.relSel}}" as="r" hint-placeholder-count="2"><span class="chip">#{{r.id}} {{r.t}}<button type="button" onClick="{{r.rm}}" aria-label="{{r.aria}}">×</button></span></sc-for><sc-if value="{{fm.relNone}}" hint-placeholder-val="{{ true }}"><span class="hint">ยังไม่ได้เลือก</span></sc-if></div>
+<input type="search" aria-label="ค้นหาตัวชี้วัดที่เกี่ยวข้อง" class="fld" placeholder="ค้นหาตัวชี้วัดเพื่อเชื่อมโยง (ชื่อ หรือ ลำดับ)…" value="{{fm.relQ}}" onChange="{{fm.setRelQ}}">
+<div style="max-height: 180px; overflow-y: auto; margin-top: 6px; border: 1px solid #EFE6D6; border-radius: 8px">
+<sc-for list="{{fm.relOpts}}" as="r" hint-placeholder-count="6"><button type="button" class="opt" onClick="{{r.add}}" style="font-size: 12px"><b style="color: #8A5A14; min-width: 36px">#{{r.id}}</b><span style="flex: 1">{{r.t}}</span><span class="hint">{{r.d}}</span></button></sc-for>
+</div></fieldset>
+<div class="g2">
+<div><label class="lbl" for="sf-src">6. แหล่งข้อมูล (Data Source)</label><input id="sf-src" class="fld" placeholder="เช่น Data Hub / HDC / รายงานหน่วยงาน" value="{{fm.src}}" onChange="{{fm.set.src}}"></div>
+<div><label class="lbl" for="sf-rem">7. หมายเหตุเพิ่มเติม</label><input id="sf-rem" class="fld" value="{{fm.remarks}}" onChange="{{fm.set.remarks}}"></div>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 4px; border-top: 1px dashed #E6DCCB">
+<button type="button" class="mini" onClick="{{fm.clear}}" style="height: 36px; padding: 0 16px">ล้างฟอร์ม</button>
+<button type="button" onClick="{{fm.save}}" style="height: 36px; padding: 0 20px; border: 0; border-radius: 18px; background: #8A5A14; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">บันทึกการเปลี่ยนแปลง</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div class="card" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="ctitle">ซิงก์ข้อมูลจาก Google Sheet</h2>
+<div><label class="lbl" for="sy-url">URL ของ Google Sheet (CSV Export) หรือ Apps Script Web App</label><input id="sy-url" class="fld" placeholder="https://script.google.com/macros/s/…/exec" value="{{sync.url}}" onChange="{{sync.setUrl}}"></div>
+<button type="button" onClick="{{sync.now}}" style="height: 34px; border: 0; border-radius: 18px; background: #E6D3B3; font: inherit; font-size: 12.5px; cursor: pointer">ซิงก์ทันที</button>
+<label class="chk"><input type="checkbox" checked="{{sync.auto}}" onChange="{{sync.toggleAuto}}"><span>อัปเดตอัตโนมัติทุก 5 นาที (Auto-Sync)</span></label>
+<div class="hint">ซิงก์ล่าสุด: {{sync.at}}</div>
+</div>
+<div class="card">
+<h2 class="ctitle">ประวัติการบันทึกล่าสุด</h2>
+<sc-if value="{{hist.empty}}" hint-placeholder-val="{{ true }}"><div class="empty" style="margin-top: 8px">ยังไม่มีการบันทึกในรอบนี้</div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 8px">
+<sc-for list="{{hist.rows}}" as="h" hint-placeholder-count="3"><button type="button" class="rowb" onClick="{{h.open}}" style="font-size: 12px"><b style="color: #8A5A14">#{{h.id}}</b> {{h.t}}<span style="display: block" class="hint">{{h.at}} · {{h.what}}</span></button></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+
+</sc-if>
+
+</main>
+</div>
+<sc-if value="{{det.open}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(43,33,24,.45); z-index: 60; display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px; overflow-y: auto">
+<div role="dialog" aria-modal="true" aria-label="{{det.aria}}" style="background: #fff; border-radius: 14px; width: 100%; max-width: 1400px; min-height: calc(100vh - 64px); padding: 20px 22px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,.25)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><span style="font-size: 12px; font-weight: 600; color: #8A5A14">KPI #{{det.id}} · รายละเอียดตัวชี้วัด (KPI DTAM 2570)</span><h2 style="margin: 4px 0 0; font-size: 18px; line-height: 1.45">{{det.title}}</h2></div>
+<button type="button" class="mini" onClick="{{det.close}}" aria-label="ปิดรายละเอียด">ปิด</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; margin-top: 14px">
+<sc-for list="{{det.rows}}" as="r" hint-placeholder-count="10"><div style="background: #FBF6EC; border-radius: 10px; padding: 10px 12px"><div style="font-size: 11.5px; color: #5C4E42">{{r.k}}</div><div style="font-size: 13.5px; margin-top: 2px; line-height: 1.5">{{r.v}}</div></div></sc-for>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap">
+<button type="button" class="mini" onClick="{{det.copy}}" style="height: 34px; padding: 0 14px">คัดลอกสรุป</button>
+<button type="button" onClick="{{det.edit}}" style="height: 34px; padding: 0 18px; border: 0; border-radius: 18px; background: #8A5A14; color: #fff; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">รายงานผล / แก้ไข</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2B2118; color: #fff; font-size: 13px; padding: 10px 18px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.25); z-index: 70">{{toast}}</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":10060}}'>
+const H = (s) => { s = String(s); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return ((h >>> 0) % 10007) / 10007; };
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const pct = (a, b) => (b > 0 ? (a / b * 100).toFixed(1) : '0.0') + '%';
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+const ZONES = [
+  ['เชียงใหม่', 'เชียงราย', 'ลำปาง', 'ลำพูน', 'แม่ฮ่องสอน', 'พะเยา', 'แพร่', 'น่าน'],
+  ['ตาก', 'พิษณุโลก', 'เพชรบูรณ์', 'สุโขทัย', 'อุตรดิตถ์'],
+  ['นครสวรรค์', 'กำแพงเพชร', 'พิจิตร', 'อุทัยธานี', 'ชัยนาท'],
+  ['สระบุรี', 'นนทบุรี', 'ปทุมธานี', 'พระนครศรีอยุธยา', 'อ่างทอง', 'ลพบุรี', 'สิงห์บุรี', 'นครนายก'],
+  ['ราชบุรี', 'กาญจนบุรี', 'สุพรรณบุรี', 'นครปฐม', 'สมุทรสาคร', 'สมุทรสงคราม', 'เพชรบุรี', 'ประจวบคีรีขันธ์'],
+  ['ชลบุรี', 'ระยอง', 'จันทบุรี', 'ตราด', 'ฉะเชิงเทรา', 'ปราจีนบุรี', 'สระแก้ว', 'สมุทรปราการ'],
+  ['ขอนแก่น', 'มหาสารคาม', 'ร้อยเอ็ด', 'กาฬสินธุ์'],
+  ['อุดรธานี', 'สกลนคร', 'นครพนม', 'เลย', 'หนองคาย', 'หนองบัวลำภู', 'บึงกาฬ'],
+  ['นครราชสีมา', 'ชัยภูมิ', 'บุรีรัมย์', 'สุรินทร์'],
+  ['อุบลราชธานี', 'ศรีสะเกษ', 'ยโสธร', 'อำนาจเจริญ', 'มุกดาหาร'],
+  ['สุราษฎร์ธานี', 'นครศรีธรรมราช', 'ชุมพร', 'ระนอง', 'พังงา', 'ภูเก็ต', 'กระบี่'],
+  ['สงขลา', 'สตูล', 'ตรัง', 'พัทลุง', 'ปัตตานี', 'ยะลา', 'นราธิวาส'],
+  ['กรุงเทพมหานคร']
+];
+const ZW = [5200, 4800, 4100, 3900, 3600, 3400, 3200, 3000, 2800, 2600, 2400, 2200, 4600];
+const UNITS_URL = 'assets/data/units.json';
+const AYU_SVC = 'คลินิกอายุวัฒนะ';
+const AYU = ['ชะลอวัย', 'สมดุลน้ำหนัก', 'วัยทอง-สมดุลฮอร์โมน', 'วัยแกร่งสุข (ผู้สูงอายุ)', 'ลดเสี่ยงโรคเรื้อรัง'];
+const T_RPS = 'โรงพยาบาลศูนย์ (รพศ.)', T_RPT = 'โรงพยาบาลทั่วไป (รพท.)', T_RPC = 'โรงพยาบาลชุมชน (รพช.)', T_RPST = 'โรงพยาบาลส่งเสริมสุขภาพตำบล (รพ.สต.)';
+const T_BR = 'โรงพยาบาล/ศูนย์บริการสาธารณสุข สาขา', T_SC = 'ศูนย์บริการสาธารณสุข', T_AC = 'ศูนย์วิชาการ', T_CMC = 'ศูนย์สุขภาพชุมชน ของ รพ. / เมือง (ศสม.)';
+const T_OUTP = 'โรงพยาบาล นอก สป.สธ.', T_OUTM = 'โรงพยาบาล นอก สธ.';
+const TYPES_BY_AFF = {
+  'สำนักงานปลัดกระทรวงสาธารณสุข': [T_RPS, T_RPT, T_RPC, T_RPST, T_BR, T_SC, T_AC, T_CMC, 'สถานบริการสาธารณสุขชุมชน', 'สำนักงานสาธารณสุขจังหวัด', 'สำนักงานสาธารณสุขอำเภอ', 'หน่วยบริการปฐมภูมิ (PCU)'],
+  'กรมการแพทย์แผนไทยและการแพทย์ทางเลือก': [T_OUTP, T_BR, T_SC, T_AC],
+  'กรมการแพทย์': [T_OUTP, T_BR, T_SC, T_AC, T_CMC],
+  'กรมควบคุมโรค': [T_OUTP, T_BR, T_SC, T_AC],
+  'กรมวิทยาศาสตร์การแพทย์': [T_SC, T_AC],
+  'กรมสนับสนุนบริการสุขภาพ': [T_AC],
+  'กรมสุขภาพจิต': [T_OUTP, T_SC, T_AC],
+  'กรมอนามัย': [T_OUTP, T_SC, T_AC],
+  'สำนักงานคณะกรรมการอาหารและยา': [T_AC],
+  'กรุงเทพมหานคร (สังกัด กทม.)': [T_OUTM, T_BR, T_SC, T_AC, T_CMC],
+  'องค์การปกครองส่วนท้องถิ่น (อปท.)': [T_OUTM, T_SC],
+  'เอกชน': ['โรงพยาบาลเอกชน', 'คลินิกเอกชน', T_SC]
+};
+const ALL_TYPES = Object.keys(TYPES_BY_AFF).reduce((a, k) => a.concat(TYPES_BY_AFF[k].filter((t) => a.indexOf(t) < 0)), []);
+const TSH = { [T_RPS]: 0.1, [T_RPT]: 0.12, [T_RPC]: 0.2, [T_RPST]: 0.2, [T_BR]: 0.02, [T_SC]: 0.08, [T_AC]: 0.01, [T_CMC]: 0.04, 'สถานบริการสาธารณสุขชุมชน': 0.01, 'สำนักงานสาธารณสุขจังหวัด': 0.005, 'สำนักงานสาธารณสุขอำเภอ': 0.01, 'หน่วยบริการปฐมภูมิ (PCU)': 0.01, [T_OUTP]: 0.04, [T_OUTM]: 0.03, 'โรงพยาบาลเอกชน': 0.05, 'คลินิกเอกชน': 0.06 };
+const TW = { [T_RPS]: 60, [T_RPT]: 40, [T_RPC]: 25, [T_RPST]: 4, [T_BR]: 5, [T_SC]: 3, [T_AC]: 1, [T_CMC]: 4, 'สถานบริการสาธารณสุขชุมชน': 1, 'สำนักงานสาธารณสุขจังหวัด': 0.5, 'สำนักงานสาธารณสุขอำเภอ': 0.5, 'หน่วยบริการปฐมภูมิ (PCU)': 3, [T_OUTP]: 15, [T_OUTM]: 15, 'โรงพยาบาลเอกชน': 12, 'คลินิกเอกชน': 0.6 };
+const MONTHS = ['ต.ค.', 'พ.ย.', 'ธ.ค.', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.'];
+const YEARF = { '2569': 1.12, '2568': 1.06, '2567': 1, '2566': 0.91 };
+const AFF = { 'สำนักงานปลัดกระทรวงสาธารณสุข': 0.55, 'กรมการแพทย์แผนไทยและการแพทย์ทางเลือก': 0.08, 'กรมการแพทย์': 0.05, 'กรมควบคุมโรค': 0.02, 'กรมวิทยาศาสตร์การแพทย์': 0.01, 'กรมสนับสนุนบริการสุขภาพ': 0.01, 'กรมสุขภาพจิต': 0.02, 'กรมอนามัย': 0.02, 'สำนักงานคณะกรรมการอาหารและยา': 0.01, 'กรุงเทพมหานคร (สังกัด กทม.)': 0.04, 'องค์การปกครองส่วนท้องถิ่น (อปท.)': 0.1, 'เอกชน': 0.09 };
+const FUND = { 'สิทธิข้าราชการ/รัฐวิสาหกิจ (ทุกสังกัด)': 0.22, 'สิทธิ UC': 0.5, 'สิทธิประกันสังคม': 0.18, 'สิทธิประกันสุขภาพเอกชน': 0.04, 'ชำระเงินเอง': 0.06 };
+const AGES = ['20–29 ปี', '30–39 ปี', '40–49 ปี', '50–59 ปี', '60 ปีขึ้นไป'];
+const AGE0 = [20, 30, 40, 50, 60];
+const GL = { m: 'เพศชาย', f: 'เพศหญิง', u: 'ไม่ระบุเพศ' };
+const GC = { m: '#1D5FB8', f: '#B83A6E', u: '#555555' };
+const CROSS = ['gender', 'age', 'dx', 'stype'];
+const zoneOf = (p) => ZONES.findIndex((z) => z.indexOf(p) > -1);
+const provW = (p) => { const zi = zoneOf(p); const z = ZONES[zi]; const ws = z.map((x) => 0.6 + H(x)); return ZW[zi] * ws[z.indexOf(p)] / sum(ws); };
+const PROVS = [].concat.apply([], ZONES);
+let UD = null; const UBY = {};
+const unitsOf = (p) => {
+  if (!UD || !p) return [];
+  if (UBY[p]) return UBY[p];
+  const pi = PROVS.indexOf(p);
+  const list = UD.u.filter((x) => x[2] === pi).map((x) => ({ n: x[0], code: x[1], a: UD.affs[x[3]], t: UD.types[x[4]] }));
+  const ws = list.map((u) => (TW[u.t] || 1) * (0.3 + H(u.n + u.code))); const s = sum(ws) || 1; const pv = provW(p);
+  list.forEach((u, i) => { u.w = pv * ws[i] / s; });
+  return (UBY[p] = list);
+};
+const unitLabel = (u) => u.n + (u.code ? ' [' + u.code + ']' : '');
+const isSet = (x) => x !== undefined && x !== null && x !== '' && x !== 'ทั้งหมด';
+const typesFor = (aff) => isSet(aff) ? TYPES_BY_AFF[aff] : ALL_TYPES;
+const unitOk = (u, v) => (!isSet(v.aff) || u.a === v.aff) && (!isSet(v.utype) || u.t === v.utype);
+function geoOf(v) {
+  const tl = typesFor(v.aff);
+  const utF = isSet(v.utype) ? (TSH[v.utype] || 0) / (sum(tl.map((t) => TSH[t] || 0)) || 1) : 1;
+  const gF = (isSet(v.aff) ? AFF[v.aff] : 1) * utF;
+  if (isSet(v.unit) && isSet(v.prov) && UD) {
+    const u = unitsOf(v.prov).find((x) => unitLabel(x) === v.unit) || { w: 0 };
+    const ws = MONTHS.map((m) => 0.8 + 0.4 * H(v.unit + m)); const s = sum(ws);
+    return { lv: 3, level: 'รายเดือน – ' + v.unit, ch: MONTHS.map((m, i) => ({ k: m, w: u.w * ws[i] / s })) };
+  }
+  if (isSet(v.prov)) {
+    if (!UD) return { lv: 2, level: 'รายหน่วยบริการ – จ.' + v.prov + ' (กำลังโหลดรายชื่อหน่วยบริการ…)', ch: [{ k: 'จ.' + v.prov, w: provW(v.prov) * gF, other: true }] };
+    const us = unitsOf(v.prov).filter((u) => unitOk(u, v)).sort((a, b) => b.w - a.w);
+    const top = us.slice(0, 15).map((u) => ({ k: unitLabel(u), short: u.n, w: u.w }));
+    const rest = us.slice(15);
+    if (rest.length) top.push({ k: 'อื่น ๆ (' + rest.length.toLocaleString('en-US') + ' แห่ง)', w: sum(rest.map((u) => u.w)), other: true });
+    return { lv: 2, level: 'รายหน่วยบริการ – จ.' + v.prov + ' (' + us.length.toLocaleString('en-US') + ' แห่ง · แสดง 15 อันดับแรก)', ch: top };
+  }
+  if (isSet(v.zone)) { const zi = parseInt(v.zone.replace(/\D/g, ''), 10) - 1; return { lv: 1, level: 'รายจังหวัด – ' + v.zone, ch: ZONES[zi].map((p) => ({ k: p, w: provW(p) * gF })) }; }
+  return { lv: 0, level: 'รายเขตสุขภาพ', ch: ZW.map((w, i) => ({ k: 'เขต ' + (i + 1), w: w * gF })) };
+}
+const sortRows = (rows, c) => rows.slice().sort((a, b) => c.k === 'n' ? a.n.localeCompare(b.n, 'th') * c.d : (a[c.k] - b[c.k]) * c.d);
+const arrow = (c, k) => c.k === k ? (c.d < 0 ? ' ▼' : ' ▲') : ' ↕';
+const dim = (on, any) => any && !on ? 'opacity: .35' : '';
+
+const NUAD = 'นวด ประคบ นวดและประคบ อบสมุนไพร พอกยา';
+const G7 = 'หัตถการ 7 กลุ่มอาการ';
+const MOM = 'ฟื้นฟูมารดาหลังคลอด';
+const IMC = 'ฟื้นฟูผู้ป่วย IMC โรคหลอดเลือดสมอง (Stroke) รายใหม่';
+const ACU = 'การแพทย์แผนจีน';
+const ALT = 'การแพทย์ทางเลือก';
+const CM = [['58001', 'ฝังเข็มรวมค่าบริการรักษาโรค', 3], ['58001.1', 'ฝังเข็มรักษาโรค+กระตุ้นไฟฟ้า', 2], ['58020', 'ฝังเข็ม stroke', 2.5], ['58009', 'โคมร้อน', 1], ['20007', 'ครอบแก้ว (ร่วมกับฝังเข็ม)', 1], ['20008', 'ครอบแก้ว (บริการเดี่ยว)', 0.6]];
+const SVC = { [NUAD]: 0.2, [G7]: 0.43, [MOM]: 0.05, [IMC]: 0.08, [ACU]: 0.11, [ALT]: 0.09, [AYU_SVC]: 0.04 };
+const GROUPS = [['ภาวะข้อเสื่อม', 7847], ['หมอนรองกระดูกทับเส้นประสาท', 7623], ['โรคหัวไหล่ติด', 7435], ['การฟื้นฟูผู้ป่วยอัมพฤกษ์ อัมพาต', 6882], ['กลุ่มปวดกล้ามเนื้อและเยื่อพังผืด', 6750], ['กล้ามเนื้อสะโพกหนีบเส้นประสาท', 5365], ['โรคนิ้วล็อก', 4298]];
+const SUB = {
+  [NUAD]: ['นวด', 'ประคบ', 'นวดและประคบ', 'อบสมุนไพร', 'พอกยา'],
+  [G7]: GROUPS.map((g) => g[0]),
+  [MOM]: ['ทับหม้อเกลือ', 'นวดฟื้นฟูมารดา', 'อบไอน้ำมารดาหลังคลอด'],
+  [IMC]: ['นวดฟื้นฟูผู้ป่วย IMC', 'ประคบฟื้นฟูผู้ป่วย IMC'],
+  [ACU]: CM.map((x) => x[1]),
+  [ALT]: ['กดจุดสะท้อนเท้า', 'โยคะเพื่อสุขภาพ', 'สมาธิบำบัด'],
+  [AYU_SVC]: AYU
+};
+const GEOTABS = [['ทั้งหมด', null, null], ['นวด', NUAD, 'นวด'], ['ประคบ', NUAD, 'ประคบ'], ['นวดและประคบ', NUAD, 'นวดและประคบ'], ['อบสมุนไพร', NUAD, 'อบสมุนไพร'], ['พอกยา', NUAD, 'พอกยา'], ['หลังคลอด', MOM, null]];
+const subShares = (svc) => { const xs = SUB[svc]; const ws = svc === G7 ? GROUPS.map((g) => g[1]) : xs.map((x) => 0.6 + H(x)); const s = sum(ws); return xs.map((x, i) => ({ k: x, s: ws[i] / s })); };
+const GCOL = ['#6E564C', '#E8B7BE', '#E3CFA4', '#D98E8E', '#B79A5A', '#E7A8A8', '#D9C7A3'];
+const SCOL = ['#8C7347', '#D9C7A3', '#EED9B5', '#D98E8E', '#F2CDD3', '#F8EBD0', '#4E3D36'];
+const ACOL = ['#3F6E8C', '#6D97B3', '#A9C6D9'];
+const DZ = [
+  ['M54.5', 'ปวดหลังส่วนล่าง', 'U57.51', 'ลมปลายปัตคาดสัญญาณ 1 หลัง', 18500],
+  ['M17.9', 'ข้อเข่าเสื่อม', 'U57.11', 'โรคลมจับโปงแห้งเข่า', 12300],
+  ['M75.0', 'ข้อไหล่ติด', 'U57.31', 'ลมปลายปัตคาดสัญญาณ 4 หลัง (ไหล่)', 8900],
+  ['M79.1', 'ปวดกล้ามเนื้อ', 'U57.41', 'ลมปลายปัตคาด', 7200],
+  ['M54.2', 'ปวดคอ', 'U57.52', 'ลมปลายปัตคาดสัญญาณ 2 หลัง (คอ)', 6500],
+  ['M51.1', 'หมอนรองกระดูกทับเส้นประสาท', 'U57.53', 'ลมปลายปัตคาดสัญญาณ 3 หลัง', 5400],
+  ['I69.3', 'อัมพฤกษ์หลังโรคหลอดเลือดสมอง', 'U60.21', 'โรคลมอัมพฤกษ์', 4500],
+  ['M65.3', 'นิ้วล็อก', 'U57.71', 'ลมนิ้วล็อก', 3200],
+  ['G43.9', 'ไมเกรน', 'U56.11', 'ลมปะกัง', 2100],
+  ['M62.6', 'กล้ามเนื้อตึงเคล็ด', 'U57.42', 'ลมปลายปัตคาดสัญญาณ 5 หลัง', 1900]
+];
+const PROCS = [
+  ['นวดเพื่อการรักษา', G7, 5], ['นวดรักษาเฉพาะจุด', G7, 3], ['เผายา', G7, 1.5], ['ยืดเหยียดกล้ามเนื้อ', G7, 1.2],
+  ['นวด', NUAD, 3], ['ประคบสมุนไพร', NUAD, 2], ['นวดและประคบ', NUAD, 2.5], ['อบสมุนไพร', NUAD, 1.5], ['พอกยาสมุนไพร', NUAD, 1],
+  ['ทับหม้อเกลือ', MOM, 1], ['กดจุดสะท้อนเท้า', ALT, 1], ['นวดฟื้นฟูผู้ป่วย IMC', IMC, 1],
+  ...CM.map((x) => [x[1] + ' (' + x[0] + ')', ACU, x[2]])
+];
+const DZ_ACU = [['I60–I69', 'โรคหลอดเลือดสมอง (Stroke)', 'U78–U79', 'กลุ่มโรคหลอดเลือดสมอง (แผนจีน)', 1]];
+const KDEF = {
+  persons: 'จำนวนผู้รับบริการไม่นับซ้ำ (COUNT DISTINCT PID) ตามตัวกรองทั้งหมด',
+  value: 'ผลรวมมูลค่าบริการที่เบิกจ่าย (บาท) ÷ 1,000,000',
+  avg: 'จำนวนครั้งบริการ ÷ จำนวนผู้รับบริการ (ไม่นับซ้ำ)',
+  cpp: 'มูลค่าบริการรวม ÷ จำนวนผู้รับบริการ (ไม่นับซ้ำ)'
+};
+
+const QS = [['Q1', 'ต.ค.–ธ.ค.'], ['Q2', 'ม.ค.–มี.ค.'], ['Q3', 'เม.ย.–มิ.ย.'], ['Q4', 'ก.ค.–ก.ย.']];
+const QCUM = [0.24, 0.49, 0.74, 1];
+const YK = { '2570': 1.12, '2569': 1.08, '2568': 1.03, '2567': 1, '2566': 0.93 };
+const KPIS = [
+  { id: 'herb', reg: 36, t: 'มูลค่าการใช้ยาสมุนไพร', u: 'ล้านบาท', target: 2000, tTxt: '≥ 2,000 ล้านบาทต่อปี', base: 1436.2, col: '#B8862B', icon: 'M7 11v8M7 15h3a2 2 0 0 0 2-2h3l3-2M14 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM11 21l4-2 5-4', kind: 'money', num: 'มูลค่ายาสมุนไพรที่จ่ายสะสมตั้งแต่ต้นปีงบประมาณ' },
+  { id: 'imc', t: 'ร้อยละผู้ป่วย IMC ได้รับการรักษาด้วยแผนไทยและบริการทางเลือก', u: '%', target: 25, tTxt: 'ร้อยละ 25 Coverage', base: 17.2, reg: 73, col: '#24406E', icon: 'M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1zM3 12h5l2-3 3 6 2-3h6', kind: 'pct', pop: 14820, popW: 'ผู้ป่วย IMC', numW: 'ได้รับการรักษาด้วยแผนไทย/ทางเลือก' },
+  { id: 'pcu', t: 'ร้อยละผู้รับบริการปฐมภูมิ ได้รับการรักษาด้วยแผนไทย', u: '%', target: 55, tTxt: 'ร้อยละ 55', base: 41.2, reg: 78, col: '#B8862B', icon: 'M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8', kind: 'pct', pop: 2486300, popW: 'ผู้รับบริการปฐมภูมิ', numW: 'ได้รับการรักษาด้วยแผนไทย' }
+];
+const status = (ratio) => ratio >= 1 ? ['ผ่าน', '#2F7D4F', '#E3F1E8'] : ratio >= 0.8 ? ['ใกล้เป้า', '#8A5A0E', '#FBEFD6'] : ['ต่ำกว่าเป้า', '#B23A3A', '#F8E1E1'];
+const barCol = (ratio) => ratio >= 1 ? '#2F7D4F' : ratio >= 0.8 ? '#C98A1B' : '#B23A3A';
+
+const LINKS = ['PA อธิบดี', 'PA ส่วนราชการ', 'ตาม พรบ. ขาวคาดแดง', 'ตัวชี้วัดกรม', 'Joint KPI', 'Function KPI'];
+const STRATS = [
+  ['ยุทธศาสตร์ที่ 1: ยกระดับบริการสู่มาตรฐานพรีเมี่ยมสากล', 'ยุทธศาสตร์ที่ 1 (บริการพรีเมี่ยม)'],
+  ['ยุทธศาสตร์ที่ 2: สุขภาพดีและอายุยืนยาว', 'ยุทธศาสตร์ที่ 2 (สุขภาพดี/อายุยืน)'],
+  ['ยุทธศาสตร์ที่ 3: เศรษฐกิจสุขภาพ', 'ยุทธศาสตร์ที่ 3 (เศรษฐกิจสุขภาพ)'],
+  ['ยุทธศาสตร์ที่ 4: องค์กรสมรรถนะสูง ดิจิทัล นวัตกรรม และธรรมาภิบาล', 'ยุทธศาสตร์ที่ 4 (ดิจิทัล/นวัตกรรม)']
+];
+const DEPTS = ['กลุ่มพัฒนาระบบบริหาร', 'กองกฎหมาย', 'กองกัญชาทางการแพทย์', 'กองคุ้มครองและส่งเสริมภูมิปัญญาฯ', 'กองนวัตกรรมการแพทย์แผนไทยฯ', 'กองพัฒนายาแผนไทยและสมุนไพร', 'กองวิชาการและแผนงาน', 'กองเวลเนส', 'ตรวจสอบภายใน', 'ศูนย์การแพทย์แผนไทยฯ', 'สถาบันการแพทย์ทางเลือก', 'สถาบันการแพทย์แผนไทย', 'สถาบันวิจัยการแพทย์แผนไทยฯ', 'สถาบันอายุวัฒนะ', 'สำนักงานเลขานุการ'];
+// [id, title, target, deptIndex (-1 = ไม่ระบุ), strategy (0 = ไม่ระบุ), linkage indexes]
+const REG = [
+[1,'คะแนนการประเมินสถานะของหน่วยบริการในการระบบราชการ 4.0 (PMQA 4.0)','470 คะแนน',0,0,[1]],
+[2,'การประเมินความพึงพอใจของหน่วยงาน','รอค่าเป้าหมาย',0,0,[1]],
+[3,'จำนวนผลงานที่ได้รับการส่งเสริมและพัฒนาผลงานเพื่อสมัครรับรางวัลคุณภาพระดับประเทศ','ไม่น้อยกว่า 12 ผลงาน',0,0,[]],
+[4,'จำนวนผลงานที่ได้รับการพัฒนาและส่งเสริมจนได้รับรางวัลเลิศรัฐ','อย่างน้อย 2 ผลงาน',0,0,[3]],
+[5,'คะแนนการประเมินผลการปฏิบัติราชการของกรมการแพทย์แผนไทยและการแพทย์ทางเลือก','ไม่น้อยกว่า 90 คะแนน',0,0,[3]],
+[6,'จำนวนผลงานที่ได้รับการส่งเสริมและพัฒนาผลงานเพื่อสมัครรับรางวัลคุณภาพระดับประเทศ','ไม่น้อยกว่า 12 ผลงาน',0,0,[]],
+[7,'ร้อยละของหน่วยงานที่ดำเนินการพัฒนาคุณภาพการบริหารจัดการภาครัฐตามแนวทาง PMQA 4.0','ร้อยละ 100',0,0,[]],
+[8,'จำนวนข้อเสนอพัฒนาโครงสร้าง/บทบาทภารกิจและแผนปฏิรูปองค์กร','อย่างน้อย 1 เรื่อง',0,0,[]],
+[9,'ร้อยละความสำเร็จของการขับเคลื่อนตามพระราชบัญญัติอำนวยความสะดวกในการพิจารณาอนุญาตและการให้บริการแก่ประชาชน พ.ศ. 2569','ไม่น้อยกว่าร้อยละ 90',0,0,[]],
+[10,'การประเมินความพร้อมรัฐบาลดิจิทัลของหน่วยงานภาครัฐของประเทศ','รอค่าเป้าหมาย',6,0,[1]],
+[11,'ออกกฎหมายลำดับรองตามร่างพระราชบัญญัติควบคุมกัญชา พ.ศ. .... และประกาศในราชกิจจานุเบกษา','อย่างน้อย 1 ฉบับ',1,0,[]],
+[12,'ออกกฎหมายลำดับรองตามร่างพระราชบัญญัติคุ้มครองและส่งเสริมภูมิปัญญาการแพทย์แผนไทย (ฉบับที่ ..) พ.ศ. .... และประกาศในราชกิจจานุเบกษา','อย่างน้อย 1 ฉบับ',1,0,[]],
+[13,'ดำเนินคดีปกครองได้ทันภายในระยะเวลาที่ศาลหรืออัยการกำหนด','อย่างน้อย 1 คดี',1,0,[]],
+[14,'ระยเวลาตรวจสอบ กรณีซับซ้อน ยุ่งยาก ไม่เกิน 7 วันทำการ และกรณ๊ทั่วไป ไม่ซับซ้อน ไม่เกิน 3 วันทำการ','อย่างน้อย 1 เรื่อง',1,0,[]],
+[15,'ร้อยละของร้านกัญชาที่ได้รับอนุญาตและผ่านเกณฑ์มาตรฐานที่กำหนด','ร้อยละ 100',2,4,[3]],
+[16,'มูลค่าการส่งออกผลิตภัณฑ์กัญชา กระท่อม และเห็ดขี้ควาย','5,000 ล้านบาท',2,4,[3]],
+[17,'จำนวนประเทศที่ยอมรับมาตรฐาน GACP ของประเทศไทย','จำนวน 10 ประเทศ',2,0,[3]],
+[18,'ร้อยละของข้อร้องเรียนเกี่ยวกับการจำหน่ายสมุนไพรควบคุมโดยไม่ได้รับอนุญาตที่ได้รับการตรวจสอบและดำเนินการตามกฎหมาย','ร้อยละ 100',2,0,[]],
+[19,'ระดับความสำเร็จของการขับเคลื่อนการจัดบริการกัญชาทางการแพทย์ในกลุ่มการดูแลแบบประคับประคอง (Palliative Care) หรือภาวะนอนไม่หลับ (Insomnia) ในหน่วยบริการปฐมภูมิ','ระดับ 5',2,0,[]],
+[20,'ตำรับยาแผนไทยที่แปลถ่ายถอด พัฒนาโมเดลแปลด้วย AI และประกาศคุ้มครองเป็นภูมิปัญญาของชาติ','≥ 10,000 รายการ',3,4,[3]],
+[21,'มีการรับรองหมอพื้นบ้าน ตามระเบียบกระทรวงสาธารณสุข ว่าด้วยการรับรองหมอพื้นบ้าน พ.ศ.2562 ให้ครอบคลุม 76 จังหวัด และพื้นที่กรุงเทพมหานคร','ร้อยละ 100',3,0,[3]],
+[22,'สำนักงานนายทะเบียนจังหวัด 76 จังหวัด ดำเนินงานด้านการคุ้มครองและส่งเสริมภูมิปัญญาการแพทย์แผนไทย อย่างน้อย 5 ตัวชี้วัดหลัก','ร้อยละ 100',3,0,[3]],
+[23,'2. จำนวนตำรับยาแผนไทย/ตำรับยาพื้นบ้าน (ตำรับยาปรุงเฉพาะราย) มีการผลักดันเข้าสู่บัญชียาโรงพยาบาล โดยดำเนินการในศูนย์การแพทย์แผนไทยและการแพทย์ทางเลือก','ไม่น้อยกว่า 1 รายการ',3,0,[]],
+[24,'จํานวนองค์ความรู้ นวัตกรรม และผลิตภัณฑ์ด้านการแพทย์แผนไทย และการแพทย์พื้นบ้านไทย ที่นํามาจัดนิทรรศการและเสวนาทางวิชาการในงานมหกรรมการแพทย์แผนไทยและการแพทย์พื้นบ้านไทย ปีที่ 19 ระดับภาค','ไม่น้อยกว่า 1,000 รายการ',3,0,[]],
+[25,'คำขอจดทะเบียนสิทธิในภูมิปัญญาการแพทย์แผนไทยส่วนบุคคลได้รับการคุ้มครอง','ไม่น้อยกว่าร้อยละ 80 ของจำนวนคำขอใหม่',3,0,[]],
+[26,'แผนการคุ้มครองและส่งเสริมภูมิปัญญาการแพทย์แผนไทยแห่งชาติ ระยะ 5 ปี (พ.ศ. 2571 - 2575)','1 แผน',3,0,[]],
+[27,'จำนวนตำรับยาแผนไทยที่ผ่านการพิจารณาคัดเลือก เพื่อเสนอเป็นรายการตำรับยาแผนไทยแห่งชาติเพิ่มเติม','ไม่น้อยกว่า 100 ตำรับ',3,0,[]],
+[28,'ระดับความสำเร็จในการต่อยอดและยกระดับนวัตกรรมด้านการแพทย์แผนไทยและการแพทย์ทางเลือก (Beauty Tech)','ระดับ 5',4,3,[]],
+[29,'ร้อยละความสำเร็จของการพัฒนากลไกความร่วมมือระหว่างหน่วยงานภาครัฐ (Governance Body) เพื่อการส่งออก','',4,0,[3]],
+[30,'จำนวนนวัตกรรมด้านการแพทย์แผนไทยและการแพทย์ทางเลือกที่นำไปสู่การแก้ไขปัญหาสุขภาพ','ไม่น้อยกว่า 9 นวัตกรรม',4,0,[3]],
+[31,'จำนวนผู้ประกอบการด้านการแพทย์แผนไทยและการแพทย์ทางเลือกที่ได้รับการส่งเสริมตาม พ.ร.บ. ผลิตภัณฑ์สมุนไพร พ.ศ. 2562','ไม่น้อยกว่า 800 คน',4,0,[3]],
+[32,'ระดับความสำเร็จของการยกระดับมาตรฐานผลิตภัณฑ์ด้านการแพทย์แผนไทยและการแพทย์ทางเลือกตามข้อกำหนดมาตรฐานสากลเพื่อการส่งออก','',4,0,[]],
+[33,'จำนวนร่างมาตรฐานวัตถุดิบหรือสารสกัดเพื่อสนับสนุนการอนุญาตผลิตภัณฑ์สมุนไพร','ไม่น้อยกว่า 2 รายการ',4,0,[]],
+[34,'ระดับความสำเร็จในการต่อยอดและยกระดับนวัตกรรมด้านการแพทย์แผนไทยและการแพทย์ทางเลือกของกรมการแพทย์แผนไทยและการแพทย์ทางเลือก','',4,0,[]],
+[35,'หน่วยบริการที่มีความพร้อมในการจัดยาปรุงเฉพาะราย','ไม่น้อยกว่าร้อยละ 80 (722 แห่ง)',5,1,[3]],
+[36,'มูลค่าการใช้ยาสมุนไพรในบัญชียาหลักแห่งชาติในสิทธิ UC ในหน่วยบริการภาครัฐ (รวม 12 เขตสุขภาพ)','≥ 2,000 ล้านบาทต่อปี',5,1,[3]],
+[37,'ระดับความสำเร็จในการขับเคลื่อนการใช้สมุนไพรเพื่อสร้างความเข้มแข็งด้านสุขภาพระดับครัวเรือน จำนวน 12 เขตสุขภาพๆ ละ 1 จังหวัด','ระดับ 5',5,0,[3]],
+[38,'ระดับความสำเร็จในการจัดทำมาตรฐาน GACP สมุนไพร 15 ชนิด','ระดับ 5',5,0,[]],
+[39,'ระดับความสำเร็จในการขับเคลื่อนโรงงานต้นแบบการสกัดขมิ้นชันด้วยเอทานอลระบบหมุนเวียนปิด','ระดับ 5',5,0,[]],
+[40,'ระดับความสำเร็จในการขับเคลื่อนนโยบายสมุนไพร พ.ศ. 2562 (Governance Agency)','ระดับ 5',5,0,[]],
+[41,'ระดับความสำเร็จในการพัฒนาเทคโนโลยีและนวัตกรรมดิจิทัลเพื่อการดูแลสุขภาพสัตว์ด้วยสมุนไพร (PET TECH)','ระดับ 5',5,0,[]],
+[42,'จำนวนระบบบริการอิเล็กทรอนิกส์ (e-service) ของ DTAM Next ที่พัฒนาและเปิดใช้งานตามมาตรฐาน','ไม่น้อยกว่า 6 ระบบ',6,4,[0]],
+[43,'ร้อยละเฉลี่ยของงานบริการที่พัฒนาและเชื่อมโยงมาให้บริการบนแฟลตฟอร์มดิจิทัล (8 ระบบ)','ร้อยละ 100',6,0,[1]],
+[44,'ระดับความสำเร็จของการดำเนินงานตามแผนประชาสัมพันธ์งานด้านการแพทย์แผนไทยและการแพทย์ทางเลือก','ระดับ 5',6,0,[]],
+[45,'จำนวนข้อเสนอชุดสิทธิประโยชน์และแนวทางการจ่ายค่าใช้จ่ายบริการสาธารณสุขด้านการแพทย์แผนไทยฯ','อย่างน้อย 1 ฉบับ',6,0,[]],
+[46,'ระดับความสำเร็จของการจัดทำ Dashboard Data Hub ให้สามารถใช้สนับสนุนการกำกับติดตามงาน','ระดับ 5',6,0,[]],
+[47,'จำนวนข้อเสนอแนะเชิงนโยบายระดับภูมิภาคจากผู้แทนประเทศสมาชิกอาเซียนที่ใช้เป็นกรอบอ้างอิงในการขับเคลื่อนงานร่วมกัน','ไม่น้อยกว่า 1 ฉบับ',6,0,[]],
+[48,'ระดับความสำเร็จของการจัดทำแผนปฏฺิบัติราชการระยะ 5 ปี (พ.ศ. 2571-2575)','ระดับ 5',6,0,[]],
+[49,'ระดับความสำเร็จของการจัดทำแผนคำของบประมาณ พ.ศ. 2571','ระดับ 5',6,0,[]],
+[50,'ร้อยละของการติดตามประเมินผลการดำเนินการจัดอบรมหลักสูตรปัญญ์-พัฒน์ ของกรมการแพทย์แผนไทยและการแพทย์ทางเลือกผ่านการประเมิน','ไม่น้อยกว่าร้อยละ 80',6,0,[]],
+[51,'สถานประกอบการ Spa, Massage, Medical Wellness เข้าสู่กระบวนการประเมินมาตรฐาน TWD (≥ ร้อยละ 25) และผ่านการรับรอง (≥ ร้อยละ 12.5)','เข้าประเมิน ≥ ร้อยละ 25 (4,839 แห่ง) / ผ่านรับรอง ≥ ร้อยละ 12.5 (2,420 แห่ง)',7,2,[3]],
+[52,'จังหวัดที่มีชุมชน วิสาหกิจชุมชน หรือแหล่งท่องเที่ยวเชิงสุขภาพเข้าสู่กระบวนการพัฒนาและประเมินมาตรฐาน Thai Wellness Community (TWC) อย่างน้อยจังหวัดละ 1 แห่ง','77 จังหวัด',7,2,[3]],
+[53,'จำนวนของสถานประกอบการเวลเนสและชุมชนเวลเนสได้รับการยกระดับ','100 แห่ง',7,0,[2]],
+[54,'ระดับความสำเร็จของการพัฒนาและจัดทำ e-Service Credentials สำหรับผู้ฝึกอบรมหลักสูตร Therapist ไปใช้ประโยชน์','ระดัับ 5',7,0,[3]],
+[55,'ระดับความสำเร็จของการพัฒนารูปแบบและยกระดับพื้นที่โครงการตามพระราชดำริด้านสุขภาพและเวลเนส โดยมีผลการดำเนินงานตามขั้นตอนและหลักฐานที่กำหนด','ระดัับ 5',7,0,[]],
+[56,'ร้อยละของเรื่องร้องเรียนที่ได้รับการจัดการภายในระยะวเลาที่กำหนด','ร้อยละ 80',8,0,[3]],
+[57,'ร้อยละของแหล่งปลูกที่ผ่านการรับรองมาตรฐานการปลูกและการเก็บเกี่ยวที่ดีของพืชกัญชาทางการแพทย์ (GACP) ได้รับการตรวจสอบภายใน','ร้อยละ 20',8,0,[]],
+[58,'จำนวนยาสมุนไพรและเวชภัณฑ์ที่มีความเสี่ยงด้านการทุจริตได้รับการตรวจสอบภายใน','5 รายการ',8,0,[]],
+[59,'ร้อยละของความเสี่ยงด้านเทคโนโลยีสารสนเทศที่ตรวจพบและได้รับการแก้ไขหรือจัดให้มีมาตรการควบคุมตามข้อเสนอแนะ','ร้อยละ 80',8,0,[]],
+[60,'หน่วยบริการในสังกัดดศูนย์การแพทย์แผนไทยและการแพทย์ทางเลือกได้มาตรฐาน TTM Center of Excellence ด้านบริการ วิชาการ และวิจัย (3 ด้าน)','ร้อยละ 80',9,1,[]],
+[61,'ศูนย์ฯ จัดอบรมนวดเพื่อต่อยอดเศรษฐกิจใหม่ และได้รับรองเปิดอบรมวิชาชีพนวดไทย 1,300 ชั่วโมง','≥ 4 หลักสูตร / 1,300 ชั่วโมง',9,3,[3]],
+[62,'ร้อยละของศูนย์การแพทย์แผนไทยและการแพทย์ทางเลือกที่เปิดให้บริการยาปรุงเฉพาะราย 5 กลุ่มโรค/อาการ','ร้อยละ 100',9,0,[3]],
+[63,'ร้อยละของศูนย์การแพทย์แผนไทยและการแพทย์ทางเลือกที่เปิดให้บริการ คลินิกเฉพาะทางด้านการแพทย์แผนไทย ไม่น้อยกว่า 4 คลินิก','ร้อยละ 80 ของจำนวนหน่วยบริการ',9,0,[3]],
+[64,'ร้อยละศูนย์การแพทย์แผนไทยและการแพทย์ทางเลือกร่วมสร้างหลักฐานเชิงประจักษ์(งานวิจัย) ด้านการแพทย์แผนไทยและการแพทย์ทางเลือกเพื่อสนับสนุนการใช้ประโยชน์ในระบบบริการสุขภาพ','อย่างน้อย 1 เรื่อง',9,0,[3]],
+[65,'ระดับความสำเร็จในการพัฒนาระบบการจัดการบัญชีและพัสดุ ของศูนย์การแพทย์แผนไทยและการแพทย์ทางเลือก','ร้อยละ 80',9,0,[]],
+[66,'ร้อยละของสถานพยาบาลที่ดูแลผู้ติดยาเสพติดด้วยการแพทย์แผนไทยและการแพทย์ทางเลือก (New Life by DTAM)','ไม่น้อยกว่าร้อยละ 80',10,1,[3]],
+[67,'ระดับความสำเร็จของการพัฒนามาตรฐานโรงพยาบาลและบริการสุขภาพด้านการแพทย์แผนจีน (TCM HA)','ระดับความสำเร็จ (รพ. คลินิกแพทย์แผนจีนเข้าสู่กระบวนการ/ผ่านรับรอง ร้อยละ 80)',10,0,[3]],
+[68,'ร้อยละของโรงพยาบาลชุมชน (รพช.) ที่จัดตั้ง Longevity Clinic','ไม่น้อยกว่าร้อยละ 80 ของ รพช.',10,2,[3]],
+[69,'ระดับความสำเร็จของการจัดการองค์ความรู้ด้านการแพทย์ทางเลือกสำหรับระบบบริการสาธารณสุข','ไม่น้อยกว่า 3 เรื่อง',10,0,[]],
+[70,'โปรแกรมการดูแลสุขภาพด้วยศาสตร์การแพทย์ทางเลือก ในสถานประกอบการน้ำพุร้อน','อย่างน้อย 1 โปรแกรม',10,0,[]],
+[71,'ร้อยละของ รพศ./รพท./รพช. ที่มีการจัดบริการผดุงครรภ์ไทยแบบบูรณาการ','ไม่น้อยกว่าร้อยละ 80/30',11,1,[0]],
+[72,'ร้อยละหญิงหลังคลอดที่ได้รับบริการผดุงครรภ์ไทยแบบบูรณาการ','ไม่น้อยกว่าร้อยละ 40',11,0,[]],
+[73,'ร้อยละของจำนวนผู้ป่วยที่มีการวินิจฉัยโรคหลอดเลือดสมองอัมพฤกษ์ อัมพาตระยะกลาง (Intermediate Care) ที่ได้รับการดูแลด้วยการแพทย์แผนไทยและการแพทย์ทางเลือก','ร้อยละ 25 Coverage',11,1,[0]],
+[74,'ร้อยละของ รพศ./รพท./รพช. ที่มีการจัดบริการดูแลผู้ป่วยโรคหลอดเลือดสมองระยะกลาง (IMC)','ไม่น้อยกว่าร้อยละ 80',11,0,[]],
+[75,'จำนวนหมอนวดมือทองในสถานประกอบการที่ผ่านการรับรองมาตรฐาน TWD ที่มีระบบประเมินความพึงพอใจผู้รับบริการ','ไม่น้อยกว่า 300 คน',11,2,[]],
+[76,'ระดับความสำเร็จของการส่งเสริมภาพลักษณ์และมาตรฐานการให้บริการนวดไทย 4 โพธิ์','ระดับ 5',11,0,[]],
+[77,'จำนวนชุดองค์ความรู้ที่ได้รับการพัฒนาและจัดทำเป็นหลักสูตรสู่การพัฒนาศักยภาพบุคลากรด้านการแพทย์แผนไทย (นวดมีบุตรยาก / ฟื้นฟูสมรรถภาพทางเพศ / นักกีฬา / กระตุ้นน้ำนม)','ไม่น้อยกว่า 4 หลักสูตร',11,0,[]],
+[78,'ร้อยละของประชาชนที่มารับบริการในระดับปฐมภูมิได้รับการรักษาด้วยการแพทย์แผนไทยและการแพทย์ทางเลือก','ร้อยละ 55',11,0,[0]],
+[79,'ผู้รับบริการในระดับปฐมภูมิได้รับการรักษาด้วยการแพทย์แผนไทยและการแพทย์ทางเลือก','ร้อยละ 47',11,0,[2]],
+[80,'แผนการวิจัยด้านการแพทย์แผนไทยและการแพทย์ทางเลือก ที่ตอบโจทย์ยุทธศาสตร์กรมการแพทย์แผนไทยฯ และประเทศ','จำนวน 1 แผนวิจัย',12,0,[3]],
+[81,'จำนวนงานวิจัยฯ ที่นำไปใช้ทางการแพทย์และสร้างเศรษฐกิจ','20 เรื่อง',12,0,[2]],
+[82,'การพัฒนาระบบตรวจสอบเอกลักษณ์ทางพฤกษศาสตร์ของกัญชาเพื่อรองรับการให้บริการ','76 แห่ง',12,0,[3]],
+[83,'การยกระดับห้องปฏิบัติการให้ได้รับการรับรองมาตรฐาน ISO/IEC 17025','1 ระบบ',12,0,[3]],
+[84,'การวิจัยและพัฒนาการปลูกต้นกล้าโลดทะนงแดงเพื่อส่งเสริมสู่ระบบเกษตรกรรม ในพื้นที่จังหวัดศรีสะเกษ','1,000 ต้น',12,0,[]],
+[85,'การพัฒนาฐานข้อมูลพันธุกรรมสมุนไพรแบบออนไลน์ ครอบคลุมข้อมูล DNA ของพืชสมุนไพรในบัญชียาหลักแห่งชาติ','1 ฐานข้อมูล',12,0,[]],
+[86,'เมนูอาหารที่ผ่านการประเมินและได้รับมาตรฐาน Thai Food Good Health (TFGH)','จำนวนไม่น้อยกว่า 770 เมนู',13,2,[]],
+[87,'มาตรฐานอาหารไทยเพื่อสุขภาพพร้อมรับประทานระดับสากล','จำนวนไม่น้อยกว่า 1 ฉบับ',13,0,[]],
+[88,'สถานประกอบการ ร้านอาหาร ภัตตาคาร ที่ผ่านเกณฑ์การประเมิน TFGH','จำนวนไม่น้อยกว่า 10,000 แห่ง',13,0,[]],
+[89,'จำนวนระบบคอมพิวเตอร์หรือระบบสารสนเทศที่ได้รับการดูแลรักษา','5 ระบบ',14,0,[2]],
+[90,'ร้อยละของผู้เข้ารับการอบรมหลักสูตร TMP ผ่านการประเมิน','ร้อยละ 80',14,0,[2]],
+[91,'ร้อยละของบุคลากร (ขรก./พรก./พกส.) ที่ได้รับการพัฒนาทักษะด้านปัญญาประดิษฐ์และความมั่นคงปลอดภัยทางไซเบอร์พื้นฐาน','ร้อยละ 100',14,0,[3]],
+[92,'จำนวนข้าราชการระดับชำนาญการ ที่ปฏิบัติหน้าที่หัวหน้างาน/ภารกิจ ได้รับการพัฒนาให้เป็นผู้นำในกลุ่มผู้มีศักยภาพสูง (Talent)','ไม่น้อยกว่า 48 คน',14,0,[3]],
+[93,'จำนวนชุดเอกสารและหลักฐาน (Evidence) ที่พร้อมสำหรับยื่นตรวจรับรองมาตรฐาน ISO/IEC 27001','จำนวน 1 ชุด',14,0,[3]],
+[94,'ร้อยละของข้าราชการพลเรือนสามัญที่อยู่ระหว่างทดลองปฏิบัติหน้าที่ราชการผ่านหลักสูตร “ต้นกล้าข้าราชการ”','ร้อยละ 100',14,0,[]],
+[95,'ร้อยละของข้าราชการที่ได้รับการพัฒนาศักยภาพด้านการบริหาร ภาวะผู้นำ นโยบาย ยุทธศาสตร์ ดิจิทัล และทักษะเฉพาะทาง ผ่านตามหลักเกณฑ์การประเมินของหลักสูตรอบรม','ไม่น้อยกว่าร้อยละ 80',14,0,[]],
+[96,'คะแนนความสุขและความผูกพันของบุคลากร (รายมิติ)','ไม่น้อยกว่า 60 คะแนน',14,0,[]],
+[97,'ร้อยละความสำเร็จของการปฏิบัติตามข้อกำหนดด้านความมั่นคงปลอดภัยสารสนเทศ','ร้อยละ 100',14,0,[]],
+[98,'คะแนนการประเมินผลระบบการควบคุมภายในระดับกรม','ไม่น้อยกว่า 90 คะแนน',14,0,[]],
+[99,'จำนวนการจัดกิจกรรมด้านคุณธรรม จริยธรรม และความยั่งยืนขององค์กรที่ดำเนินการตามแผน','ไม่น้อยกว่า 4 กิจกรรม',14,0,[]],
+[100,'ระบบสารสนเทศเป้าหมายของกรมได้รับการพัฒนาและติดตั้งบน Government Data Center and Cloud Service (GDCC)','ไม่น้อยกว่าร้อยละ 90',14,0,[]],
+[101,'ร้อยละความสำเร็จของระบบที่ย้ายขึ้น GDCC ผ่านเกณฑ์ด้าน Functional, Performance, Security, Backup/Restore และ Monitoring','ไม่น้อยกว่าร้อยละ 90',14,0,[]],
+[102,'บุคลากรที่เข้าร่วมการพัฒนาศักยภาพสู่การเป็นองค์กรอัจฉริยะผ่านการประเมิน','ไม่น้อยกว่าร้อยละ 80',14,0,[2]],
+[103,'มูลค่าตลาดสมุนไพรกลุ่ม Herbal Champions ในประเทศเพิ่มขึ้น','ร้อยละ 10',-1,0,[2]],
+[104,'จำนวนของผู้มารับบริการด้านการแพทย์แผนไทยและการแพทย์ทางเลือกของศูนย์การแพทย์แผนไทยและการแพทย์ทางเลือก','ไม่น้อยกว่า 10,000 ครั้ง',-1,0,[2]],
+[105,'จำนวนผลิตภัณฑ์สมุนไพรที่ได้รับการยกระดับและเข้าสู่กระบวนการ Business Matching หรือการส่งออก','100 ผลิตภัณฑ์',-1,0,[2]],
+[106,'จำนวนนวัตกรรม ผลิตภัณฑ์ต้นแบบและชุดความรู้ที่มีความพร้อมในการนำไปใช้ประโยชน์ทางการแพทย์','10 รายการ',-1,0,[2]],
+[107,'จำนวนการบริหารจัดการระบบการกำกับดูแลกัญชา กัญชง กระท่อม แบบครบวงจร','1 ระบบ',-1,0,[2]],
+[108,'ประชากรที่เข้าถึงบริการารแพทย์แผนไทยและการแพทย์ทางเลือกในระบบบริการสุขภาพ ไม่น้อยกว่า (นับคน)','ร้อยละ 25',-1,0,[2]],
+[109,'จำนวนแนวทางการให้บริการการแพทย์แผนไทยและการแพทย์ทางเลือก เพื่อส่งเสริมการขัดบริการในสถานบริการสาธารณสุขของรัฐ','ไม่น้อยกว่า 10 แนวทาง',-1,0,[2]],
+[110,'จำนวนนวัตกรรมและเทคโนโลยี การแพทย์แผนไทย การแพทย์ทางเลือกและสมุนไพรที่นำไปใช้แก้ปัญหาสาธารณสุข','20 เรื่อง',-1,0,[2]],
+[111,'มูลค่าการบริโภคผลิตภัณฑ์สมุนไพรมวลรวมภายในประเทศเพิ่มขึ้น','ไม่น้อยกว่า 90,000 ล้านบาท',-1,0,[2]],
+[112,'ร้อยละของประชาชนที่มีอาการเจ็บป่วยและเลือกใช้บริการการแพทย์แผนไทยและการแพทย์ทางเลือกในระบบบริการสุขภาพ','ไม่น้อยกว่าร้อยละ 9',-1,0,[2]],
+[113,'ร้อยละของประชาชนที่มีอาการเจ็บป่วยและเลือกใช้ยาสมุนไพรในการดูแลสุขภาพตนเอง','ไม่น้อยกว่าร้อยละ 4',-1,0,[2]]
+];
+
+const AUTO = { 36: 'herb', 73: 'imc', 78: 'pcu' };
+const nowTxt = () => new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+const baseKpi = (r) => ({ id: r[0], title: r[1], target: r[2], dept: r[3] < 0 ? '' : DEPTS[r[3]], strat: r[4], links: r[5].map((i) => LINKS[i]), proj: false, projName: '', related: [], result: '', progress: 0, src: '', remarks: '' });
+const BASE = REG.map(baseKpi);
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { open: null, v: {}, hide: false, toast: '', sel: 'herb', view: 'dash', f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1, edits: {}, det: null, form: null, fmDept: '', relQ: '', hist: [], syncUrl: '', autoSync: false, syncAt: 'ข้อมูลตั้งต้น (ทะเบียน 2570)' };
+  }
+  componentDidMount() { if (!UD) fetch(UNITS_URL).then((r) => r.json()).then((d) => { UD = d; this.setState({ ud: 1 }); }).catch(() => this.setState({ udErr: 1 })); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  setV(patch, del) { const n = Object.assign({}, this.state.v, patch || {}); (del || []).forEach((k) => delete n[k]); this.setState({ v: n, open: null }); }
+  say(m) { clearTimeout(this._t); this.setState({ toast: m }); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  filterVals() {
+    const s = this.state, v = s.v;
+    const all = (xs) => ['ทั้งหมด'].concat(xs);
+    const zi = isSet(v.zone) ? parseInt(v.zone.replace(/\D/g, ''), 10) - 1 : -1;
+    const provs = zi >= 0 ? ZONES[zi] : PROVS.slice().sort((a, b) => a.localeCompare(b, 'th'));
+    const units = isSet(v.prov) && UD ? unitsOf(v.prov).map(unitLabel) : null;
+    const defs = [
+      { id: 'year', label: 'ปีงบประมาณ', opts: ['2570', '2569', '2568', '2567', '2566'], def: '2570' },
+      { id: 'q', label: 'ไตรมาส', opts: all(QS.map((q) => q[0] + ' (' + q[1] + ')')) },
+      { id: 'zone', label: 'เขตสุขภาพ', opts: all(ZW.map((_, i) => 'เขตสุขภาพที่ ' + (i + 1))), reset: ['prov', 'unit'] },
+      { id: 'prov', label: 'จังหวัด', opts: all(provs), w: 240, reset: ['unit'] },
+      { id: 'unit', label: 'หน่วยบริการ', opts: units ? all(units) : null, off: isSet(v.prov) ? (s.udErr ? 'โหลดรายชื่อไม่สำเร็จ' : 'กำลังโหลดรายชื่อ…') : 'เลือกจังหวัดก่อน', w: 420, search: true, qLabel: 'ค้นหาชื่อหรือรหัสหน่วยบริการ…', note: units ? 'รายชื่อจากทะเบียนสถานพยาบาล · ' + units.length.toLocaleString('en-US') + ' แห่ง' : '' }
+    ];
+    return defs.map((d) => {
+      const disabled = !d.opts;
+      const value = disabled ? d.off : (v[d.id] || d.def || 'ทั้งหมด');
+      const open = s.open === d.id && !disabled;
+      return {
+        label: d.label, value, open, disabled, aria: d.label + ': ' + value,
+        cls: 'sel' + (open ? ' on' : (isSet(v[d.id]) && d.id !== 'year' ? ' set' : '')),
+        menuStyle: 'width: ' + (d.w || 220) + 'px',
+        toggle: () => this.setState({ open: s.open === d.id ? null : d.id }),
+        hasSearch: !!d.search, qLabel: d.qLabel || 'ค้นหา…', q: (s.qs || {})[d.id] || '', note: d.note || '',
+        setQ: (e) => this.setState({ qs: Object.assign({}, s.qs, { [d.id]: e.target.value }) }),
+        opts: (d.opts || []).filter((o) => { const q = ((s.qs || {})[d.id] || '').trim(); return !d.search || !q || o === 'ทั้งหมด' || o.indexOf(q) > -1; }).slice(0, d.search ? 200 : 9999).map((o) => ({
+          label: o, on: o === value, isNew: false, cls: 'opt' + (o === value ? ' picked' : ''),
+          pick: () => {
+            const n = Object.assign({}, v); n[d.id] = o;
+            (d.reset || []).forEach((r) => delete n[r]);
+            if (!isSet(o)) delete n[d.id];
+            if (d.id === 'prov' && isSet(o)) n.zone = 'เขตสุขภาพที่ ' + (zoneOf(o) + 1);
+            this.setState({ v: n, open: null });
+          }
+        }))
+      };
+    });
+  }
+  renderVals() {
+    const s = this.state, v = s.v;
+    const yr = v.year || '2570', yF = YK[yr] || 1;
+    const qi = isSet(v.q) ? QS.findIndex((q) => v.q.indexOf(q[0]) === 0) : 3;
+    const g = geoOf(v);
+    const share = sum(g.ch.map((c) => c.w)) / sum(ZW);
+    const scope = isSet(v.unit) ? v.unit : isSet(v.prov) ? 'จ.' + v.prov : isSet(v.zone) ? v.zone : 'ทั้งประเทศ';
+    const scopeKey = scope + yr;
+    // value of a KPI for a scope key, a weight share and a quarter
+    const valOf = (k, key, w, q) => {
+      if (k.kind === 'money') return k.base * yF * w * QCUM[q] * (0.65 + 0.75 * H(key + k.id));
+      const qBoost = [0.82, 0.9, 0.96, 1][q];
+      return Math.min(99, k.base * yF * (0.62 + 0.76 * H(key + k.id)) * qBoost);
+    };
+    const tgtOf = (k, w) => k.kind === 'money' ? k.target * w : k.target;
+    const fmtV = (k, x) => k.kind === 'money' ? x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : x.toFixed(2) + '%';
+    const cards = KPIS.map((k) => {
+      const w = k.kind === 'money' ? share : 1;
+      const val = valOf(k, scope === 'ทั้งประเทศ' ? yr : scopeKey, w, qi) * (k.kind === 'money' && scope === 'ทั้งประเทศ' ? 1 / (0.65 + 0.75 * H(yr + k.id)) : 1);
+      const tg = tgtOf(k, w);
+      const ratio = val / tg;
+      const st = status(ratio);
+      const on = s.sel === k.id;
+      let sub;
+      if (k.kind === 'money') sub = k.num + (qi < 3 ? ' ถึง ' + QS[qi][0] : '') + (w < 1 ? ' · เป้าหมายตามสัดส่วนพื้นที่ ' + fmt(tg) + ' ล้านบาท' : '');
+      else { const pop = Math.round(k.pop * share * yF); sub = k.popW + ' ' + fmt(pop) + ' คน · ' + k.numW + ' ' + fmt(pop * val / 100) + ' คน'; }
+      return { t: k.t, v: k.kind === 'money' ? fmtV(k, val) : val.toFixed(2), u: k.u, col: k.col, icon: k.icon, sub, on,
+        prog: (ratio * 100).toFixed(1) + '%', w: Math.min(100, ratio * 100).toFixed(1) + '%', status: st[0], statusSt: 'font-weight: 600; color: ' + st[1] + '; background: ' + st[2] + '; border-radius: 10px; padding: 0 8px',
+        target: k.kind === 'money' && w < 1 ? '> ' + fmt(tg) + ' ล้านบาท' : k.tTxt,
+        iconSt: 'width: 64px; height: 64px; border-radius: 50%; background: ' + k.col + '; display: flex; align-items: center; justify-content: center; flex: none',
+        st: 'cursor: default',
+        pick: () => this.setState({ sel: k.id }) };
+    });
+    const K = KPIS.find((k) => k.id === s.sel);
+    const selCard = cards[KPIS.indexOf(K)];
+    const w0 = K.kind === 'money' ? share : 1;
+    const key0 = scope === 'ทั้งประเทศ' ? yr : scopeKey;
+    const adj = K.kind === 'money' && scope === 'ทั้งประเทศ' ? 1 / (0.65 + 0.75 * H(yr + K.id)) : 1;
+    const qv = QS.map((q, i) => valOf(K, key0, w0, i) * adj);
+    const tg0 = tgtOf(K, w0);
+    const qTargets = K.kind === 'money' ? QCUM.map((c) => tg0 * c) : QS.map(() => tg0);
+    const vmax = Math.max.apply(null, qv.concat([tg0 * 1.1]));
+    const trend = {
+      tPos: (tg0 / vmax * 90).toFixed(1) + '%',
+      bars: QS.map((q, i) => { const r = qv[i] / qTargets[i]; return { k: q[0], m: q[1], v: fmtV(K, qv[i]), h: (qv[i] / vmax * 90).toFixed(1) + '%', c: barCol(r), st: qi === i ? '' : (isSet(v.q) ? 'opacity: .45' : ''), tip: q[0] + ': ' + fmtV(K, qv[i]) + ' · เป้าสะสม ' + fmtV(K, qTargets[i]) + ' (' + (r * 100).toFixed(0) + '%) — คลิกเพื่อเลือกไตรมาส', pick: () => isSet(v.q) && qi === i ? this.setV(null, ['q']) : this.setV({ q: q[0] + ' (' + q[1] + ')' }) }; }),
+      note: K.kind === 'money' ? 'มูลค่าสะสมตั้งแต่ต้นปีงบประมาณ · สีแท่งเทียบกับเป้าหมายสะสมของไตรมาสนั้น' : 'ร้อยละสะสม ณ สิ้นไตรมาส · สีแท่งเทียบกับเป้าหมาย ' + K.tTxt
+    };
+    const sel = { unit: K.kind === 'money' ? 'หน่วย: ล้านบาท' : 'หน่วย: ร้อยละ', t: K.t, col: K.col, target: K.kind === 'money' ? fmt(tg0) + ' ล้านบาท (ทั้งปี)' : K.tTxt, trendHint: scope + ' · ปีงบประมาณ ' + yr };
+    // geo breakdown
+    let ch = g.ch, lv = g.lv;
+    if (lv === 3) ch = [{ k: v.unit, w: sum(g.ch.map((c) => c.w)) }];
+    const rows = ch.map((c, i) => {
+      const w = c.w / sum(ZW);
+      const key = c.k + yr;
+      const val = valOf(K, key, K.kind === 'money' ? w : 1, qi);
+      const tg = K.kind === 'money' ? tgtOf(K, w) * QCUM[qi] : tgtOf(K, 1);
+      return { c, i, val, tg, ratio: val / tg };
+    });
+    if (K.kind === 'money') { const tot = sum(rows.map((r) => r.val)) || 1; const k2 = qv[qi] / tot; rows.forEach((r) => { r.val *= k2; r.ratio = r.val / r.tg; }); }
+    rows.sort((a, b) => b.ratio - a.ratio);
+    const top = lv === 2 ? rows.slice(0, 15) : rows;
+    const scaleMax = Math.max.apply(null, top.map((r) => Math.max(r.ratio, 1)).concat([1.2]));
+    const counts = [0, 0, 0]; rows.forEach((r) => { counts[r.ratio >= 1 ? 0 : r.ratio >= 0.8 ? 1 : 2]++; });
+    const drill = (r) => {
+      if (lv === 0) return () => this.setV({ zone: 'เขตสุขภาพที่ ' + (r.i + 1) }, ['prov', 'unit']);
+      if (lv === 1) return () => this.setV({ prov: r.c.k }, ['unit']);
+      if (lv === 2 && !r.c.other) return () => this.setV({ unit: r.c.k });
+      return () => {};
+    };
+    const upTo = lv === 3 ? ['ระดับจังหวัด', ['unit']] : lv === 2 ? ['ระดับเขต', ['prov', 'unit']] : ['ทั้งประเทศ', ['zone', 'prov', 'unit']];
+    const geo = {
+      level: lv === 0 ? 'รายเขตสุขภาพ' : lv === 1 ? 'รายจังหวัด – ' + v.zone : lv === 2 ? 'รายหน่วยบริการ – จ.' + v.prov : ' – ' + v.unit,
+      hint: (lv < 2 ? 'เรียงจากผลงานเทียบเป้ามากไปน้อย · คลิกเพื่อเจาะลึก' : lv === 2 ? 'แสดง 15 หน่วยบริการแรก · คลิกเพื่อดูรายหน่วย' : 'ระดับหน่วยบริการ') + (K.kind === 'money' ? ' · หน่วย: ล้านบาท · เป้าตามสัดส่วนพื้นที่' : ' · หน่วย: ร้อยละ'),
+      up: lv > 0, upLabel: upTo[0], goUp: () => this.setV(null, upTo[1]), leaf: lv === 3,
+      n: rows.length, unitWord: lv === 0 ? 'เขต' : lv === 1 ? 'จังหวัด' : 'หน่วย', nPass: counts[0], nNear: counts[1], nLow: counts[2],
+      rows: top.map((r) => { const stt = status(r.ratio); return { k: r.c.short || r.c.k, v: fmtV(K, r.val), w: (Math.min(r.ratio, scaleMax) / scaleMax * 100).toFixed(1) + '%', tx: (1 / scaleMax * 100).toFixed(1) + '%', c: barCol(r.ratio), s: stt[0], badge: 'font-size: 11px; font-weight: 600; text-align: center; color: ' + stt[1] + '; background: ' + stt[2] + '; border-radius: 10px; padding: 1px 0', tip: (r.c.short || r.c.k) + ': ' + fmtV(K, r.val) + ' · ' + (r.ratio * 100).toFixed(0) + '% ของเป้า', pick: drill(r) }; })
+    };
+    // ---------- registry (KPI DTAM 2570) ----------
+    const autoVal = {};
+    KPIS.forEach((k, i) => { const c = cards[i]; autoVal[k.reg] = { result: c.v + (k.kind === 'money' ? ' ล้านบาท' : '%'), progress: Math.min(100, parseFloat(c.prog)), src: 'Data Hub (' + scope + ', ปีงบ ' + yr + ')' }; });
+    const merged = BASE.map((b) => { let o = Object.assign({}, b); if (AUTO[b.id]) Object.assign(o, autoVal[b.id], { auto: true }); if (s.edits[b.id]) Object.assign(o, s.edits[b.id], { auto: false, edited: true }); o.reported = !!(o.result || o.progress > 0); return o; });
+    const byId = {}; merged.forEach((o) => { byId[o.id] = o; });
+    const F = s.f;
+    const pass = (o, skip) => {
+      if (F.q && skip !== 'q') { const q = F.q.trim(); if (q && ![o.title, o.target, o.result, o.projName, o.dept].some((x) => (x || '').indexOf(q) > -1) && String(o.id) !== q.replace('#', '')) return false; }
+      if (F.strat && skip !== 'strat') { if (F.strat === 'none' ? o.strat !== 0 : String(o.strat) !== F.strat) return false; }
+      if (F.link && skip !== 'link' && o.links.indexOf(F.link) < 0) return false;
+      if (F.proj && skip !== 'proj' && (F.proj === 'yes') !== !!o.proj) return false;
+      if (F.dept && skip !== 'dept' && (F.dept === '-' ? o.dept !== '' : o.dept !== F.dept)) return false;
+      return true;
+    };
+    const krows = merged.filter((o) => pass(o));
+    const setF = (k) => (e) => this.setState({ f: Object.assign({}, s.f, { [k]: e.target.value }), page: 1 });
+    const setFv = (k, val) => () => this.setState({ f: Object.assign({}, s.f, { [k]: s.f[k] === val ? '' : val }), page: 1 });
+    const f = Object.assign({}, F, { setQ: setF('q'), setStrat: setF('strat'), setLink: setF('link'), setProj: setF('proj'), setDept: setF('dept'), clear: () => this.setState({ f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1 }) });
+    const opt = {
+      strat: [{ v: '', l: '-- ทุกยุทธศาสตร์ --' }].concat(STRATS.map((x, i) => ({ v: String(i + 1), l: x[1] }))).concat([{ v: 'none', l: 'ไม่ระบุใน 4 ยุทธศาสตร์หลัก' }]),
+      link: [{ v: '', l: '-- ทุกฐานผลการปฏิบัติงาน / ความเชื่อมโยง --' }].concat(LINKS.map((x) => ({ v: x, l: x }))),
+      proj: [{ v: '', l: '-- ทุกประเภท KPI โครงการกรม --' }, { v: 'yes', l: 'เป็น KPI ภายใต้โครงการกรม' }, { v: 'no', l: 'ไม่เป็น KPI ภายใต้โครงการกรม' }],
+      dept: [{ v: '', l: '-- ทุกหน่วยงานรับผิดชอบ --' }].concat(DEPTS.map((d) => ({ v: d, l: d }))).concat([{ v: '-', l: 'ไม่ระบุหน่วยงาน' }])
+    };
+    const cntL = (l) => merged.filter((o) => o.links.indexOf(l) > -1).length;
+    const ICO = { all: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4', strat: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0', pa: 'M6 9a6 6 0 1 0 12 0a6 6 0 1 0-12 0M9 14l-2 7 5-3 5 3-2-7', law: 'M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z' };
+    const stCard = (k, v, sub, c, pick, on, icon, bg, badge) => ({ k, v: fmt(v), sub, c, pick, icon, badge: badge || '', iconSt: 'width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: none; color: ' + c + '; background: ' + bg, st: 'border-left-color: ' + c + (on ? '; box-shadow: inset 0 0 0 1.5px ' + c + '; background: #FFFCF6' : ''), tip: 'คลิกเพื่อกรองตาราง' });
+    const nStrat = merged.filter((o) => o.strat > 0).length;
+    const reg = {
+      syncAt: s.syncAt, nEdited: Object.keys(s.edits).length,
+      sync: () => { this.setState({ syncAt: nowTxt() }); this.say('ซิงก์ข้อมูลจาก Google Sheet แล้ว (จำลอง) · ' + merged.length + ' ตัวชี้วัด'); },
+      csv: () => this.say('ส่งออกทะเบียนตัวชี้วัด ' + krows.length + ' รายการ (ตามตัวกรอง) เป็นไฟล์ CSV (จำลอง)'),
+      reset: () => { this.setState({ edits: {}, hist: [], f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1 }); this.say('รีเซ็ตกลับเป็นข้อมูลตั้งต้นแล้ว'); },
+      stats: [
+        stCard('ตัวชี้วัดทั้งหมด (KPI 2570)', merged.length, 'อัปเดต: ' + s.syncAt, '#6E4E3F', () => this.setState({ f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1 }), false, ICO.all, '#F4EDE4', s.syncAt.indexOf('ตั้งต้น') > -1 ? 'Manual' : 'Sync'),
+        stCard('ตาม 4 ยุทธศาสตร์', nStrat, 'ยุทธศาสตร์ที่ 1 – 4 กรมการแพทย์แผนไทยฯ', '#4F86C6', () => this.setState({ f: Object.assign({}, s.f, { strat: s.f.strat ? '' : '1' }), page: 1 }), !!F.strat && F.strat !== 'none', ICO.strat, '#E8F1FB'),
+        stCard('PA / ตัวชี้วัดกรม', merged.filter((o) => o.links.some((l) => l === 'PA อธิบดี' || l === 'PA ส่วนราชการ' || l === 'ตัวชี้วัดกรม')).length, 'PA อธิบดี: ' + cntL('PA อธิบดี') + ' • PA ส่วนราชการ: ' + cntL('PA ส่วนราชการ') + ' • ตัวชี้วัดกรม: ' + cntL('ตัวชี้วัดกรม'), '#8A5A14', setFv('link', 'ตัวชี้วัดกรม'), F.link === 'ตัวชี้วัดกรม', ICO.pa, '#F6EDDC'),
+        stCard('พรบ. / Joint / Function', merged.filter((o) => o.links.some((l) => l === 'ตาม พรบ. ขาวคาดแดง' || l === 'Joint KPI' || l === 'Function KPI')).length, 'พรบ.: ' + cntL('ตาม พรบ. ขาวคาดแดง') + ' • Joint: ' + cntL('Joint KPI') + ' • Function: ' + cntL('Function KPI'), '#4E3D36', setFv('link', 'ตาม พรบ. ขาวคาดแดง'), F.link === 'ตาม พรบ. ขาวคาดแดง', ICO.law, '#EDF3FA')
+      ]
+    };
+    // chart by dept (respects all filters except dept)
+    const forChart = merged.filter((o) => pass(o, 'dept'));
+    const shortD = (d) => d.replace(/^กอง/, '').replace(/^สถาบัน/, 'สบ.').replace(/^ศูนย์/, 'ศพ.');
+    const dl = DEPTS.map((d) => { const xs = forChart.filter((o) => o.dept === d); return { d, n: xs.length, r: xs.filter((o) => o.reported).length }; }).filter((x) => x.n > 0);
+    const dmax = Math.max(2, Math.ceil(Math.max.apply(null, dl.map((x) => x.n).concat([1])) / 2) * 2);
+    const chart = { ticks: Array.from({ length: dmax / 2 + 1 }, (_, j) => ({ v: j * 2, b: (j * 2 / dmax * 100) + '%' })), rows: dl.map((x) => { const on = F.dept === x.d; return { k: shortD(x.d), v: x.n, h: (x.n / dmax * 100).toFixed(1) + '%', c: on ? '#8A5A14' : '#4A3628', on, tip: x.d + ' · จำนวนตัวชี้วัด: ' + x.n + ' (รายงานแล้ว ' + x.r + ')', st: F.dept && !on ? 'opacity: .4' : '', pick: setFv('dept', x.d) }; }) };
+    const repN = krows.filter((o) => o.reported);
+    const st = { total: krows.length, rep: repN.length, not: krows.length - repN.length, pct: (krows.length ? repN.length / krows.length * 100 : 0).toFixed(1) + '%', avg: repN.length ? (sum(repN.map((o) => +o.progress || 0)) / repN.length).toFixed(1) + '%' : '–',
+      byStrat: STRATS.map((x, i) => ({ k: x[1], v: String(i + 1) })).concat([{ k: 'ไม่ระบุใน 4 ยุทธศาสตร์', v: 'none' }]).map((x) => { const xs = merged.filter((o) => pass(o, 'strat') && (x.v === 'none' ? o.strat === 0 : String(o.strat) === x.v)); return { k: x.k, n: xs.length, r: xs.filter((o) => o.reported).length, cls: F.strat === x.v ? 'hl' : '', pick: setFv('strat', x.v) }; }) };
+    // dept projects
+    const pj = {}; merged.filter((o) => o.proj && o.projName).forEach((o) => { (pj[o.projName] = pj[o.projName] || []).push(o); });
+    const pNames = Object.keys(pj);
+    const proj = { n: pNames.length, k: merged.filter((o) => o.proj).length, empty: pNames.length === 0, has: pNames.length > 0, on: F.proj === 'yes', btn: F.proj === 'yes' ? 'แสดงทุกตัวชี้วัด' : 'กรองตารางหลักเฉพาะ KPI โครงการกรม', filter: setFv('proj', 'yes'),
+      rows: pNames.map((n, i) => ({ i: i + 1, name: n, depts: Array.from(new Set(pj[n].map((o) => o.dept || 'ไม่ระบุ'))).join(', '), n: pj[n].length, kpis: pj[n].map((o) => '#' + o.id + ' ' + o.title).join(' · ') })) };
+    // registry table
+    const per = 1000, pages = 1, page = 1;
+    const toForm = (o) => ({ id: o.id, dept: o.dept || '-', title: o.title, target: o.target, result: o.result || '', progress: o.progress || 0, strat: String(o.strat || 0), links: o.links.slice(), proj: !!o.proj, projName: o.projName || '', related: (o.related || []).slice(), src: o.src || '', remarks: o.remarks || '' });
+    const goEdit = (o) => () => this.setState({ view: 'set', form: toForm(o), det: null, relQ: '' });
+    const LCOL = { 'PA อธิบดี': '#F8E1E1;color:#8E1F1F', 'PA ส่วนราชการ': '#FBEFD6;color:#7A4E0C', 'ตาม พรบ. ขาวคาดแดง': '#E9F0F7;color:#284D63', 'ตัวชี้วัดกรม': '#E3F1E8;color:#1F6B4A', 'Joint KPI': '#EFE6F6;color:#5B3A7A', 'Function KPI': '#EEF0F2;color:#3F4A55' };
+    const list = {
+      total: krows.length, empty: krows.length === 0, page, pages, noPrev: page <= 1, noNext: page >= pages,
+      range: krows.length ? 'แสดง ' + ((page - 1) * per + 1) + '–' + Math.min(page * per, krows.length) + ' จาก ' + krows.length + ' รายการ' : '',
+      prev: () => this.setState({ page: Math.max(1, page - 1) }), next: () => this.setState({ page: Math.min(pages, page + 1) }),
+      rows: krows.slice((page - 1) * per, page * per).map((o) => ({
+        id: o.id, title: o.title, target: o.target || '—', result: o.result || 'รอรายงานผล', resSt: o.result ? 'font-weight: 600; color: #1F6B4A' : 'font-style: italic; color: #A89A88', hasP: (+o.progress || 0) > 0, p: (o.progress || 0) + '%', pw: Math.min(100, +o.progress || 0) + '%', pc: (+o.progress || 0) >= 100 ? '#2F7D4F' : '#B8862B',
+        dept: o.dept || '-', proj: o.proj ? 'ใช่' : 'ไม่ใช่', projSt: o.proj ? 'background: #E3F1E8; color: #1F6B4A' : 'background: #F3ECE0; color: #6B5D50', auto: !!o.auto,
+        tags: (o.strat ? [{ l: 'ยศ.' + o.strat, st: 'background:#E6ECF6;color:#24406E' }] : []).concat(o.links.map((l) => ({ l: l === 'ตาม พรบ. ขาวคาดแดง' ? 'พรบ. ขาวคาดแดง' : l, st: 'background:' + (LCOL[l] || '#EEE') }))).concat(o.related && o.related.length ? [{ l: 'เกี่ยวข้อง ' + o.related.map((x) => '#' + x).join(' '), st: 'background:#F4EFE7;color:#5C4E42' }] : []).concat(o.proj && o.projName ? [{ l: o.projName, st: 'background:#E3F1E8;color:#1F6B4A' }] : []),
+        open: () => this.setState({ det: o.id }), edit: goEdit(o)
+      }))
+    };
+    // detail dialog
+    const D = s.det ? byId[s.det] : null;
+    const summaryTxt = D ? ['ตัวชี้วัด #' + D.id + ': ' + D.title, 'หน่วยงานรับผิดชอบ: ' + (D.dept || '-'), 'ค่าเป้าหมาย: ' + (D.target || '-'), 'ผลการดำเนินงาน: ' + (D.result || '-') + ' (' + (D.progress || 0) + '%)', 'แหล่งข้อมูล: ' + (D.src || '-'), 'ยุทธศาสตร์: ' + (D.strat ? STRATS[D.strat - 1][0] : '-'), 'ความเชื่อมโยง: ' + (D.links.join(', ') || '-'), 'KPI ภายใต้โครงการกรม: ' + (D.proj ? 'ใช่' : 'ไม่ใช่'), 'โครงการกรม: ' + (D.projName || '-'), 'ตัวชี้วัดที่เกี่ยวข้อง: ' + (D.related && D.related.length ? '#' + D.related.join(', #') : '-')].join('\n') : '';
+    const det = { open: !!D, id: D ? D.id : '', title: D ? D.title : '', aria: D ? 'รายละเอียดตัวชี้วัด #' + D.id : '',
+      rows: D ? [['หน่วยงานรับผิดชอบ', D.dept || 'ไม่ระบุ'], ['ค่าเป้าหมาย', D.target || '—'], ['ผลการดำเนินงาน', (D.result || 'ยังไม่รายงานผล') + ' · ความก้าวหน้า ' + (D.progress || 0) + '%'], ['แหล่งข้อมูล', D.src || '—'], ['ยุทธศาสตร์', D.strat ? STRATS[D.strat - 1][0] : 'ไม่ระบุใน 4 ยุทธศาสตร์หลัก'], ['ฐานผลการปฏิบัติงาน / ความเชื่อมโยง', D.links.join(', ') || '—'], ['KPI ภายใต้โครงการกรม', D.proj ? 'ใช่' : 'ไม่ใช่'], ['โครงการกรม', D.projName || '—'], ['ตัวชี้วัดที่เกี่ยวข้อง', D.related && D.related.length ? D.related.map((x) => '#' + x + ' ' + (byId[x] ? byId[x].title : '')).join(' · ') : '—'], ['หมายเหตุ', D.remarks || '—']].map((r) => ({ k: r[0], v: r[1] })) : [],
+      close: () => this.setState({ det: null }), edit: D ? goEdit(D) : () => {},
+      copy: () => { try { navigator.clipboard.writeText(summaryTxt); this.say('คัดลอกสรุปตัวชี้วัด #' + (D ? D.id : '') + ' แล้ว'); } catch (e) { this.say('คัดลอกไม่สำเร็จ'); } } };
+    // settings form
+    const FM = s.form;
+    const setFm = (patch) => this.setState({ form: Object.assign({}, s.form, patch) });
+    const fset = {}; ['title', 'target', 'result', 'progress', 'strat', 'projName', 'src', 'remarks'].forEach((k) => { fset[k] = (e) => setFm({ [k]: k === 'progress' ? Math.max(0, Math.min(100, +e.target.value || 0)) : e.target.value }); });
+    const fmDept = FM ? FM.dept : (s.fmDept || '');
+    const deptKpis = merged.filter((o) => fmDept && (fmDept === '-' ? o.dept === '' : o.dept === fmDept));
+    const relQ = (s.relQ || '').trim();
+    const fm = {
+      dept: fmDept, id: FM ? String(FM.id) : '', idTxt: FM ? '#' + FM.id : '', noDept: !fmDept, none: !FM, has: !!FM,
+      deptOpts: [{ v: '', l: '-- เลือกหน่วยงาน --' }].concat(DEPTS.map((d) => ({ v: d, l: d + ' (' + merged.filter((o) => o.dept === d).length + ')' }))).concat([{ v: '-', l: 'ไม่ระบุหน่วยงาน (' + merged.filter((o) => o.dept === '').length + ')' }]),
+      kpiOpts: [{ v: '', l: fmDept ? '-- เลือกตัวชี้วัด (' + deptKpis.length + ') --' : '-- เลือกหน่วยงานก่อน --' }].concat(deptKpis.map((o) => ({ v: String(o.id), l: '#' + o.id + ' ' + (o.title.length > 80 ? o.title.slice(0, 80) + '…' : o.title) + (o.reported ? ' ✓' : '') }))),
+      setDept: (e) => this.setState({ fmDept: e.target.value, form: null }),
+      setId: (e) => { const o = byId[+e.target.value]; this.setState({ form: o ? toForm(o) : null, relQ: '' }); },
+      title: FM ? FM.title : '', target: FM ? FM.target : '', result: FM ? FM.result : '', progress: FM ? FM.progress : 0, strat: FM ? FM.strat : '0', projName: FM ? FM.projName : '', src: FM ? FM.src : '', remarks: FM ? FM.remarks : '', proj: FM ? FM.proj : false, noProj: !(FM && FM.proj),
+      auto: !!(FM && AUTO[FM.id] && !s.edits[FM.id]), autoTxt: FM && AUTO[FM.id] ? (autoVal[FM.id].result + ', ' + autoVal[FM.id].progress.toFixed(1) + '%') : '',
+      set: fset,
+      stratOpts: [{ v: '0', l: '-- ไม่ได้จัดใน 4 ยุทธศาสตร์หลัก --' }].concat(STRATS.map((x, i) => ({ v: String(i + 1), l: x[0] }))),
+      links: LINKS.map((l) => ({ l, on: !!(FM && FM.links.indexOf(l) > -1), toggle: () => setFm({ links: FM.links.indexOf(l) > -1 ? FM.links.filter((x) => x !== l) : FM.links.concat([l]) }) })),
+      toggleProj: () => setFm({ proj: !FM.proj }), clearProj: () => setFm({ proj: false, projName: '' }),
+      relSel: FM ? FM.related.map((id) => ({ id, t: byId[id] ? (byId[id].title.length > 40 ? byId[id].title.slice(0, 40) + '…' : byId[id].title) : '', aria: 'เอาตัวชี้วัด #' + id + ' ออก', rm: () => setFm({ related: FM.related.filter((x) => x !== id) }) })) : [],
+      relNone: !FM || FM.related.length === 0, relQ: s.relQ || '', setRelQ: (e) => this.setState({ relQ: e.target.value }),
+      relOpts: FM ? merged.filter((o) => o.id !== FM.id && FM.related.indexOf(o.id) < 0 && (!relQ || o.title.indexOf(relQ) > -1 || String(o.id) === relQ.replace('#', ''))).slice(0, 30).map((o) => ({ id: o.id, t: o.title, d: o.dept || 'ไม่ระบุ', add: () => setFm({ related: FM.related.concat([o.id]) }) })) : [],
+      clear: () => this.setState({ form: null, fmDept: '', relQ: '' }),
+      save: () => {
+        if (!FM) return;
+        const e = { title: FM.title, target: FM.target, result: FM.result, progress: +FM.progress || 0, strat: +FM.strat || 0, links: FM.links, proj: FM.proj, projName: FM.proj ? FM.projName : '', related: FM.related, src: FM.src, remarks: FM.remarks, dept: FM.dept === '-' ? '' : FM.dept };
+        const what = [FM.result ? 'ผล ' + FM.result : '', 'ก้าวหน้า ' + (+FM.progress || 0) + '%', FM.links.length ? FM.links.length + ' ความเชื่อมโยง' : ''].filter(Boolean).join(' · ');
+        this.setState({ edits: Object.assign({}, s.edits, { [FM.id]: e }), hist: [{ id: FM.id, t: FM.title, at: nowTxt(), what }].concat(s.hist).slice(0, 8) });
+        this.say('บันทึกตัวชี้วัด #' + FM.id + ' แล้ว — แดชบอร์ดอัปเดตตามข้อมูลใหม่');
+      }
+    };
+    const sync = { url: s.syncUrl, at: s.syncAt, auto: s.autoSync, setUrl: (e) => this.setState({ syncUrl: e.target.value }), toggleAuto: () => this.setState({ autoSync: !s.autoSync }),
+      now: () => { if (!s.syncUrl) { this.say('กรุณาใส่ URL ของ Google Sheet หรือ Apps Script ก่อน'); return; } this.setState({ syncAt: nowTxt() }); this.say('ซิงก์ข้อมูลแล้ว (จำลอง)'); } };
+    const hist = { empty: s.hist.length === 0, rows: s.hist.map((h) => Object.assign({}, h, { open: () => this.setState({ view: 'dash', det: h.id }) })) };
+    const view = { dash: s.view === 'dash', set: s.view === 'set', name: s.view === 'dash' ? 'แดชบอร์ดรายงานผล' : 'รายงานผล & ตั้งค่าความเชื่อมโยง',
+      goDash: () => this.setState({ view: 'dash' }), goSet: () => this.setState({ view: 'set' }),
+      dashCls: 'subnav' + (s.view === 'dash' ? ' on' : ''), setCls: 'subnav' + (s.view === 'set' ? ' on' : '') };
+    const chips = [];
+    const add = (l, del) => chips.push({ l, has: !!del, aria: 'ลบตัวกรอง ' + l, rm: del ? () => this.setV(null, del) : null });
+    add('ปีงบประมาณ ' + yr, v.year ? ['year'] : null);
+    add(isSet(v.q) ? v.q : 'ทั้งปี (สะสมถึง Q4)', isSet(v.q) ? ['q'] : null);
+    if (isSet(v.unit)) add(v.unit, ['unit']); else if (isSet(v.prov)) add('จ.' + v.prov, ['prov', 'unit']); else if (isSet(v.zone)) add(v.zone, ['zone', 'prov', 'unit']); else add('ทั้งประเทศ', null);
+    return {
+      filters: this.filterVals(), chips, dateWarn: false,
+      showFilter: !s.hide, hideLabel: s.hide ? 'แสดงตัวกรอง' : 'ซ่อนตัวกรอง', toggleHide: () => this.setState({ hide: !s.hide, open: null }),
+      userOpen: s.open === 'user', toggleUser: () => this.setState({ open: s.open === 'user' ? null : 'user' }),
+      userAct: () => { this.setState({ open: null }); this.say('เมนูผู้ใช้งาน (จำลอง)'); },
+      clear: () => this.setState({ v: {}, open: null }), toast: s.toast,
+      dl: () => this.say('กำลังส่งออกผลตัวชี้วัด "' + K.t + '" เป็นไฟล์ Excel (จำลอง)'),
+      cards, sel, trend, geo, reg, f, opt, chart, st, proj, list, det, fm, sync, hist, view
+    };
+  }
+}
+
+</script>
+</body>
+</html>
