@@ -96,6 +96,12 @@ tr.hl td{background:#F7EEF3}
 .ltbl td{padding:10px 8px;text-align:center;border-bottom:1px solid #E9E2DA}
 .ltbl td.l{text-align:left;min-width:150px}
 .ltbl tr.tot td{font-weight:700;border-bottom:0}
+.ptbl{width:100%;min-width:1180px;border-collapse:collapse;font-size:15px}
+.ptbl thead th{background:#F9C4DD;color:#2B2118;font-size:16.5px;font-weight:600;padding:20px 12px;text-align:center;border-right:1px solid #F4B5D2}
+.ptbl thead th:last-child{border-right:0}
+.ptbl thead .thb{font-weight:600;font-size:16.5px}
+.ptbl td{padding:18px 12px;text-align:center;border-bottom:1px solid #EFE6E9;color:#2B2118}
+.ptbl tbody tr:hover td{background:#FFF7FB}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #FBF8F1">
@@ -296,38 +302,38 @@ tr.hl td{background:#F7EEF3}
 </sc-if>
 
 <sc-if value="{{pg.p2}}" hint-placeholder-val="{{ false }}">
-<section class="card">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
-<div class="stt"><span class="sic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M15 10h4M15 13h3"/></svg></span><div><b style="font-size: 16px">รายชื่อบุคลากร (Provider ID)</b><div class="hint">{{list.sub}}</div></div></div>
+<section style="background: #fff; border-radius: 12px; border: 1px solid #F0E3EA; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px">
+<span class="hint" style="font-size: 12px">{{list.sub}}</span>
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
 <input type="search" aria-label="ค้นหา Provider ID หรือชื่อหน่วยบริการ" placeholder="ค้นหา Provider ID / หน่วยบริการ…" value="{{list.q}}" onChange="{{list.setQ}}" style="height: 34px; width: 300px; max-width: 100%; box-sizing: border-box; border: 1px solid #DCCFB9; border-radius: 17px; padding: 0 12px; font: inherit; font-size: 12.5px">
 <button type="button" class="mini" onClick="{{dl.list}}">ดาวน์โหลด</button>
 </div>
 </div>
-<div style="overflow-x: auto; margin-top: 10px">
-<table class="tbl ltbl" style="min-width: 1100px">
+<div style="overflow-x: auto">
+<table class="ptbl">
 <thead><tr>
-<th class="l"><button type="button" class="thb" onClick="{{list.so.id}}">Provider ID{{list.ar.id}}</button></th>
-<th class="l"><button type="button" class="thb" onClick="{{list.so.unit}}">ชื่อหน่วยบริการ{{list.ar.unit}}</button></th>
-<th class="l"><button type="button" class="thb" onClick="{{list.so.zone}}">เขตสุขภาพ{{list.ar.zone}}</button></th>
-<th class="l"><button type="button" class="thb" onClick="{{list.so.type}}">ประเภทผู้ให้บริการ{{list.ar.type}}</button></th>
-<th class="l">ใบประกอบวิชาชีพ</th>
-<th class="l"><button type="button" class="thb" onClick="{{list.so.lv}}">ระดับ DTAM{{list.ar.lv}}</button></th>
-<th class="l">นวดไทยเฉพาะทาง</th>
+<th><button type="button" class="thb" onClick="{{list.so.id}}">Provider ID{{list.ar.id}}</button></th>
+<th><button type="button" class="thb" onClick="{{list.so.unit}}">ชื่อหน่วยบริการ{{list.ar.unit}}</button></th>
+<th><button type="button" class="thb" onClick="{{list.so.zone}}">เขตสุขภาพ{{list.ar.zone}}</button></th>
+<th><button type="button" class="thb" onClick="{{list.so.type}}">ประเภทผู้ให้บริการ{{list.ar.type}}</button></th>
+<th>ใบประกอบวิชาชีพ</th>
+<th><button type="button" class="thb" onClick="{{list.so.lv}}">ระดับ DTAM{{list.ar.lv}}</button></th>
+<th>ความเชี่ยวชาญ</th>
 </tr></thead>
 <tbody><sc-for list="{{list.rows}}" as="r" hint-placeholder-count="15"><tr>
-<td class="l" style="font-weight: 500; color: #9E1B5F; white-space: nowrap">{{r.id}}</td>
-<td class="l">{{r.unit}}</td>
-<td class="l" style="white-space: nowrap">{{r.zone}}</td>
-<td class="l">{{r.type}}</td>
-<td class="l"><span style="{{r.licSt}}">{{r.lic}}</span></td>
-<td class="l" style="white-space: nowrap">{{r.lv}}</td>
-<td class="l">{{r.ex}}</td>
+<td style="white-space: nowrap; font-variant-numeric: tabular-nums">{{r.id}}</td>
+<td style="font-weight: 600">{{r.unit}}</td>
+<td style="font-weight: 600; white-space: nowrap">{{r.zone}}</td>
+<td style="font-weight: 600">{{r.type}}</td>
+<td style="font-weight: 600" title="{{r.licT}}"><span style="{{r.licSt}}">{{r.lic}}</span></td>
+<td style="white-space: nowrap">{{r.lv}}</td>
+<td style="font-weight: 600">{{r.ex}}</td>
 </tr></sc-for></tbody>
 </table>
 </div>
-<sc-if value="{{list.empty}}" hint-placeholder-val="{{ false }}"><div class="empty" style="margin-top: 10px">{{list.emptyMsg}}</div></sc-if>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap">
+<sc-if value="{{list.empty}}" hint-placeholder-val="{{ false }}"><div class="empty" style="margin: 12px">{{list.emptyMsg}}</div></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; flex-wrap: wrap; border-top: 1px solid #F0E3EA">
 <span class="hint">{{list.range}}</span>
 <div style="display: flex; gap: 6px; align-items: center">
 <button type="button" class="mini" onClick="{{list.prev}}" disabled="{{list.noPrev}}">← ก่อนหน้า</button>
@@ -726,8 +732,12 @@ class Component extends DCLogic {
         const li = lvI >= 0 ? lvI : pickI(lvW.map((x) => x / sum(lvW)), r());
         const hasLic = isSet(v.lic) ? v.lic !== LIC_NONE[0] : li !== 1 && r() > 0.27;
         const ci = isSet(v.lic) && v.lic !== LIC_NONE[0] ? LIC.findIndex((x) => x[0] === v.lic) : pickI(licW.map((x) => x / sum(licW)), r());
-        const ei = exI >= 0 ? exI : pickI(exW.map((x) => x / sum(exW)), r());
-        rows.push({ id: '0G' + (100945 + Math.floor(r() * 899000)) + 'D2A' + String(10 + Math.floor(r() * 89)), unit: u[0], zone: 'เขตสุขภาพ ' + (zoneOf(PROVS[u[2]]) + 1), zn: zoneOf(PROVS[u[2]]), type: CAT[ti].k, lic: hasLic ? 'มี · ' + LIC[ci][0] : 'ไม่มี', lv: LV[li][0], lvi: li, ex: EXP[ei][0] });
+                const pad = (n, w) => String(n).padStart(w, '0');
+        const pid = '0' + pad(Math.floor(r() * 9999), 4) + 'F' + 'ABCDEFGH'[Math.floor(r() * 8)] + Math.floor(r() * 10) + 'A' + pad(Math.floor(r() * 9999), 4);
+        const zU = r() < 0.12 ? -1 : zoneOf(PROVS[u[2]]);
+        const nS = li === 5 || r() < 0.12 ? 0 : 1 + Math.floor(r() * 3);
+        const specs = []; if (exI >= 0) specs.push(exI); while (specs.length < nS) { const e = pickI(exW.map((x) => x / sum(exW)), r()); if (specs.indexOf(e) < 0) specs.push(e); else if (r() < 0.3) break; }
+        (specs.length ? specs : [-1]).forEach((e) => rows.push({ id: pid, unit: u[0], zone: zU < 0 ? 'ไม่ระบุ' : 'เขตสุขภาพ ' + (zU + 1), zn: zU < 0 ? 99 : zU, type: CAT[ti].k, lic: hasLic ? 'มี' : 'ไม่มี', licT: hasLic ? LIC[ci][0] : 'ไม่มีใบประกอบวิชาชีพ', lv: LV[li][0], lvi: li, ex: e < 0 ? 'ไม่ระบุ' : EXP[e][0] }));
       }
       LISTCACHE = { key: listKey, rows };
     }
@@ -740,14 +750,15 @@ class Component extends DCLogic {
     const setSort = (k) => () => this.setState({ sortL: { k, d: so.k === k ? -so.d : 1 }, page: 1 });
     const list = {
       q: s.q, setQ: (e) => this.setState({ q: e.target.value, page: 1 }),
-      sub: 'ข้อมูลรายบุคคลตามตัวกรอง · ' + fmt(lrows.length) + ' คน' + (Math.round(N) > 5000 ? ' (แสดงสูงสุด 5,000 รายการ)' : '') + (q ? ' · ค้นหา “' + q + '”' : ''),
+      sub: 'ข้อมูลรายบุคคล · ' + fmt(new Set(lrows.map((r) => r.id)).size) + ' คน / ' + fmt(lrows.length) + ' แถว (1 แถวต่อ 1 ความเชี่ยวชาญ)' + (Math.round(N) > 5000 ? ' (แสดงสูงสุด 5,000 รายการ)' : '') + (q ? ' · ค้นหา “' + q + '”' : ''),
       rows: lrows.slice((page - 1) * per, page * per).map((r) => Object.assign({}, r, { licSt: r.lic === 'ไม่มี' ? 'color: #8E1F1F' : 'color: #1F6B4A' })),
+      nPeople: fmt(new Set(lrows.map((r) => r.id)).size),
       empty: lrows.length === 0, emptyMsg: !UD ? (s.udErr ? 'โหลดรายชื่อหน่วยบริการไม่สำเร็จ' : 'กำลังโหลดรายชื่อ…') : 'ไม่พบบุคลากรตามตัวกรองหรือคำค้นนี้',
-      range: lrows.length ? 'แสดง ' + fmt((page - 1) * per + 1) + '–' + fmt(Math.min(page * per, lrows.length)) + ' จาก ' + fmt(lrows.length) + ' คน' : '',
+      range: lrows.length ? 'แสดงแถว ' + fmt((page - 1) * per + 1) + '–' + fmt(Math.min(page * per, lrows.length)) + ' จาก ' + fmt(lrows.length) + ' แถว' : '',
       page, pages: fmt(pages), noPrev: page <= 1, noNext: page >= pages,
       prev: () => this.setState({ page: Math.max(1, page - 1) }), next: () => this.setState({ page: Math.min(pages, page + 1) }),
       so: { id: setSort('id'), unit: setSort('unit'), zone: setSort('zone'), type: setSort('type'), lv: setSort('lv') },
-      ar: ['id', 'unit', 'zone', 'type', 'lv'].reduce((o, k) => { o[k] = so.k === k ? (so.d < 0 ? ' ▼' : ' ▲') : ' ↕'; return o; }, {})
+      ar: ['id', 'unit', 'zone', 'type', 'lv'].reduce((o, k) => { o[k] = so.k === k ? (so.d < 0 ? ' ▼' : ' ▲') : ''; return o; }, {})
     };
 
     // hcode quick search
@@ -775,7 +786,7 @@ class Component extends DCLogic {
       clear: () => this.setState({ v: {}, open: null, start: '', end: '', q: '', hq: '', page: 1 }),
       tg: { map: { a: mz ? 'on' : '', b: mz ? '' : 'on', setA: () => this.setState({ metric: { map: 'z' } }), setB: () => this.setState({ metric: { map: 'n' } }) } },
       dl: { lic: dlMsg('จำนวนบุคลากรที่มีใบประกอบวิชาชีพตามหน่วยบริการ'), list: dlMsg('รายชื่อบุคลากร Provider ID') }, toast: s.toast,
-      pg: { p1: s.pg === 1, p2: s.pg === 2, l1: s.pg === 1 ? 'หน้า 1' : '‹ กลับหน้า 1', l2: s.pg === 2 ? 'หน้า 2 · รายชื่อบุคลากร' : 'ไปหน้า 2 ›', c1: pgBtn(s.pg === 1), c2: pgBtn(s.pg === 2), go1: () => this.setState({ pg: 1, open: null }), go2: () => this.setState({ pg: 2, open: null, page: 1 }) },
+      pg: { p1: s.pg === 1, p2: s.pg === 2, l1: s.pg === 1 ? 'หน้า 1' : '‹ กลับหน้า 1', l2: s.pg === 2 ? 'หน้า 2' : 'ไปหน้า 2 ›', c1: pgBtn(s.pg === 1), c2: pgBtn(s.pg === 2), go1: () => this.setState({ pg: 1, open: null }), go2: () => this.setState({ pg: 2, open: null, page: 1 }) },
       ov: { scope: isSet(v.aff) ? 'สังกัด' + v.aff : 'ทุกสังกัด', lvScope: zi >= 0 ? v.zone : '13 เขตสุขภาพ' },
       kpis, pt, lv, ex, lic, map, list
     };
