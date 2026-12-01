@@ -192,7 +192,7 @@ tr.hl td{background:#F7EEF3}
 </sc-if>
 </div>
 </sc-for>
-<label class="fpill" style="cursor: text"><b>หน่วยบริการ :</b><input type="search" class="tinp" placeholder="พิมพ์รหัสหน่วยบริการ (Hcode)" value="{{hq.q}}" onChange="{{hq.set}}"></label>
+<div class="fpill" style="cursor: default" aria-label="หน่วยบริการ: {{hq.code}}"><b>หน่วยบริการ :</b><span class="v" style="color: #9E1B5F; font-weight: 500">{{hq.code}}</span></div>
 <sc-for list="{{filtersB}}" as="f" hint-placeholder-count="6">
 <div style="position: relative">
 <button type="button" class="{{f.cls}}" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" aria-label="{{f.aria}}" disabled="{{f.disabled}}"><b>{{f.label}} :</b><span class="v">{{f.value}}</span><span aria-hidden="true" style="color: #6B5D50">▾</span></button>
@@ -773,7 +773,7 @@ class Component extends DCLogic {
     };
 
     // hcode quick search
-    const hq = { q: s.hq, set: (e) => {
+    const hq = { code: isSet(v.unit) ? ((v.unit.match(/\[(\w+)\]$/) || [])[1] || '') : '', q: s.hq, set: (e) => {
       const val = e.target.value.trim(); this.setState({ hq: e.target.value });
       if (!UD || !/^\d{5}$/.test(val)) return;
       const u = UD.u.find((x) => x[1] === val && EXCL_T.indexOf(UD.types[x[4]]) < 0);
