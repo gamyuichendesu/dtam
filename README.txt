@@ -1,5 +1,5 @@
-DTAM Data Hub Dashboard — ไฟล์เว็บไซต์ (Static · Mockup) v8.1 · 18/12/2569
-(รวม feedback 03/12/69 ยาสมุนไพร + Provider ID และ 18/12/69 KPI · เมนูมีเฉพาะ 4 แดชบอร์ด)
+DTAM Data Hub Dashboard — ไฟล์เว็บไซต์ (Static · Mockup) v8.2 · 18/12/2569
+(รวม feedback 03/12/69 ยาสมุนไพร + Provider ID, 18/12/69 KPI + ข้อมูล Google Sheet 167 KPI · เมนูมีเฉพาะ 4 แดชบอร์ด)
 
 ไฟล์ทั้งหมด 6 ไฟล์ อยู่ระดับเดียวกัน (ไม่มีโฟลเดอร์ย่อย) — ต้องอัปโหลดครบทุกไฟล์
   index.html      แดชบอร์ดยาสมุนไพร (หน้าแรก)
