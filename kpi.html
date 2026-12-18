@@ -98,6 +98,11 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 .subnav{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:#fff;font:inherit;font-size:12px;text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer;min-height:40px;box-sizing:border-box;opacity:.85}
 .subnav:hover{background:rgba(255,255,255,.12);opacity:1}
 .subnav.on{background:#fff;color:#7A5112;font-weight:600;opacity:1}
+.rolec{border:1.5px solid #E6DCCB;background:#fff;border-radius:12px;padding:10px 12px;text-align:left;font:inherit;color:#2B2118;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:60px}
+.rolec:hover{border-color:#B8862B}.rolec.on{border-color:#8A5A14;background:#FCF7EC;box-shadow:0 0 0 3px #F3E6CC}
+.rolec:focus-visible,.tab:focus-visible{outline:2px solid #8A5A14;outline-offset:2px}
+.lockb{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#8A7D70;background:#F4F0EA;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.rm{width:100%;border-collapse:collapse;font-size:11.5px}.rm th,.rm td{border-bottom:1px solid #F2ECE1;padding:5px 6px;text-align:center}.rm th{background:#FBF6EC;font-weight:500}.rm td:first-child,.rm th:first-child{text-align:left}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #FBF8F1">
@@ -123,7 +128,7 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 <span style="font-size: 12px; line-height: 1.3"><b>KPI</b><br>ดัชนีชี้วัด 2570</span></a>
 <div class="sub" role="group" aria-label="เมนูย่อย KPI" style="display: flex; flex-direction: column; gap: 3px; padding-left: 6px">
 <button type="button" class="{{view.dashCls}}" onClick="{{view.goDash}}" aria-pressed="{{view.dash}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>แดชบอร์ดรายงานผล</span></button>
-<button type="button" class="{{view.setCls}}" onClick="{{view.goSet}}" aria-pressed="{{view.set}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>รายงานผล &amp; ตั้งค่าความเชื่อมโยง</span></button>
+<button type="button" class="{{view.setCls}}" onClick="{{view.goSet}}" aria-pressed="{{view.set}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>รายงานผล &amp; ตั้งค่าความเชื่อมโยง<sc-if value="{{view.setLock}}" hint-placeholder-val="{{ false }}"> 🔒</sc-if></span></button>
 </div>
 </div>
 </nav>
@@ -136,18 +141,20 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 <h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; color: #1F4D2B">DTAM Data Hub Dashboard</h1>
 <div style="font-size: 14px; color: #5C4E42">KPI ดัชนีชี้วัด 2570 · {{view.name}}</div>
 </div>
-<div style="position: relative">
+<div style="position: relative; display: flex; align-items: center; gap: 10px">
+<sc-if value="{{auth.viewer}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{auth.show}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #8A5A14; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">เข้าสู่ระบบ</button></sc-if>
 <button type="button" onClick="{{toggleUser}}" aria-expanded="{{userOpen}}" style="display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #EFE6D6; border-radius: 28px; padding: 6px 16px 6px 6px; font: inherit; min-height: 44px; cursor: pointer">
 <span style="width: 40px; height: 40px; border-radius: 50%; background: #E3EFE0; border: 2px solid #2E6B3A; display: block"></span>
-<span style="text-align: left; font-size: 12px; line-height: 1.3"><b>กระทรวงสาธารณสุข</b><br>ผู้ใช้งาน</span>
+<span style="text-align: left; font-size: 12px; line-height: 1.3"><b>{{auth.name}}</b><br><span style="{{auth.badge}}">{{auth.sub}}</span></span>
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
 </button>
 <sc-if value="{{userOpen}}" hint-placeholder-val="{{ false }}">
 <div class="menu" style="width: 220px; left: auto; right: 0; top: 54px">
-<div style="padding: 8px 10px; font-size: 11.5px; color: #5C4E42">สิทธิ์: ผู้บริหารส่วนกลาง (ดูได้ทุกเขต)</div>
-<button type="button" class="opt" onClick="{{userAct}}">ข้อมูลผู้ใช้งาน</button>
+<div style="padding: 8px 10px; font-size: 11.5px; color: #5C4E42">สิทธิ์: {{auth.name}} — {{auth.sub}}</div>
+<sc-if value="{{auth.viewer}}" hint-placeholder-val="{{ true }}"><button type="button" class="opt" onClick="{{auth.show}}">เข้าสู่ระบบ (ตัวแทนหน่วยงาน / Admin)</button></sc-if>
+<sc-if value="{{auth.inUser}}" hint-placeholder-val="{{ false }}"><button type="button" class="opt" onClick="{{auth.show}}">สลับสิทธิ์ผู้ใช้งาน (จำลอง)</button></sc-if>
 <button type="button" class="opt" onClick="{{userAct}}">คู่มือการใช้งาน</button>
-<button type="button" class="opt" onClick="{{userAct}}">ออกจากระบบ</button>
+<sc-if value="{{auth.inUser}}" hint-placeholder-val="{{ false }}"><button type="button" class="opt" onClick="{{auth.logout}}">ออกจากระบบ</button></sc-if>
 </div>
 </sc-if>
 </div>
@@ -199,11 +206,11 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 
 <section class="card">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap">
-<div><h2 class="ctitle" style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24406E" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>ตารางสรุปตัวชี้วัดภายใต้โครงการกรม ({{proj.n}} โครงการ / {{proj.k}} KPI)</span></h2><div class="hint" style="margin-top: 2px">สรุปรายการ KPI ที่ถูกระบุเป็น KPI ภายใต้โครงการกรม หรือมีชื่อโครงการภายใต้กรม</div></div>
+<div><h2 class="ctitle" style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24406E" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>ตารางสรุป{{proj.title}} ({{proj.n}} โครงการ / {{proj.k}} KPI)</span></h2><div class="hint" style="margin-top: 2px">สรุปรายการ KPI ตามชื่อโครงการ · สลับดู คก. กรม / คก. ขาวคาดแดง</div><div style="display: flex; gap: 6px; margin-top: 8px"><button type="button" class="{{proj.pCls}}" onClick="{{proj.goP}}">คก. กรม</button><button type="button" class="{{proj.wCls}}" onClick="{{proj.goW}}">คก. ขาวคาดแดง</button></div></div>
 <button type="button" class="btnb" onClick="{{proj.filter}}" aria-pressed="{{proj.on}}">{{proj.btn}}</button>
 </div>
 <div style="overflow-x: auto; margin-top: 10px"><table class="tbl tb2">
-<thead><tr><th class="l" style="width: 52px">ลำดับ</th><th class="l">ชื่อโครงการภายใต้กรม</th><th class="l" style="width: 220px">หน่วยงานที่เกี่ยวข้อง</th><th style="width: 90px">จำนวน KPI</th><th class="l" style="width: 380px">ลำดับ / รายการ KPI ที่เชื่อมโยง</th></tr></thead>
+<thead><tr><th class="l" style="width: 52px">ลำดับ</th><th class="l">ชื่อโครงการ</th><th class="l" style="width: 220px">หน่วยงานที่เกี่ยวข้อง</th><th style="width: 90px">จำนวน KPI</th><th class="l" style="width: 380px">ลำดับ / รายการ KPI ที่เชื่อมโยง</th></tr></thead>
 <tbody>
 <sc-if value="{{proj.empty}}" hint-placeholder-val="{{ true }}"><tr><td colspan="5" style="text-align: center; color: #6B5D50; padding: 18px">ยังไม่มีข้อมูลตัวชี้วัดที่ระบุเป็น KPI ภายใต้โครงการกรม (สามารถติ๊กเลือกและกรอกชื่อโครงการได้ที่เมนู “รายงานผล &amp; ตั้งค่าความเชื่อมโยง”)</td></tr></sc-if>
 <sc-for list="{{proj.rows}}" as="r" hint-placeholder-count="0"><tr><td class="l">{{r.i}}</td><td class="l" style="font-weight: 500">{{r.name}}</td><td class="l">{{r.depts}}</td><td>{{r.n}}</td><td class="l">{{r.kpis}}</td></tr></sc-for>
@@ -213,21 +220,23 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 
 <section class="card">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap">
-<div><h2 class="ctitle" style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24406E" stroke-width="2" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span>ตารางทะเบียนตัวชี้วัดและการเชื่อมโยง ({{list.total}} รายการ)</span></h2><div class="hint" style="margin-top: 2px">แสดงชื่อตัวชี้วัดเต็มทุกบรรทัด สถานะ “KPI ภายใต้โครงการกรม” และป้ายกำกับความเชื่อมโยง กด “จัดการ” เพื่อเติมหรือแก้ไขข้อมูล · ซิงก์ล่าสุด {{reg.syncAt}}</div></div>
+<div><h2 class="ctitle" style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24406E" stroke-width="2" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span>ตารางแสดง {{list.tabName}} ({{list.total}} รายการ)</span></h2><div class="hint" style="margin-top: 2px">ประเภท KPI (คก. กรม / ขาวคาดแดง / ร่วมกับพื้นที่) · สถานะ Template · ป้ายความเชื่อมโยง · ซิงก์ล่าสุด {{reg.syncAt}}</div><div class="hint" style="margin-top: 2px; color: #8A5A14">สิทธิ์ปัจจุบัน — {{list.roleNote}}</div></div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><button type="button" class="mini" onClick="{{reg.sync}}">ซิงก์ Sheet</button><button type="button" class="mini" onClick="{{reg.csv}}">Export CSV</button><button type="button" class="mini" onClick="{{reg.reset}}">รีเซ็ต ({{reg.nEdited}})</button></div>
 </div>
+<div role="tablist" aria-label="ตารางแสดง KPI" style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px"><sc-for list="{{list.tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 36px; font-size: 12.5px; padding: 4px 16px">{{t.l}}</button></sc-for></div>
 <div style="overflow-x: auto; margin-top: 10px; border-top: 1px solid #EFE6D6">
-<table class="tbl tb3" style="min-width: 1180px">
-<thead><tr><th style="width: 48px; text-align: center">ลำดับ</th><th class="l">ชื่อตัวชี้วัด</th><th class="l" style="width: 150px">ค่าเป้าหมาย</th><th class="l" style="width: 130px">ผลการดำเนินงาน</th><th class="l" style="width: 170px">หน่วยงานรับผิดชอบ</th><th style="width: 120px; text-align: center">KPI ภายใต้โครงการกรม</th><th class="l" style="width: 210px">การเชื่อมโยง KPI / โครงการกรม</th><th style="width: 170px; text-align: center">จัดการ</th></tr></thead>
+<table class="tbl tb3" style="min-width: 1480px">
+<thead><tr><th style="width: 48px; text-align: center">ลำดับ</th><th class="l">ชื่อตัวชี้วัด</th><th class="l" style="width: 150px">ค่าเป้าหมาย</th><th class="l" style="width: 130px">ผลการดำเนินงาน</th><th class="l" style="width: 170px">หน่วยงานรับผิดชอบ</th><th style="width: 110px; text-align: center">ประเภท KPI</th><th style="width: 96px; text-align: center">Template</th><th class="l" style="width: 210px">การเชื่อมโยง KPI / โครงการกรม</th><th style="width: 170px; text-align: center">จัดการ</th></tr></thead>
 <tbody><sc-for list="{{list.rows}}" as="r" hint-placeholder-count="20"><tr>
 <td style="text-align: center; font-weight: 600">{{r.id}}</td>
 <td class="l" style="font-weight: 600; line-height: 1.5">{{r.title}}<sc-if value="{{r.auto}}" hint-placeholder-val="{{ false }}"> <span class="tagb" style="background: #E3F1E8; color: #1F6B4A">Data Hub</span></sc-if></td>
 <td class="l" style="font-weight: 600">{{r.target}}</td>
 <td class="l"><span style="{{r.resSt}}">{{r.result}}</span><sc-if value="{{r.hasP}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="flex: 1; height: 5px; border-radius: 3px; background: #F2ECE1; overflow: hidden"><span style="display: block; height: 5px; width: {{r.pw}}; background: {{r.pc}}"></span></span><span style="font-size: 10.5px; color: #5C4E42">{{r.p}}</span></span></sc-if></td>
 <td class="l">{{r.dept}}</td>
-<td style="text-align: center"><span class="tagb" style="{{r.projSt}}">{{r.proj}}</span></td>
+<td style="text-align: center"><span style="display: flex; flex-direction: column; gap: 3px; align-items: center"><sc-for list="{{r.types}}" as="t" hint-placeholder-count="1"><span class="tagb" style="{{t.st}}">{{t.l}}</span></sc-for><sc-if value="{{r.noType}}" hint-placeholder-val="{{ false }}"><span class="hint">—</span></sc-if></span></td>
+<td style="text-align: center"><span class="tagb" style="{{r.tplSt}}" title="{{r.tplTip}}">{{r.tplTxt}}</span></td>
 <td class="l"><span style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{r.tags}}" as="t" hint-placeholder-count="1"><span class="tagb" style="{{t.st}}">{{t.l}}</span></sc-for></span></td>
-<td><span style="display: flex; gap: 6px; justify-content: center; align-items: center"><button type="button" class="btno" onClick="{{r.open}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>ดูรายละเอียดเต็มจอ</button><button type="button" class="btnf" onClick="{{r.edit}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>จัดการ</button></span></td>
+<td><span style="display: flex; gap: 6px; justify-content: center; align-items: center"><button type="button" class="btno" onClick="{{r.open}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>ดูรายละเอียดเต็มจอ</button><sc-if value="{{r.can}}" hint-placeholder-val="{{ false }}"><button type="button" class="btnf" onClick="{{r.edit}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>จัดการ</button></sc-if><sc-if value="{{r.lock}}" hint-placeholder-val="{{ true }}"><span class="lockb" title="{{r.lockTip}}">🔒 ดูอย่างเดียว</span></sc-if></span></td>
 </tr></sc-for></tbody>
 </table>
 </div>
@@ -238,9 +247,10 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 <sc-if value="{{view.set}}" hint-placeholder-val="{{ false }}">
 <section style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(min(320px, 100%), 1fr); gap: 12px; align-items: start">
 <div class="card" style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; background: #FCF7EC; border: 1px solid #F0E2C4; border-radius: 10px; padding: 8px 12px"><b>เข้าสู่ระบบเป็น:</b> {{fm.roleTxt}} <span class="hint">({{fm.roleSub}})</span></div>
 <div><h2 class="ctitle" style="font-size: 16px">รายงานผลการดำเนินงาน & กำหนดความเชื่อมโยง KPI</h2><div class="hint" style="margin-top: 2px">เลือกหน่วยงานและตัวชี้วัด แล้วบันทึกผลการดำเนินงาน ยุทธศาสตร์ ฐานผลการปฏิบัติงาน และความเชื่อมโยง · ช่องที่มี * ต้องกรอก</div></div>
 <div class="g2">
-<div><label class="lbl" for="sf-dept">1. เลือกหน่วยงานรับผิดชอบ *</label><select id="sf-dept" class="fld" value="{{fm.dept}}" onChange="{{fm.setDept}}"><sc-for list="{{fm.deptOpts}}" as="o" hint-placeholder-count="17"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
+<div><label class="lbl" for="sf-dept">1. เลือกหน่วยงานรับผิดชอบ *</label><select id="sf-dept" class="fld" value="{{fm.dept}}" onChange="{{fm.setDept}}" disabled="{{fm.deptLocked}}"><sc-for list="{{fm.deptOpts}}" as="o" hint-placeholder-count="17"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
 <div><label class="lbl" for="sf-kpi">2. เลือกตัวชี้วัดที่ต้องการรายงานผล *</label><select id="sf-kpi" class="fld" value="{{fm.id}}" onChange="{{fm.setId}}" disabled="{{fm.noDept}}"><sc-for list="{{fm.kpiOpts}}" as="o" hint-placeholder-count="10"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div>
 </div>
 <sc-if value="{{fm.none}}" hint-placeholder-val="{{ true }}"><div class="empty">เลือกหน่วยงานและตัวชี้วัดเพื่อเริ่มรายงานผล หรือกดปุ่ม “รายงานผล” จากตารางทะเบียนในหน้าแดชบอร์ด</div></sc-if>
@@ -259,11 +269,28 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px">
 <sc-for list="{{fm.links}}" as="x" hint-placeholder-count="6"><label class="chk"><input type="checkbox" checked="{{x.on}}" onChange="{{x.toggle}}"><span>{{x.l}}</span></label></sc-for>
 </div></fieldset>
-<fieldset class="fs"><legend class="lbl">4.1 ประเภท KPI ภายใต้โครงการกรม & ชื่อโครงการภายใต้กรม</legend>
+<fieldset class="fs"><legend class="lbl">4.1 KPI ภายใต้ คก. กรม & ชื่อโครงการภายใต้กรม</legend>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
-<label class="chk"><input type="checkbox" checked="{{fm.proj}}" onChange="{{fm.toggleProj}}"><span>เป็น KPI ภายใต้โครงการกรม</span></label>
+<label class="chk"><input type="checkbox" checked="{{fm.proj}}" onChange="{{fm.toggleProj}}"><span>เป็น KPI ภายใต้ คก. กรม</span></label>
 <input aria-label="ชื่อโครงการภายใต้กรม" class="fld" style="flex: 1; min-width: 220px" placeholder="ชื่อโครงการภายใต้กรม" value="{{fm.projName}}" onChange="{{fm.set.projName}}" disabled="{{fm.noProj}}">
 <button type="button" class="mini" onClick="{{fm.clearProj}}">ล้างค่าโครงการ</button>
+</div></fieldset>
+<fieldset class="fs"><legend class="lbl">4.2 KPI คก. ขาวคาดแดง & ชื่อโครงการ</legend>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<label class="chk"><input type="checkbox" checked="{{fm.wr}}" onChange="{{fm.toggleWr}}"><span>เป็น KPI คก. ขาวคาดแดง</span></label>
+<input aria-label="ชื่อโครงการขาวคาดแดง" class="fld" style="flex: 1; min-width: 220px" placeholder="ชื่อโครงการขาวคาดแดง" value="{{fm.wrName}}" onChange="{{fm.set.wrName}}" disabled="{{fm.noWr}}">
+</div></fieldset>
+<fieldset class="fs"><legend class="lbl">4.3 KPI ที่ดำเนินการร่วมกับพื้นที่</legend>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<label class="chk"><input type="checkbox" checked="{{fm.area}}" onChange="{{fm.toggleArea}}"><span>เป็น KPI ร่วมกับพื้นที่</span></label>
+<input aria-label="พื้นที่ที่ร่วมดำเนินการ" class="fld" style="flex: 1; min-width: 220px" placeholder="เช่น เขตสุขภาพที่ 1–13 / สสจ. 76 จังหวัด / รพช." value="{{fm.areaTxt}}" onChange="{{fm.set.areaTxt}}" disabled="{{fm.noArea}}">
+</div></fieldset>
+<fieldset class="fs"><legend class="lbl">4.4 แนบเอกสาร Template KPI</legend>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<span class="tagb" style="{{fm.tplSt}}">{{fm.tplStatus}}</span>
+<sc-if value="{{fm.hasTpl}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; font-weight: 500">📎 {{fm.tpl}}</span><button type="button" class="mini" onClick="{{fm.dlTpl}}">ดาวน์โหลด</button><button type="button" class="mini" onClick="{{fm.rmTpl}}">ลบไฟล์</button></sc-if>
+<label class="mini" style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer">📤 {{fm.tplBtn}}<input type="file" accept=".xlsx,.xls,.docx,.doc,.pdf" onChange="{{fm.setTpl}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+<span class="hint">รองรับ .xlsx .docx .pdf · ระบบจริงเก็บไฟล์ใน Google Drive แล้วบันทึกลิงก์ลง Sheet</span>
 </div></fieldset>
 <fieldset class="fs"><legend class="lbl">5. เชื่อมโยงกับตัวชี้วัดอื่นที่เกี่ยวข้อง (Related KPIs)</legend>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px"><sc-for list="{{fm.relSel}}" as="r" hint-placeholder-count="2"><span class="chip">#{{r.id}} {{r.t}}<button type="button" onClick="{{r.rm}}" aria-label="{{r.aria}}">×</button></span></sc-for><sc-if value="{{fm.relNone}}" hint-placeholder-val="{{ true }}"><span class="hint">ยังไม่ได้เลือก</span></sc-if></div>
@@ -284,6 +311,11 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div class="card">
+<h2 class="ctitle">สิทธิ์การใช้งาน (Role)</h2>
+<div style="overflow-x: auto; margin-top: 8px"><table class="rm"><thead><tr><th>การใช้งาน</th><th>ทั่วไป</th><th>ตัวแทนหน่วยงาน</th><th>Admin กลาง</th></tr></thead><tbody><sc-for list="{{auth.matrix}}" as="m" hint-placeholder-count="5"><tr><td>{{m.k}}</td><td>{{m.a}}</td><td>{{m.b}}</td><td>{{m.c}}</td></tr></sc-for></tbody></table></div>
+<div class="hint" style="margin-top: 6px">ระบบจริง: Login ผ่าน Provider ID / DTAM Next · ผูกบัญชีกับหน่วยงานในชีตผู้ใช้ (Users)</div>
+</div>
 <div class="card" style="display: flex; flex-direction: column; gap: 10px">
 <h2 class="ctitle">ซิงก์ข้อมูลจาก Google Sheet</h2>
 <div><label class="lbl" for="sy-url">URL ของ Google Sheet (CSV Export) หรือ Apps Script Web App</label><input id="sy-url" class="fld" placeholder="https://script.google.com/macros/s/…/exec" value="{{sync.url}}" onChange="{{sync.setUrl}}"></div>
@@ -318,8 +350,20 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 </div>
 <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap">
 <button type="button" class="mini" onClick="{{det.copy}}" style="height: 34px; padding: 0 14px">คัดลอกสรุป</button>
-<button type="button" onClick="{{det.edit}}" style="height: 34px; padding: 0 18px; border: 0; border-radius: 18px; background: #8A5A14; color: #fff; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">รายงานผล / แก้ไข</button>
+<sc-if value="{{det.hasTpl}}" hint-placeholder-val="{{ false }}"><button type="button" class="mini" onClick="{{det.tplDl}}" style="height: 34px; padding: 0 14px">📎 ดาวน์โหลด Template</button></sc-if>
+<button type="button" onClick="{{det.edit}}" style="height: 34px; padding: 0 18px; border: 0; border-radius: 18px; background: #8A5A14; color: #fff; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">{{det.editLbl}}</button>
 </div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{auth.open}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(43,33,24,.45); z-index: 65; display: flex; align-items: flex-start; justify-content: center; padding: 60px 16px; overflow-y: auto">
+<div role="dialog" aria-modal="true" aria-label="เข้าสู่ระบบ KPI" style="background: #fff; border-radius: 14px; width: 100%; max-width: 560px; padding: 20px 22px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div><h2 style="margin: 0; font-size: 18px">เข้าสู่ระบบ KPI 2570</h2><div class="hint" style="margin-top: 2px">Mockup: เลือกสิทธิ์เพื่อทดลอง · ระบบจริงเข้าสู่ระบบด้วย Provider ID / DTAM Next แล้วระบบกำหนดสิทธิ์ตามบัญชี</div></div><button type="button" class="mini" onClick="{{auth.close}}" aria-label="ปิด">ปิด</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px"><sc-for list="{{auth.roles}}" as="r" hint-placeholder-count="3"><button type="button" class="{{r.cls}}" aria-pressed="{{r.on}}" onClick="{{r.pick}}"><b style="font-size: 13px">{{r.k}}</b><span class="hint">{{r.d}}</span></button></sc-for></div>
+<sc-if value="{{auth.needDept}}" hint-placeholder-val="{{ true }}"><div><label class="lbl" for="lg-dept">หน่วยงานที่สังกัด (ตัวแทนหน่วยงาน) *</label><select id="lg-dept" class="fld" value="{{auth.lgDept}}" onChange="{{auth.setDept}}"><sc-for list="{{auth.deptOpts}}" as="o" hint-placeholder-count="16"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></div></sc-if>
+<button type="button" onClick="{{auth.go}}" style="height: 40px; border: 0; border-radius: 20px; background: #8A5A14; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">เข้าสู่ระบบด้วย Provider ID (จำลอง)</button>
 </div>
 </div>
 </sc-if>
@@ -622,12 +666,18 @@ const REG = [
 const AUTO = { 36: 'herb', 73: 'imc', 78: 'pcu' };
 const nowTxt = () => new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
 const baseKpi = (r) => ({ id: r[0], title: r[1], target: r[2], dept: r[3] < 0 ? '' : DEPTS[r[3]], strat: r[4], links: r[5].map((i) => LINKS[i]), proj: false, projName: '', related: [], result: '', progress: 0, src: '', remarks: '' });
-const BASE = REG.map(baseKpi);
+// ---- feedback คุณโอ๊ต 18/12/69: คก. กรม / คก. ขาวคาดแดง / ร่วมกับพื้นที่ / Template / สิทธิ์ผู้ใช้ (ข้อมูลตัวอย่าง — รอ Google Sheet จริง) ----
+const PJ_SEED = { 15: 'คก.กัญชาทางการแพทย์', 16: 'คก.กัญชาทางการแพทย์', 107: 'คก.กัญชาทางการแพทย์', 35: 'คก.ส่งเสริมการใช้ยาสมุนไพรในระบบบริการ', 36: 'คก.ส่งเสริมการใช้ยาสมุนไพรในระบบบริการ', 42: 'คก.DTAM Next', 89: 'คก.DTAM Next', 51: 'คก.เศรษฐกิจสุขภาพและเวลเนส', 52: 'คก.เศรษฐกิจสุขภาพและเวลเนส', 61: 'คก.เศรษฐกิจสุขภาพและเวลเนส', 66: 'คก.บริการแพทย์แผนไทยในสถานบริการ', 68: 'คก.บริการแพทย์แผนไทยในสถานบริการ', 71: 'คก.บริการแพทย์แผนไทยในสถานบริการ', 73: 'คก.บริการแพทย์แผนไทยในสถานบริการ' };
+const WR_SEED = { 103: 'คก.พัฒนาเศรษฐกิจสมุนไพร (Herbal Champions)', 105: 'คก.พัฒนาเศรษฐกิจสมุนไพร (Herbal Champions)', 111: 'คก.พัฒนาเศรษฐกิจสมุนไพร (Herbal Champions)', 113: 'คก.พัฒนาเศรษฐกิจสมุนไพร (Herbal Champions)', 104: 'คก.เพิ่มการเข้าถึงบริการแพทย์แผนไทยฯ', 108: 'คก.เพิ่มการเข้าถึงบริการแพทย์แผนไทยฯ', 109: 'คก.เพิ่มการเข้าถึงบริการแพทย์แผนไทยฯ', 112: 'คก.เพิ่มการเข้าถึงบริการแพทย์แผนไทยฯ', 79: 'คก.เพิ่มการเข้าถึงบริการแพทย์แผนไทยฯ', 106: 'คก.วิจัยและนวัตกรรมการแพทย์แผนไทย', 110: 'คก.วิจัยและนวัตกรรมการแพทย์แผนไทย', 81: 'คก.วิจัยและนวัตกรรมการแพทย์แผนไทย', 53: 'คก.พัฒนาเวลเนสและชุมชนเวลเนส' };
+const AREA_SEED = { 35: 'เขตสุขภาพที่ 1–13 (สสจ.)', 36: 'เขตสุขภาพที่ 1–13 (สสจ.)', 66: 'สสจ. 76 จังหวัด', 68: 'รพช. ทุกเขตสุขภาพ', 71: 'รพศ./รพท./รพช.', 73: 'เขตสุขภาพที่ 1–13', 79: 'หน่วยบริการปฐมภูมิ / สสจ.', 104: 'ศูนย์การแพทย์แผนไทยฯ ระดับเขต', 108: 'เขตสุขภาพที่ 1–13', 112: 'สสจ. 76 จังหวัด' };
+const tplName = (id) => H('tpl' + id) < 0.42 ? 'Template_KPI' + String(id).padStart(3, '0') + (H('ext' + id) < 0.5 ? '.xlsx' : '.docx') : '';
+const ROLES = { viewer: ['ผู้ใช้งานทั่วไป', 'ดูอย่างเดียว', '#6B5D50', '#F1ECE4'], rep: ['ตัวแทนหน่วยงาน', 'แก้ไข/จัดการเฉพาะ KPI ของหน่วยงานตนเอง', '#1F6B4A', '#E3F1E8'], admin: ['Admin กลาง', 'แก้ไขได้ทุก KPI', '#8E1F1F', '#F8E1E1'] };
+const BASE = REG.map(baseKpi).map((o) => Object.assign(o, { proj: !!PJ_SEED[o.id], projName: PJ_SEED[o.id] || '', wr: !!WR_SEED[o.id], wrName: WR_SEED[o.id] || '', area: !!AREA_SEED[o.id], areaTxt: AREA_SEED[o.id] || '', tpl: tplName(o.id) }));
 
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { open: null, v: {}, hide: false, toast: '', sel: 'herb', view: 'dash', f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1, edits: {}, det: null, form: null, fmDept: '', relQ: '', hist: [], syncUrl: '', autoSync: false, syncAt: 'ข้อมูลตั้งต้น (ทะเบียน 2570)' };
+    this.state = { open: null, v: {}, hide: false, toast: '', sel: 'herb', view: 'dash', f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1, edits: {}, tab: 'all', sumT: 'proj', role: 'viewer', roleDept: '', login: false, lgRole: 'rep', lgDept: '', det: null, form: null, fmDept: '', relQ: '', hist: [], syncUrl: '', autoSync: false, syncAt: 'ข้อมูลตั้งต้น (ทะเบียน 2570)' };
   }
   componentDidMount() { if (!UD) loadUnits().then((d) => { UD = d; this.setState({ ud: 1 }); }).catch(() => this.setState({ udErr: 1 })); }
   componentWillUnmount() { clearTimeout(this._t); }
@@ -757,33 +807,41 @@ class Component extends DCLogic {
       if (F.q && skip !== 'q') { const q = F.q.trim(); if (q && ![o.title, o.target, o.result, o.projName, o.dept].some((x) => (x || '').indexOf(q) > -1) && String(o.id) !== q.replace('#', '')) return false; }
       if (F.strat && skip !== 'strat') { if (F.strat === 'none' ? o.strat !== 0 : String(o.strat) !== F.strat) return false; }
       if (F.link && skip !== 'link' && o.links.indexOf(F.link) < 0) return false;
-      if (F.proj && skip !== 'proj' && (F.proj === 'yes') !== !!o.proj) return false;
+      if (F.proj && skip !== 'proj') { const ok = { yes: !!o.proj, no: !o.proj, wr: !!o.wr, area: !!o.area, tpl: !!o.tpl, notpl: !o.tpl }[F.proj]; if (!ok) return false; }
       if (F.dept && skip !== 'dept' && (F.dept === '-' ? o.dept !== '' : o.dept !== F.dept)) return false;
       return true;
     };
-    const krows = merged.filter((o) => pass(o));
+    const TABS = [['proj', 'KPI ภายใต้ คก. กรม', (o) => o.proj], ['wr', 'KPI คก. ขาวคาดแดง', (o) => o.wr], ['all', 'KPI ทั้งหมด', () => true]];
+    const tabDef = TABS.find((t) => t[0] === s.tab) || TABS[2];
+    const krows = merged.filter((o) => pass(o) && tabDef[2](o));
+    const role = s.role, canEdit = (o) => role === 'admin' || (role === 'rep' && !!s.roleDept && o.dept === s.roleDept);
+    const tabs = TABS.map((t) => { const n = merged.filter((o) => pass(o) && t[2](o)).length; const on = s.tab === t[0]; return { l: t[1] + ' (' + n + ')', on, cls: 'tab' + (on ? ' on' : ''), pick: () => this.setState({ tab: t[0], page: 1 }) }; });
     const setF = (k) => (e) => this.setState({ f: Object.assign({}, s.f, { [k]: e.target.value }), page: 1 });
     const setFv = (k, val) => () => this.setState({ f: Object.assign({}, s.f, { [k]: s.f[k] === val ? '' : val }), page: 1 });
     const f = Object.assign({}, F, { setQ: setF('q'), setStrat: setF('strat'), setLink: setF('link'), setProj: setF('proj'), setDept: setF('dept'), clear: () => this.setState({ f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1 }) });
     const opt = {
       strat: [{ v: '', l: '-- ทุกยุทธศาสตร์ --' }].concat(STRATS.map((x, i) => ({ v: String(i + 1), l: x[1] }))).concat([{ v: 'none', l: 'ไม่ระบุใน 4 ยุทธศาสตร์หลัก' }]),
       link: [{ v: '', l: '-- ทุกฐานผลการปฏิบัติงาน / ความเชื่อมโยง --' }].concat(LINKS.map((x) => ({ v: x, l: x }))),
-      proj: [{ v: '', l: '-- ทุกประเภท KPI โครงการกรม --' }, { v: 'yes', l: 'เป็น KPI ภายใต้โครงการกรม' }, { v: 'no', l: 'ไม่เป็น KPI ภายใต้โครงการกรม' }],
+      proj: [{ v: '', l: '-- ทุกประเภท KPI / สถานะ Template --' }, { v: 'yes', l: 'KPI ภายใต้ คก. กรม' }, { v: 'no', l: 'ไม่อยู่ภายใต้ คก. กรม' }, { v: 'wr', l: 'KPI คก. ขาวคาดแดง' }, { v: 'area', l: 'KPI ร่วมกับพื้นที่' }, { v: 'tpl', l: 'มี Template แล้ว' }, { v: 'notpl', l: 'ยังไม่มี Template' }],
       dept: [{ v: '', l: '-- ทุกหน่วยงานรับผิดชอบ --' }].concat(DEPTS.map((d) => ({ v: d, l: d }))).concat([{ v: '-', l: 'ไม่ระบุหน่วยงาน' }])
     };
     const cntL = (l) => merged.filter((o) => o.links.indexOf(l) > -1).length;
-    const ICO = { all: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4', strat: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0', pa: 'M6 9a6 6 0 1 0 12 0a6 6 0 1 0-12 0M9 14l-2 7 5-3 5 3-2-7', law: 'M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z' };
+    const ICO = { all: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4', strat: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0', pa: 'M6 9a6 6 0 1 0 12 0a6 6 0 1 0-12 0M9 14l-2 7 5-3 5 3-2-7', law: 'M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z', pj: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', wr: 'M4 4h16v16H4zM4 10h16M4 14h16', area: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7a3 3 0 1 0 0 6a3 3 0 1 0 0-6', tpl: 'M6 3h9l5 5v13H6zM14 3v6h6M12 12v6M9 15l3 3 3-3' };
     const stCard = (k, v, sub, c, pick, on, icon, bg, badge) => ({ k, v: fmt(v), sub, c, pick, icon, badge: badge || '', iconSt: 'width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: none; color: ' + c + '; background: ' + bg, st: 'border-left-color: ' + c + (on ? '; box-shadow: inset 0 0 0 1.5px ' + c + '; background: #FFFCF6' : ''), tip: 'คลิกเพื่อกรองตาราง' });
     const nStrat = merged.filter((o) => o.strat > 0).length;
     const reg = {
       syncAt: s.syncAt, nEdited: Object.keys(s.edits).length,
       sync: () => { this.setState({ syncAt: nowTxt() }); this.say('ซิงก์ข้อมูลจาก Google Sheet แล้ว (จำลอง) · ' + merged.length + ' ตัวชี้วัด'); },
       csv: () => this.say('ส่งออกทะเบียนตัวชี้วัด ' + krows.length + ' รายการ (ตามตัวกรอง) เป็นไฟล์ CSV (จำลอง)'),
-      reset: () => { this.setState({ edits: {}, hist: [], f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1 }); this.say('รีเซ็ตกลับเป็นข้อมูลตั้งต้นแล้ว'); },
+      reset: () => { this.setState({ edits: {}, hist: [], tab: 'all', f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1 }); this.say('รีเซ็ตกลับเป็นข้อมูลตั้งต้นแล้ว'); },
       stats: [
         stCard('ตัวชี้วัดทั้งหมด (KPI 2570)', merged.length, 'อัปเดต: ' + s.syncAt, '#6E4E3F', () => this.setState({ f: { q: '', strat: '', link: '', proj: '', dept: '' }, page: 1 }), false, ICO.all, '#F4EDE4', s.syncAt.indexOf('ตั้งต้น') > -1 ? 'Manual' : 'Sync'),
         stCard('ตาม 4 ยุทธศาสตร์', nStrat, 'ยุทธศาสตร์ที่ 1 – 4 กรมการแพทย์แผนไทยฯ', '#4F86C6', () => this.setState({ f: Object.assign({}, s.f, { strat: s.f.strat ? '' : '1' }), page: 1 }), !!F.strat && F.strat !== 'none', ICO.strat, '#E8F1FB'),
         stCard('PA / ตัวชี้วัดกรม', merged.filter((o) => o.links.some((l) => l === 'PA อธิบดี' || l === 'PA ส่วนราชการ' || l === 'ตัวชี้วัดกรม')).length, 'PA อธิบดี: ' + cntL('PA อธิบดี') + ' • PA ส่วนราชการ: ' + cntL('PA ส่วนราชการ') + ' • ตัวชี้วัดกรม: ' + cntL('ตัวชี้วัดกรม'), '#8A5A14', setFv('link', 'ตัวชี้วัดกรม'), F.link === 'ตัวชี้วัดกรม', ICO.pa, '#F6EDDC'),
+        stCard('KPI ภายใต้ คก. กรม', merged.filter((o) => o.proj).length, Array.from(new Set(merged.filter((o) => o.proj && o.projName).map((o) => o.projName))).length + ' โครงการ · คลิกเพื่อเปิดตาราง', '#1F6B4A', () => this.setState({ tab: s.tab === 'proj' ? 'all' : 'proj', sumT: 'proj' }), s.tab === 'proj', ICO.pj, '#E3F1E8'),
+        stCard('KPI คก. ขาวคาดแดง', merged.filter((o) => o.wr).length, Array.from(new Set(merged.filter((o) => o.wr && o.wrName).map((o) => o.wrName))).length + ' โครงการ · คลิกเพื่อเปิดตาราง', '#B23A3A', () => this.setState({ tab: s.tab === 'wr' ? 'all' : 'wr', sumT: 'wr' }), s.tab === 'wr', ICO.wr, '#F8E1E1'),
+        stCard('KPI ร่วมกับพื้นที่', merged.filter((o) => o.area).length, 'ดำเนินการร่วมกับเขตสุขภาพ / สสจ. / หน่วยบริการ', '#5B3A7A', setFv('proj', 'area'), F.proj === 'area', ICO.area, '#EFE6F6'),
+        stCard('มี Template KPI แล้ว', merged.filter((o) => o.tpl).length, 'ยังไม่มี Template ' + merged.filter((o) => !o.tpl).length + ' ตัวชี้วัด', '#24406E', setFv('proj', 'notpl'), F.proj === 'notpl' || F.proj === 'tpl', ICO.tpl, '#E6EEF8', Math.round(merged.filter((o) => o.tpl).length / merged.length * 100) + '%'),
         stCard('พรบ. / Joint / Function', merged.filter((o) => o.links.some((l) => l === 'ตาม พรบ. ขาวคาดแดง' || l === 'Joint KPI' || l === 'Function KPI')).length, 'พรบ.: ' + cntL('ตาม พรบ. ขาวคาดแดง') + ' • Joint: ' + cntL('Joint KPI') + ' • Function: ' + cntL('Function KPI'), '#4E3D36', setFv('link', 'ตาม พรบ. ขาวคาดแดง'), F.link === 'ตาม พรบ. ขาวคาดแดง', ICO.law, '#EDF3FA')
       ]
     };
@@ -797,43 +855,50 @@ class Component extends DCLogic {
     const st = { total: krows.length, rep: repN.length, not: krows.length - repN.length, pct: (krows.length ? repN.length / krows.length * 100 : 0).toFixed(1) + '%', avg: repN.length ? (sum(repN.map((o) => +o.progress || 0)) / repN.length).toFixed(1) + '%' : '–',
       byStrat: STRATS.map((x, i) => ({ k: x[1], v: String(i + 1) })).concat([{ k: 'ไม่ระบุใน 4 ยุทธศาสตร์', v: 'none' }]).map((x) => { const xs = merged.filter((o) => pass(o, 'strat') && (x.v === 'none' ? o.strat === 0 : String(o.strat) === x.v)); return { k: x.k, n: xs.length, r: xs.filter((o) => o.reported).length, cls: F.strat === x.v ? 'hl' : '', pick: setFv('strat', x.v) }; }) };
     // dept projects
-    const pj = {}; merged.filter((o) => o.proj && o.projName).forEach((o) => { (pj[o.projName] = pj[o.projName] || []).push(o); });
+    const isWr = s.sumT === 'wr', fK = isWr ? 'wr' : 'proj', nK = isWr ? 'wrName' : 'projName';
+    const pj = {}; merged.filter((o) => o[fK] && o[nK]).forEach((o) => { (pj[o[nK]] = pj[o[nK]] || []).push(o); });
     const pNames = Object.keys(pj);
-    const proj = { n: pNames.length, k: merged.filter((o) => o.proj).length, empty: pNames.length === 0, has: pNames.length > 0, on: F.proj === 'yes', btn: F.proj === 'yes' ? 'แสดงทุกตัวชี้วัด' : 'กรองตารางหลักเฉพาะ KPI โครงการกรม', filter: setFv('proj', 'yes'),
+    const proj = { n: pNames.length, k: merged.filter((o) => o[fK]).length, empty: pNames.length === 0, has: pNames.length > 0, on: s.tab === fK, btn: s.tab === fK ? 'แสดง KPI ทั้งหมด' : 'เปิดตาราง ' + (isWr ? 'KPI คก. ขาวคาดแดง' : 'KPI ภายใต้ คก. กรม'), filter: () => this.setState({ tab: s.tab === fK ? 'all' : fK }),
+      title: isWr ? 'โครงการขาวคาดแดง' : 'โครงการภายใต้กรม (คก. กรม)', pCls: 'tab' + (!isWr ? ' on' : ''), wCls: 'tab' + (isWr ? ' on' : ''), goP: () => this.setState({ sumT: 'proj' }), goW: () => this.setState({ sumT: 'wr' }),
       rows: pNames.map((n, i) => ({ i: i + 1, name: n, depts: Array.from(new Set(pj[n].map((o) => o.dept || 'ไม่ระบุ'))).join(', '), n: pj[n].length, kpis: pj[n].map((o) => '#' + o.id + ' ' + o.title).join(' · ') })) };
     // registry table
     const per = 1000, pages = 1, page = 1;
-    const toForm = (o) => ({ id: o.id, dept: o.dept || '-', title: o.title, target: o.target, result: o.result || '', progress: o.progress || 0, strat: String(o.strat || 0), links: o.links.slice(), proj: !!o.proj, projName: o.projName || '', related: (o.related || []).slice(), src: o.src || '', remarks: o.remarks || '' });
-    const goEdit = (o) => () => this.setState({ view: 'set', form: toForm(o), det: null, relQ: '' });
+    const toForm = (o) => ({ id: o.id, dept: o.dept || '-', title: o.title, target: o.target, result: o.result || '', progress: o.progress || 0, strat: String(o.strat || 0), links: o.links.slice(), proj: !!o.proj, projName: o.projName || '', wr: !!o.wr, wrName: o.wrName || '', area: !!o.area, areaTxt: o.areaTxt || '', tpl: o.tpl || '', related: (o.related || []).slice(), src: o.src || '', remarks: o.remarks || '' });
+    const goEdit = (o) => () => { if (!canEdit(o)) { this.say(role === 'viewer' ? 'ผู้ใช้งานทั่วไปดูได้อย่างเดียว — กรุณาเข้าสู่ระบบ' : 'แก้ไขได้เฉพาะ KPI ของ ' + s.roleDept); if (role === 'viewer') this.setState({ login: true, det: null }); return; } this.setState({ view: 'set', form: toForm(o), fmDept: o.dept || '-', det: null, relQ: '' }); };
     const LCOL = { 'PA อธิบดี': '#F8E1E1;color:#8E1F1F', 'PA ส่วนราชการ': '#FBEFD6;color:#7A4E0C', 'ตาม พรบ. ขาวคาดแดง': '#E9F0F7;color:#284D63', 'ตัวชี้วัดกรม': '#E3F1E8;color:#1F6B4A', 'Joint KPI': '#EFE6F6;color:#5B3A7A', 'Function KPI': '#EEF0F2;color:#3F4A55' };
     const list = {
+      tabs, tabName: tabDef[1], roleNote: role === 'admin' ? 'Admin กลาง: แก้ไขได้ทุก KPI' : role === 'rep' ? 'ตัวแทน ' + (s.roleDept || '-') + ': แก้ไขได้เฉพาะ KPI ของหน่วยงานตนเอง (' + merged.filter((o) => o.dept === s.roleDept).length + ' ตัวชี้วัด)' : 'ผู้ใช้งานทั่วไป: ดูอย่างเดียว',
       total: krows.length, empty: krows.length === 0, page, pages, noPrev: page <= 1, noNext: page >= pages,
       range: krows.length ? 'แสดง ' + ((page - 1) * per + 1) + '–' + Math.min(page * per, krows.length) + ' จาก ' + krows.length + ' รายการ' : '',
       prev: () => this.setState({ page: Math.max(1, page - 1) }), next: () => this.setState({ page: Math.min(pages, page + 1) }),
       rows: krows.slice((page - 1) * per, page * per).map((o) => ({
         id: o.id, title: o.title, target: o.target || '—', result: o.result || 'รอรายงานผล', resSt: o.result ? 'font-weight: 600; color: #1F6B4A' : 'font-style: italic; color: #A89A88', hasP: (+o.progress || 0) > 0, p: (o.progress || 0) + '%', pw: Math.min(100, +o.progress || 0) + '%', pc: (+o.progress || 0) >= 100 ? '#2F7D4F' : '#B8862B',
         dept: o.dept || '-', proj: o.proj ? 'ใช่' : 'ไม่ใช่', projSt: o.proj ? 'background: #E3F1E8; color: #1F6B4A' : 'background: #F3ECE0; color: #6B5D50', auto: !!o.auto,
-        tags: (o.strat ? [{ l: 'ยศ.' + o.strat, st: 'background:#E6ECF6;color:#24406E' }] : []).concat(o.links.map((l) => ({ l: l === 'ตาม พรบ. ขาวคาดแดง' ? 'พรบ. ขาวคาดแดง' : l, st: 'background:' + (LCOL[l] || '#EEE') }))).concat(o.related && o.related.length ? [{ l: 'เกี่ยวข้อง ' + o.related.map((x) => '#' + x).join(' '), st: 'background:#F4EFE7;color:#5C4E42' }] : []).concat(o.proj && o.projName ? [{ l: o.projName, st: 'background:#E3F1E8;color:#1F6B4A' }] : []),
+        types: (o.proj ? [{ l: 'คก. กรม', st: 'background:#E3F1E8;color:#1F6B4A' }] : []).concat(o.wr ? [{ l: 'ขาวคาดแดง', st: 'background:#fff;color:#B23A3A;box-shadow:inset 0 0 0 1.5px #B23A3A' }] : []).concat(o.area ? [{ l: 'ร่วมกับพื้นที่', st: 'background:#EFE6F6;color:#5B3A7A' }] : []), noType: !o.proj && !o.wr && !o.area,
+        tplTxt: o.tpl ? 'มี Template' : 'ยังไม่มี', tplSt: o.tpl ? 'background:#E6EEF8;color:#24406E' : 'background:#F3ECE0;color:#8A7D70', tplTip: o.tpl || 'ยังไม่ได้แนบเอกสาร Template',
+        can: canEdit(o), lock: !canEdit(o), lockTip: role === 'viewer' ? 'ดูอย่างเดียว — เข้าสู่ระบบเพื่อแก้ไข' : 'ไม่ใช่ KPI ของหน่วยงานคุณ',
+        tags: (o.strat ? [{ l: 'ยศ.' + o.strat, st: 'background:#E6ECF6;color:#24406E' }] : []).concat(o.links.map((l) => ({ l: l === 'ตาม พรบ. ขาวคาดแดง' ? 'พรบ. ขาวคาดแดง' : l, st: 'background:' + (LCOL[l] || '#EEE') }))).concat(o.related && o.related.length ? [{ l: 'เกี่ยวข้อง ' + o.related.map((x) => '#' + x).join(' '), st: 'background:#F4EFE7;color:#5C4E42' }] : []).concat(o.proj && o.projName ? [{ l: o.projName, st: 'background:#E3F1E8;color:#1F6B4A' }] : []).concat(o.wr && o.wrName ? [{ l: o.wrName, st: 'background:#FDF1F1;color:#B23A3A' }] : []).concat(o.area && o.areaTxt ? [{ l: 'พื้นที่: ' + o.areaTxt, st: 'background:#EFE6F6;color:#5B3A7A' }] : []),
         open: () => this.setState({ det: o.id }), edit: goEdit(o)
       }))
     };
     // detail dialog
     const D = s.det ? byId[s.det] : null;
-    const summaryTxt = D ? ['ตัวชี้วัด #' + D.id + ': ' + D.title, 'หน่วยงานรับผิดชอบ: ' + (D.dept || '-'), 'ค่าเป้าหมาย: ' + (D.target || '-'), 'ผลการดำเนินงาน: ' + (D.result || '-') + ' (' + (D.progress || 0) + '%)', 'แหล่งข้อมูล: ' + (D.src || '-'), 'ยุทธศาสตร์: ' + (D.strat ? STRATS[D.strat - 1][0] : '-'), 'ความเชื่อมโยง: ' + (D.links.join(', ') || '-'), 'KPI ภายใต้โครงการกรม: ' + (D.proj ? 'ใช่' : 'ไม่ใช่'), 'โครงการกรม: ' + (D.projName || '-'), 'ตัวชี้วัดที่เกี่ยวข้อง: ' + (D.related && D.related.length ? '#' + D.related.join(', #') : '-')].join('\n') : '';
-    const det = { open: !!D, id: D ? D.id : '', title: D ? D.title : '', aria: D ? 'รายละเอียดตัวชี้วัด #' + D.id : '',
-      rows: D ? [['หน่วยงานรับผิดชอบ', D.dept || 'ไม่ระบุ'], ['ค่าเป้าหมาย', D.target || '—'], ['ผลการดำเนินงาน', (D.result || 'ยังไม่รายงานผล') + ' · ความก้าวหน้า ' + (D.progress || 0) + '%'], ['แหล่งข้อมูล', D.src || '—'], ['ยุทธศาสตร์', D.strat ? STRATS[D.strat - 1][0] : 'ไม่ระบุใน 4 ยุทธศาสตร์หลัก'], ['ฐานผลการปฏิบัติงาน / ความเชื่อมโยง', D.links.join(', ') || '—'], ['KPI ภายใต้โครงการกรม', D.proj ? 'ใช่' : 'ไม่ใช่'], ['โครงการกรม', D.projName || '—'], ['ตัวชี้วัดที่เกี่ยวข้อง', D.related && D.related.length ? D.related.map((x) => '#' + x + ' ' + (byId[x] ? byId[x].title : '')).join(' · ') : '—'], ['หมายเหตุ', D.remarks || '—']].map((r) => ({ k: r[0], v: r[1] })) : [],
+    const summaryTxt = D ? ['ตัวชี้วัด #' + D.id + ': ' + D.title, 'หน่วยงานรับผิดชอบ: ' + (D.dept || '-'), 'ค่าเป้าหมาย: ' + (D.target || '-'), 'ผลการดำเนินงาน: ' + (D.result || '-') + ' (' + (D.progress || 0) + '%)', 'แหล่งข้อมูล: ' + (D.src || '-'), 'ยุทธศาสตร์: ' + (D.strat ? STRATS[D.strat - 1][0] : '-'), 'ความเชื่อมโยง: ' + (D.links.join(', ') || '-'), 'KPI ภายใต้ คก. กรม: ' + (D.proj ? 'ใช่ (' + (D.projName || '-') + ')' : 'ไม่ใช่'), 'KPI คก. ขาวคาดแดง: ' + (D.wr ? 'ใช่ (' + (D.wrName || '-') + ')' : 'ไม่ใช่'), 'KPI ร่วมกับพื้นที่: ' + (D.area ? 'ใช่ (' + (D.areaTxt || '-') + ')' : 'ไม่ใช่'), 'Template: ' + (D.tpl || 'ยังไม่มี'), 'ตัวชี้วัดที่เกี่ยวข้อง: ' + (D.related && D.related.length ? '#' + D.related.join(', #') : '-')].join('\n') : '';
+    const det = { canEdit: !!(D && canEdit(D)), editLbl: D && canEdit(D) ? 'รายงานผล / แก้ไข' : (role === 'viewer' ? 'เข้าสู่ระบบเพื่อแก้ไข' : 'ไม่มีสิทธิ์แก้ไข KPI นี้'), hasTpl: !!(D && D.tpl), tplDl: () => this.say('ดาวน์โหลด ' + (D ? D.tpl : '') + ' (จำลอง)'), open: !!D, id: D ? D.id : '', title: D ? D.title : '', aria: D ? 'รายละเอียดตัวชี้วัด #' + D.id : '',
+      rows: D ? [['หน่วยงานรับผิดชอบ', D.dept || 'ไม่ระบุ'], ['ค่าเป้าหมาย', D.target || '—'], ['ผลการดำเนินงาน', (D.result || 'ยังไม่รายงานผล') + ' · ความก้าวหน้า ' + (D.progress || 0) + '%'], ['แหล่งข้อมูล', D.src || '—'], ['ยุทธศาสตร์', D.strat ? STRATS[D.strat - 1][0] : 'ไม่ระบุใน 4 ยุทธศาสตร์หลัก'], ['ฐานผลการปฏิบัติงาน / ความเชื่อมโยง', D.links.join(', ') || '—'], ['KPI ภายใต้ คก. กรม', D.proj ? 'ใช่ · ' + (D.projName || 'ยังไม่ระบุชื่อโครงการ') : 'ไม่ใช่'], ['KPI คก. ขาวคาดแดง', D.wr ? 'ใช่ · ' + (D.wrName || 'ยังไม่ระบุชื่อโครงการ') : 'ไม่ใช่'], ['KPI ร่วมกับพื้นที่', D.area ? 'ใช่ · ' + (D.areaTxt || 'ยังไม่ระบุพื้นที่') : 'ไม่ใช่'], ['เอกสาร Template KPI', D.tpl ? D.tpl : 'ยังไม่มี Template'], ['ตัวชี้วัดที่เกี่ยวข้อง', D.related && D.related.length ? D.related.map((x) => '#' + x + ' ' + (byId[x] ? byId[x].title : '')).join(' · ') : '—'], ['หมายเหตุ', D.remarks || '—']].map((r) => ({ k: r[0], v: r[1] })) : [],
       close: () => this.setState({ det: null }), edit: D ? goEdit(D) : () => {},
       copy: () => { try { navigator.clipboard.writeText(summaryTxt); this.say('คัดลอกสรุปตัวชี้วัด #' + (D ? D.id : '') + ' แล้ว'); } catch (e) { this.say('คัดลอกไม่สำเร็จ'); } } };
     // settings form
     const FM = s.form;
     const setFm = (patch) => this.setState({ form: Object.assign({}, s.form, patch) });
-    const fset = {}; ['title', 'target', 'result', 'progress', 'strat', 'projName', 'src', 'remarks'].forEach((k) => { fset[k] = (e) => setFm({ [k]: k === 'progress' ? Math.max(0, Math.min(100, +e.target.value || 0)) : e.target.value }); });
-    const fmDept = FM ? FM.dept : (s.fmDept || '');
+    const fset = {}; ['title', 'target', 'result', 'progress', 'strat', 'projName', 'wrName', 'areaTxt', 'src', 'remarks'].forEach((k) => { fset[k] = (e) => setFm({ [k]: k === 'progress' ? Math.max(0, Math.min(100, +e.target.value || 0)) : e.target.value }); });
+    const fmDept = role === 'rep' ? s.roleDept : (FM ? FM.dept : (s.fmDept || ''));
     const deptKpis = merged.filter((o) => fmDept && (fmDept === '-' ? o.dept === '' : o.dept === fmDept));
     const relQ = (s.relQ || '').trim();
     const fm = {
       dept: fmDept, id: FM ? String(FM.id) : '', idTxt: FM ? '#' + FM.id : '', noDept: !fmDept, none: !FM, has: !!FM,
-      deptOpts: [{ v: '', l: '-- เลือกหน่วยงาน --' }].concat(DEPTS.map((d) => ({ v: d, l: d + ' (' + merged.filter((o) => o.dept === d).length + ')' }))).concat([{ v: '-', l: 'ไม่ระบุหน่วยงาน (' + merged.filter((o) => o.dept === '').length + ')' }]),
+      deptLocked: role === 'rep', locked: role === 'viewer', roleTxt: ROLES[role][0] + (role === 'rep' ? ' · ' + s.roleDept : ''), roleSub: ROLES[role][1],
+      deptOpts: role === 'rep' ? [{ v: s.roleDept, l: s.roleDept + ' (' + merged.filter((o) => o.dept === s.roleDept).length + ')' }] : [{ v: '', l: '-- เลือกหน่วยงาน --' }].concat(DEPTS.map((d) => ({ v: d, l: d + ' (' + merged.filter((o) => o.dept === d).length + ')' }))).concat([{ v: '-', l: 'ไม่ระบุหน่วยงาน (' + merged.filter((o) => o.dept === '').length + ')' }]),
       kpiOpts: [{ v: '', l: fmDept ? '-- เลือกตัวชี้วัด (' + deptKpis.length + ') --' : '-- เลือกหน่วยงานก่อน --' }].concat(deptKpis.map((o) => ({ v: String(o.id), l: '#' + o.id + ' ' + (o.title.length > 80 ? o.title.slice(0, 80) + '…' : o.title) + (o.reported ? ' ✓' : '') }))),
       setDept: (e) => this.setState({ fmDept: e.target.value, form: null }),
       setId: (e) => { const o = byId[+e.target.value]; this.setState({ form: o ? toForm(o) : null, relQ: '' }); },
@@ -843,13 +908,19 @@ class Component extends DCLogic {
       stratOpts: [{ v: '0', l: '-- ไม่ได้จัดใน 4 ยุทธศาสตร์หลัก --' }].concat(STRATS.map((x, i) => ({ v: String(i + 1), l: x[0] }))),
       links: LINKS.map((l) => ({ l, on: !!(FM && FM.links.indexOf(l) > -1), toggle: () => setFm({ links: FM.links.indexOf(l) > -1 ? FM.links.filter((x) => x !== l) : FM.links.concat([l]) }) })),
       toggleProj: () => setFm({ proj: !FM.proj }), clearProj: () => setFm({ proj: false, projName: '' }),
+      wr: FM ? FM.wr : false, noWr: !(FM && FM.wr), wrName: FM ? FM.wrName : '', toggleWr: () => setFm({ wr: !FM.wr }),
+      area: FM ? FM.area : false, noArea: !(FM && FM.area), areaTxt: FM ? FM.areaTxt : '', toggleArea: () => setFm({ area: !FM.area }),
+      tpl: FM ? FM.tpl : '', hasTpl: !!(FM && FM.tpl), noTpl: !(FM && FM.tpl), tplSt: FM && FM.tpl ? 'background:#E6EEF8;color:#24406E' : 'background:#F3ECE0;color:#8A7D70', tplStatus: FM && FM.tpl ? 'สถานะ: มี Template แล้ว' : 'สถานะ: ยังไม่มี Template',
+      setTpl: (e) => { const f0 = e && e.target && e.target.files && e.target.files[0]; if (f0) { setFm({ tpl: f0.name }); this.say('แนบไฟล์ ' + f0.name + ' แล้ว — กดบันทึกเพื่อยืนยัน'); } },
+      rmTpl: () => setFm({ tpl: '' }), tplBtn: FM && FM.tpl ? 'เปลี่ยนไฟล์' : 'เลือกไฟล์ Template', dlTpl: () => this.say('ดาวน์โหลด ' + (FM ? FM.tpl : '') + ' (จำลอง)'),
       relSel: FM ? FM.related.map((id) => ({ id, t: byId[id] ? (byId[id].title.length > 40 ? byId[id].title.slice(0, 40) + '…' : byId[id].title) : '', aria: 'เอาตัวชี้วัด #' + id + ' ออก', rm: () => setFm({ related: FM.related.filter((x) => x !== id) }) })) : [],
       relNone: !FM || FM.related.length === 0, relQ: s.relQ || '', setRelQ: (e) => this.setState({ relQ: e.target.value }),
       relOpts: FM ? merged.filter((o) => o.id !== FM.id && FM.related.indexOf(o.id) < 0 && (!relQ || o.title.indexOf(relQ) > -1 || String(o.id) === relQ.replace('#', ''))).slice(0, 30).map((o) => ({ id: o.id, t: o.title, d: o.dept || 'ไม่ระบุ', add: () => setFm({ related: FM.related.concat([o.id]) }) })) : [],
       clear: () => this.setState({ form: null, fmDept: '', relQ: '' }),
       save: () => {
         if (!FM) return;
-        const e = { title: FM.title, target: FM.target, result: FM.result, progress: +FM.progress || 0, strat: +FM.strat || 0, links: FM.links, proj: FM.proj, projName: FM.proj ? FM.projName : '', related: FM.related, src: FM.src, remarks: FM.remarks, dept: FM.dept === '-' ? '' : FM.dept };
+        if (!canEdit({ dept: FM.dept === '-' ? '' : FM.dept })) { this.say('ไม่มีสิทธิ์บันทึก KPI นี้'); return; }
+        const e = { title: FM.title, target: FM.target, result: FM.result, progress: +FM.progress || 0, strat: +FM.strat || 0, links: FM.links, proj: FM.proj, projName: FM.proj ? FM.projName : '', wr: FM.wr, wrName: FM.wr ? FM.wrName : '', area: FM.area, areaTxt: FM.area ? FM.areaTxt : '', tpl: FM.tpl, related: FM.related, src: FM.src, remarks: FM.remarks, dept: FM.dept === '-' ? '' : FM.dept };
         const what = [FM.result ? 'ผล ' + FM.result : '', 'ก้าวหน้า ' + (+FM.progress || 0) + '%', FM.links.length ? FM.links.length + ' ความเชื่อมโยง' : ''].filter(Boolean).join(' · ');
         this.setState({ edits: Object.assign({}, s.edits, { [FM.id]: e }), hist: [{ id: FM.id, t: FM.title, at: nowTxt(), what }].concat(s.hist).slice(0, 8) });
         this.say('บันทึกตัวชี้วัด #' + FM.id + ' แล้ว — แดชบอร์ดอัปเดตตามข้อมูลใหม่');
@@ -859,8 +930,18 @@ class Component extends DCLogic {
       now: () => { if (!s.syncUrl) { this.say('กรุณาใส่ URL ของ Google Sheet หรือ Apps Script ก่อน'); return; } this.setState({ syncAt: nowTxt() }); this.say('ซิงก์ข้อมูลแล้ว (จำลอง)'); } };
     const hist = { empty: s.hist.length === 0, rows: s.hist.map((h) => Object.assign({}, h, { open: () => this.setState({ view: 'dash', det: h.id }) })) };
     const view = { dash: s.view === 'dash', set: s.view === 'set', name: s.view === 'dash' ? 'แดชบอร์ดรายงานผล' : 'รายงานผล & ตั้งค่าความเชื่อมโยง',
-      goDash: () => this.setState({ view: 'dash' }), goSet: () => this.setState({ view: 'set' }),
+      goDash: () => this.setState({ view: 'dash' }), goSet: () => { if (role === 'viewer') { this.setState({ login: true }); this.say('เมนูนี้สำหรับผู้มีสิทธิ์แก้ไข — กรุณาเข้าสู่ระบบ'); return; } this.setState({ view: 'set' }); }, setLock: role === 'viewer',
       dashCls: 'subnav' + (s.view === 'dash' ? ' on' : ''), setCls: 'subnav' + (s.view === 'set' ? ' on' : '') };
+    const lgR = s.lgRole;
+    const auth = { role, name: ROLES[role][0] + (role === 'rep' ? ' · ' + s.roleDept : ''), sub: ROLES[role][1], viewer: role === 'viewer', inUser: role !== 'viewer',
+      badge: 'font-size: 11px; font-weight: 600; border-radius: 10px; padding: 1px 8px; color: ' + ROLES[role][2] + '; background: ' + ROLES[role][3],
+      open: s.login, show: () => this.setState({ login: true, open: null }), close: () => this.setState({ login: false }),
+      logout: () => { this.setState({ role: 'viewer', roleDept: '', open: null, view: 'dash', form: null }); this.say('ออกจากระบบแล้ว — กลับเป็นผู้ใช้งานทั่วไป (ดูอย่างเดียว)'); },
+      roles: ['viewer', 'rep', 'admin'].map((r) => ({ k: ROLES[r][0], d: ROLES[r][1], on: lgR === r, cls: 'rolec' + (lgR === r ? ' on' : ''), pick: () => this.setState({ lgRole: r }) })),
+      needDept: lgR === 'rep', lgDept: s.lgDept, setDept: (e) => this.setState({ lgDept: e.target.value }),
+      deptOpts: [{ v: '', l: '-- เลือกหน่วยงานที่สังกัด --' }].concat(DEPTS.map((d) => ({ v: d, l: d }))),
+      go: () => { if (lgR === 'rep' && !s.lgDept) { this.say('กรุณาเลือกหน่วยงานที่สังกัด'); return; } this.setState({ role: lgR, roleDept: lgR === 'rep' ? s.lgDept : '', login: false, form: null, fmDept: '', view: lgR === 'viewer' ? 'dash' : s.view }); this.say('เข้าสู่ระบบเป็น ' + ROLES[lgR][0] + (lgR === 'rep' ? ' · ' + s.lgDept : '') + ' (จำลอง)'); },
+      matrix: [['ดูแดชบอร์ด / ตาราง / รายละเอียด KPI', '✓', '✓', '✓'], ['รายงานผล & แก้ไข KPI', '—', 'เฉพาะหน่วยงานตนเอง', 'ทุก KPI'], ['แนบ / เปลี่ยน Template KPI', '—', 'เฉพาะหน่วยงานตนเอง', 'ทุก KPI'], ['กำหนด คก. กรม / ขาวคาดแดง / ร่วมกับพื้นที่', '—', 'เฉพาะหน่วยงานตนเอง', 'ทุก KPI'], ['ซิงก์ Google Sheet / รีเซ็ตข้อมูล', '—', '—', '✓']].map((r) => ({ k: r[0], a: r[1], b: r[2], c: r[3] })) };
     const chips = [];
     const add = (l, del) => chips.push({ l, has: !!del, aria: 'ลบตัวกรอง ' + l, rm: del ? () => this.setV(null, del) : null });
     add('ปีงบประมาณ ' + yr, v.year ? ['year'] : null);
@@ -873,7 +954,7 @@ class Component extends DCLogic {
       userAct: () => { this.setState({ open: null }); this.say('เมนูผู้ใช้งาน (จำลอง)'); },
       clear: () => this.setState({ v: {}, open: null }), toast: s.toast,
       dl: () => this.say('กำลังส่งออกผลตัวชี้วัด "' + K.t + '" เป็นไฟล์ Excel (จำลอง)'),
-      cards, sel, trend, geo, reg, f, opt, chart, st, proj, list, det, fm, sync, hist, view
+      cards, sel, trend, geo, reg, f, opt, chart, st, proj, list, det, fm, sync, hist, view, auth
     };
   }
 }
