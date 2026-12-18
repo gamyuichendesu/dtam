@@ -126,9 +126,6 @@ textarea.fld{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
 <button type="button" class="{{view.setCls}}" onClick="{{view.goSet}}" aria-pressed="{{view.set}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>รายงานผล &amp; ตั้งค่าความเชื่อมโยง</span></button>
 </div>
 </div>
-<a href="flow.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM14 3v6h6M9 13h8M9 17h6"/></svg><span style="font-size: 12px; line-height: 1.3"><b>เงื่อนไข &amp; Flow</b><br>สรุปเงื่อนไขแดชบอร์ด</span></a>
-<a href="import.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg><span style="font-size: 12px; line-height: 1.3"><b>นำเข้าข้อมูล</b><br>Import</span></a>
-<a href="tor.html" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; color: #fff; text-decoration: none; min-height: 44px; box-sizing: border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg><span style="font-size: 12px; line-height: 1.3"><b>Checklist TOR</b><br>ตรวจขอบเขตงาน</span></a>
 </nav>
 </aside>
 
@@ -885,7 +882,7 @@ class Component extends DCLogic {
 <script>
 setTimeout(function () {
   if (document.querySelector('x-dc') && !document.getElementById('dc-root')) {
-    document.body.insertAdjacentHTML('afterbegin', '<div role="alert" style="position:fixed;inset:0 0 auto 0;z-index:99999;background:#8E1F1F;color:#fff;font:14px/1.6 system-ui,sans-serif;padding:14px 20px">ไม่พบไฟล์ <b>support.js</b> — กรุณาอัปโหลดไฟล์ทั้งหมด (index.html, service.html, provider.html, kpi.html, flow.html, import.html, tor.html, support.js, units.js) ไว้ในโฟลเดอร์เดียวกันบนเว็บ</div>');
+    document.body.insertAdjacentHTML('afterbegin', '<div role="alert" style="position:fixed;inset:0 0 auto 0;z-index:99999;background:#8E1F1F;color:#fff;font:14px/1.6 system-ui,sans-serif;padding:14px 20px">ไม่พบไฟล์ <b>support.js</b> — กรุณาอัปโหลดไฟล์ทั้งหมด (index.html, service.html, provider.html, kpi.html, support.js, units.js) ไว้ในโฟลเดอร์เดียวกันบนเว็บ</div>');
   }
 }, 4000);
 </script>
